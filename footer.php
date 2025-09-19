@@ -1,4 +1,3 @@
-<?php
 <footer>
     <div class="footer-content">
         <div class="f-col">
@@ -15,9 +14,11 @@
                 <a href="/privacy">Privacy</a>
             </div>
         </div>
-        <img src="<?php echo get_template_directory_uri(); ?>/assets/images/pet_care_footer.png" alt="Pet Care Footer" class="footer-image">
+        <img src="<?php echo get_template_directory_uri(); ?>/assets/images/pet_care_footer.png" alt="Pet Care Footer"
+            class="footer-image">
     </div>
 </footer>
 <?php wp_footer(); ?>
 </body>
+
 </html>
