@@ -4049,3 +4049,94 @@ footer {
 }
 
 /* ===== Footer: keep existing scoped rules; nothing to change here ===== */
+
+
+
+/* =========================================================================================*/
+
+/* =========================================================================================*/
+
+/* =========================================================================================*/
+
+/* Responsive Spacing System for Our Services Page */
+
+/* Container with max-width and fluid padding */
+.container {
+    max-width: 1200px;
+    width: 90%;
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: clamp(12px, 4vw, 40px);
+    padding-right: clamp(12px, 4vw, 40px);
+}
+
+/* Section spacing using clamp for vertical padding */
+section {
+    padding-top: clamp(40px, 7vw, 96px);
+    padding-bottom: clamp(40px, 7vw, 96px);
+}
+
+/* Bento grid responsive columns and gap */
+.bento {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+}
+
+@media (min-width: 600px) {
+    .bento {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1.75rem;
+    }
+}
+
+@media (min-width: 1024px) {
+    .bento {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 2rem;
+    }
+}
+
+/* Packages grid responsive columns and gap */
+.pkg-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+}
+
+@media (min-width: 600px) {
+    .pkg-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1.75rem;
+    }
+}
+
+@media (min-width: 1024px) {
+    .pkg-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 2rem;
+    }
+}
+
+/* Pills container responsive flexbox with spacing */
+.why-pills {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1rem;
+    padding-left: 0;
+    margin: 0 auto;
+    max-width: 1100px;
+}
+
+@media (min-width: 600px) {
+    .why-pills {
+        gap: 1.5rem;
+    }
+}
+
+@media (min-width: 1024px) {
+    .why-pills {
+        gap: 2rem;
+    }
+}
