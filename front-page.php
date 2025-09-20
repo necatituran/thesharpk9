@@ -4,7 +4,7 @@
     <section class="hero" id="hero">
         <div class="hero-video">
             <video autoplay muted loop playsinline preload="auto">
-                <source src="<?php echo get_template_directory_uri(); ?>/assets/images/petcare_hero_video.mp4"
+                <source src="<?php echo get_template_directory_uri(); ?>/assets/videos/petcare_hero_video.mp4"
                     type="video/mp4">
                 Your browser does not support the video tag.
             </video>
