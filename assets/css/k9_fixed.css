@@ -952,6 +952,126 @@ section {
     }
 }
 
+/* ========================= */
+/* OUR SERVICES — Reviews & FAQ */
+/* ========================= */
+
+.rev-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 2rem;
+    margin-block: 2.5rem 1.5rem;
+}
+
+.rev-card {
+    background: var(--cream-100, #fdf6ed);
+    border-radius: 1.2em;
+    box-shadow: 0 2px 12px 0 rgba(60, 80, 60, 0.07);
+    padding: 1.5em 1.2em;
+    transition: box-shadow 0.18s, transform 0.18s;
+    border: 1px solid var(--cream-300, #f5e7d2);
+    min-height: 160px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.rev-card:hover {
+    box-shadow: 0 6px 24px 0 rgba(60, 80, 60, 0.13);
+    transform: translateY(-4px) scale(1.03);
+}
+
+.rev-card .note {
+    margin-top: 0.7em;
+    font-size: 0.98em;
+    color: var(--green-900, #234d32);
+    opacity: 0.8;
+}
+
+/* FAQ details styles */
+.faq details {
+    background: var(--cream-100, #fdf6ed);
+    border: 1.5px solid var(--cream-300, #f5e7d2);
+    border-radius: 1.1em;
+    margin-bottom: 1.2em;
+    padding: 1.1em 1.2em;
+    transition: box-shadow 0.18s;
+    box-shadow: 0 1px 6px 0 rgba(60, 80, 60, 0.05);
+}
+
+.faq details[open] {
+    box-shadow: 0 4px 16px 0 rgba(60, 80, 60, 0.09);
+}
+
+.faq details summary {
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 1.08em;
+    display: flex;
+    align-items: center;
+    gap: 0.5em;
+}
+
+.faq details summary::-webkit-details-marker {
+    display: none;
+}
+
+.faq details summary:after {
+    content: '';
+    display: inline-block;
+    width: 0.7em;
+    height: 0.7em;
+    border: solid var(--green-900, #234d32);
+    border-width: 0 2.5px 2.5px 0;
+    padding: 2px;
+    margin-left: 0.5em;
+    transform: rotate(45deg);
+    transition: transform 0.2s;
+}
+
+.faq details[open] summary:after {
+    transform: rotate(135deg);
+}
+
+/* ===================== */
+/* OUR SERVICES — Final CTA */
+/* ===================== */
+
+.section--cta-final {
+    background: var(--gold-500, #f7e9b0);
+    padding-block: clamp(2.5rem, 7vw, 4.5rem);
+    text-align: center;
+}
+
+.section--cta-final .container {
+    max-width: 600px;
+    margin-inline: auto;
+}
+
+.section--cta-final .section-title {
+    color: var(--green-900, #234d32);
+    margin-bottom: 1.2em;
+}
+
+.section--cta-final .cta-strip {
+    display: flex;
+    gap: 1.2rem;
+    justify-content: center;
+    margin-top: 0.5em;
+}
+
+.section--cta-final .btn-primary {
+    background: var(--green-900, #234d32);
+    color: var(--gold-500, #f7e9b0);
+    border: none;
+}
+
+.section--cta-final .btn-ghost {
+    background: transparent;
+    color: var(--green-900, #234d32);
+    border: 2px solid var(--green-900, #234d32);
+}
+
 /* =============================================== */
 /*                  HERO BÖLÜMÜ                   */
 /* =============================================== */

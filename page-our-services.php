@@ -332,12 +332,12 @@
     </section>
 
     <!-- Final CTA Strip -->
-    <section class="section cta-strip" id="final-cta">
+    <section class="section section--cta-final">
         <div class="container">
             <h2 class="section-title">Ready to get started?</h2>
-            <div>
-                <a href="tel:2404154103" class="btn btn-primary shine">Call Now</a>
-                <a href="#contact" class="btn btn-ghost">Book Free Consultation</a>
+            <div class="cta-strip">
+                <a href="tel:2404154103" class="btn btn-primary shine">Call (240) 415-4103</a>
+                <a href="#contact" class="btn btn-ghost">Book Free Consult</a>
             </div>
         </div>
     </section>
