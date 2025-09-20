@@ -26,8 +26,8 @@
                 <article class="svc-card svc-card--primary" itemscope itemtype="https://schema.org/Service">
                     <div class="svc-media"
                         data-poster="<?php echo get_template_directory_uri(); ?>/assets/images/care.png" data-video="">
-                        <img src="<?php echo get_template_directory_uri(); ?>/assets/images/placeholder-pet.jpg"
-                            alt="Pet Care" loading="lazy">
+                        <img src="<?php echo get_template_directory_uri(); ?>/assets/images/otsd_1.webp" alt="Pet Care"
+                            loading="lazy">
                     </div>
                     <div class="svc-body">
                         <h3 class="svc-title" itemprop="name">Pet Care</h3>
@@ -50,7 +50,7 @@
                 <article class="svc-card" itemscope itemtype="https://schema.org/Service">
                     <div class="svc-media"
                         data-poster="<?php echo get_template_directory_uri(); ?>/assets/images/bolt.png" data-video="">
-                        <img src="<?php echo get_template_directory_uri(); ?>/assets/images/placeholder-pet.jpg"
+                        <img src="<?php echo get_template_directory_uri(); ?>/assets/images/livestock_care.jpg"
                             alt="Livestock Care" loading="lazy">
                     </div>
                     <div class="svc-body">
@@ -73,7 +73,7 @@
                 <article class="svc-card" itemscope itemtype="https://schema.org/Service">
                     <div class="svc-media"
                         data-poster="<?php echo get_template_directory_uri(); ?>/assets/images/book.png" data-video="">
-                        <img src="<?php echo get_template_directory_uri(); ?>/assets/images/placeholder-pet.jpg"
+                        <img src="<?php echo get_template_directory_uri(); ?>/assets/images/doggy_1.jpg"
                             alt="Private Dog Training" loading="lazy">
                     </div>
                     <div class="svc-body">
@@ -95,7 +95,7 @@
                 <article class="svc-card" itemscope itemtype="https://schema.org/Service">
                     <div class="svc-media"
                         data-poster="<?php echo get_template_directory_uri(); ?>/assets/images/care.png" data-video="">
-                        <img src="<?php echo get_template_directory_uri(); ?>/assets/images/placeholder-pet.jpg"
+                        <img src="<?php echo get_template_directory_uri(); ?>/assets/images/otsd_2.webp"
                             alt="OTSD Support" loading="lazy">
                     </div>
                     <div class="svc-body">
@@ -124,25 +124,25 @@
             <h2 class="section-title">Why Choose Us?</h2>
             <ul class="why-pills">
                 <li class="why-pill">
-                    <img src="<?php echo get_template_directory_uri(); ?>/assets/images/structured-plans.png"
+                    <img src="<?php echo get_template_directory_uri(); ?>/assets/images/strategy.gif"
                         alt="Structured Plans" loading="lazy">
                     <span>Structured Plans</span>
                     <p>Customized care routines designed for your pet's specific needs and behavior.</p>
                 </li>
                 <li class="why-pill">
-                    <img src="<?php echo get_template_directory_uri(); ?>/assets/images/health-first.png"
-                        alt="Health First" loading="lazy">
+                    <img src="<?php echo get_template_directory_uri(); ?>/assets/images/medicine.gif" alt="Health First"
+                        loading="lazy">
                     <span>Health First</span>
                     <p>Prioritizing your pet's wellbeing with health monitoring and preventive care.</p>
                 </li>
                 <li class="why-pill">
-                    <img src="<?php echo get_template_directory_uri(); ?>/assets/images/safety.png" alt="Safety"
+                    <img src="<?php echo get_template_directory_uri(); ?>/assets/images/safety.gif" alt="Safety"
                         loading="lazy">
                     <span>Safety</span>
                     <p>Pet first aid & CPR trained professionals ensuring a secure environment.</p>
                 </li>
                 <li class="why-pill">
-                    <img src="<?php echo get_template_directory_uri(); ?>/assets/images/compassion.png" alt="Compassion"
+                    <img src="<?php echo get_template_directory_uri(); ?>/assets/images/pet-love.gif" alt="Compassion"
                         loading="lazy">
                     <span>Compassion</span>
                     <p>Genuine love and care for every animal, treating them as family members.</p>
