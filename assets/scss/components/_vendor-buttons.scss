@@ -1,0 +1,215 @@
+﻿.vbtn {
+  --bg: var(--gold-500);
+  --fg: var(--green-900);
+  --radius: 999px;
+  display: inline-grid;
+  grid-auto-flow: column;
+  align-items: center;
+  gap: 8px;
+  background: var(--bg);
+  color: var(--fg);
+  border: 0;
+  border-radius: var(--radius);
+  padding: 10px 14px;
+  font-weight: 800;
+  line-height: 1;
+  text-decoration: none;
+  position: relative;
+  overflow: hidden;
+  .vbtn__icon { display: grid; place-items: center; }
+}
+
+/* Pulsating (Magic-UI-like) */
+.vbtn--pulsating {
+  position: relative;
+  box-shadow: 0 8px 18px rgba(0,0,0,.16), 0 1px 0 rgba(255,255,255,.35) inset;
+  transition: transform .18s ease, box-shadow .18s ease;
+  &::after {
+    content: "";
+    position: absolute; inset: -6px; border-radius: inherit;
+    background: radial-gradient(60% 60% at 50% 50%, color-mix(in oklab, var(--gold-500) 50%, transparent), transparent 70%);
+    filter: blur(6px); opacity: .75; z-index: -1;
+  }
+  &:hover { transform: translateY(-2px); }
+  animation: vbtnPulse 2.6s ease-in-out infinite;
+}
+.vbtn--gold     { --bg: var(--gold-500); --fg: var(--green-900); }
+.vbtn--goldSoft { --bg: color-mix(in oklab, var(--gold-500) 82%, white); --fg: var(--green-900); }
+.vbtn.is-dense  { padding: 8px 12px; }
+
+@keyframes vbtnPulse {
+  0%,100% { transform: translateZ(0) scale(1); box-shadow: 0 8px 18px rgba(0,0,0,.16); }
+  50%     { transform: translateZ(0) scale(1.04); box-shadow: 0 12px 28px rgba(0,0,0,.20); }
+}
+
+/* Border-Magic (Aceternity-like) */
+.vbtn--bordermagic {
+  position: relative;
+  background: var(--green-900);
+  color: var(--gold-500);
+  isolation: isolate;
+  .vbtn__glow, .vbtn__border { position: absolute; inset: 0; border-radius: inherit; pointer-events: none; }
+  .vbtn__glow {
+    background: conic-gradient(from 0deg,
+      color-mix(in oklab, var(--gold-500) 60%, transparent),
+      color-mix(in oklab, var(--green-900) 30%, transparent),
+      color-mix(in oklab, var(--gold-500) 60%, transparent)
+    );
+    filter: blur(14px); opacity: .45; z-index: -1;
+    animation: vbtnSpin 8s linear infinite;
+  }
+  .vbtn__border {
+    inset: -1px;
+    background:
+      linear-gradient(#0000, #0000) padding-box,
+      conic-gradient(from 0deg, var(--gold-500), var(--green-900), var(--gold-500)) border-box;
+    border: 2px solid transparent;
+  }
+}
+@keyframes vbtnSpin { to { transform: rotate(360deg); } }
+
+/* Float CTA extras: shine + ring */
+[data-allow-motion="true"] .vbtn::before,
+html.motion-okay .vbtn::before {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  border-radius: inherit;
+  background: conic-gradient(from 0deg,
+    rgba(229, 179, 1, 0.25) 0%,
+    rgba(31, 61, 43, 0.2) 40%,
+    rgba(229, 179, 1, 0.25) 70%,
+    rgba(31, 61, 43, 0.2) 100%);
+  opacity: 0.45;
+  pointer-events: none;
+  z-index: 0;
+  transform-origin: 50% 50%;
+}
+
+[data-allow-motion="true"] .vbtn::after,
+html.motion-okay .vbtn::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(120deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.65) 45%, rgba(255,255,255,0) 70%);
+  opacity: 0;
+  transform: translateX(-120%);
+  pointer-events: none;
+  z-index: 1;
+}
+
+[data-allow-motion="true"] .vbtn > *,
+html.motion-okay .vbtn > * {
+  position: relative;
+  z-index: 2;
+}
+
+@keyframes vbtnRingRotate {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes vbtnShineSweep {
+  0% { opacity: 0; transform: translateX(-120%) skewX(-15deg); }
+  12% { opacity: 0.55; }
+  25% { opacity: 0; transform: translateX(120%) skewX(-15deg); }
+  100% { opacity: 0; transform: translateX(120%) skewX(-15deg); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-allow-motion="true"] .vbtn::before,
+  html.motion-okay .vbtn::before {
+    animation: vbtnRingRotate 9s linear infinite;
+  }
+  [data-allow-motion="true"] .vbtn::after,
+  html.motion-okay .vbtn::after {
+    animation: vbtnShineSweep 2.5s ease-in-out infinite;
+  }
+}
+
+/* Reduced-motion override: allow CTA wrapper to opt in */
+@media (prefers-reduced-motion: reduce) {
+  html.motion-okay .vbtn--pulsating,
+  html.motion-okay .vbtn--bordermagic .vbtn__glow {
+    animation-play-state: running;
+  }
+
+  html:not(.motion-okay) [data-allow-motion="true"] .vbtn--pulsating {
+    animation: vbtnPulse 2.6s ease-in-out infinite !important;
+  }
+  html:not(.motion-okay) [data-allow-motion="true"] .vbtn--bordermagic .vbtn__glow {
+    animation: vbtnSpin 8s linear infinite !important;
+  }
+
+  html:not(.motion-okay) [data-allow-motion="true"] .vbtn::before {
+    animation: vbtnRingRotate 9s linear infinite !important;
+  }
+  html:not(.motion-okay) [data-allow-motion="true"] .vbtn::after {
+    animation: vbtnShineSweep 2.5s ease-in-out infinite !important;
+  }
+
+  html:not(.motion-okay) [data-allow-motion="true"] .vbtn,
+  html:not(.motion-okay) [data-allow-motion="true"] .vbtn::before,
+  html:not(.motion-okay) [data-allow-motion="true"] .vbtn::after,
+  html:not(.motion-okay) [data-allow-motion="true"] .vbtn * {
+    animation-duration: unset !important;
+    animation-iteration-count: unset !important;
+    animation-delay: unset !important;
+    transition-duration: unset !important;
+    animation-play-state: running !important;
+  }
+}
+
+/* Reduced-motion override: allow CTA wrapper to opt in */
+@media (prefers-reduced-motion: reduce) {
+  html.motion-okay .vbtn--pulsating,
+  html.motion-okay .vbtn--bordermagic .vbtn__glow,
+  html.motion-okay .vbtn::before,
+  html.motion-okay .vbtn::after {
+    animation-play-state: running !important;
+  }
+
+  html:not(.motion-okay) [data-allow-motion="true"] .vbtn--pulsating {
+    animation-name: vbtnPulse !important;
+    animation-duration: 2.6s !important;
+    animation-timing-function: ease-in-out !important;
+    animation-iteration-count: infinite !important;
+    animation-delay: 0s !important;
+    animation-direction: normal !important;
+    animation-fill-mode: both !important;
+    animation-play-state: running !important;
+  }
+
+  html:not(.motion-okay) [data-allow-motion="true"] .vbtn--bordermagic .vbtn__glow {
+    animation-name: vbtnSpin !important;
+    animation-duration: 8s !important;
+    animation-timing-function: linear !important;
+    animation-iteration-count: infinite !important;
+    animation-delay: 0s !important;
+    animation-direction: normal !important;
+    animation-fill-mode: both !important;
+    animation-play-state: running !important;
+  }
+
+  html:not(.motion-okay) [data-allow-motion="true"] .vbtn::before {
+    animation-name: vbtnRingRotate !important;
+    animation-duration: 9s !important;
+    animation-timing-function: linear !important;
+    animation-iteration-count: infinite !important;
+    animation-delay: 0s !important;
+    animation-direction: normal !important;
+    animation-fill-mode: both !important;
+    animation-play-state: running !important;
+  }
+
+  html:not(.motion-okay) [data-allow-motion="true"] .vbtn::after {
+    animation-name: vbtnShineSweep !important;
+    animation-duration: 2.5s !important;
+    animation-timing-function: ease-in-out !important;
+    animation-iteration-count: infinite !important;
+    animation-delay: 0s !important;
+    animation-direction: normal !important;
+    animation-fill-mode: both !important;
+    animation-play-state: running !important;
+  }
+}

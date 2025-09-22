@@ -1,0 +1,15 @@
+{
+  "scripts": {
+    "scss:dev": "sass --style=expanded --source-map assets/scss/main.scss assets/css/main.css",
+    "scss:watch": "sass --watch assets/scss/main.scss assets/css/main.css",
+    "scss:prod": "sass --no-source-map --style=compressed assets/scss/main.scss assets/css/main.css",
+    "postcss:fix": "postcss assets/css/main.css --use autoprefixer -o assets/css/main.css",
+    "build:css": "npm run scss:prod && npm run postcss:fix"
+  },
+  "devDependencies": {
+    "sass": "^1.77.0",
+    "postcss": "^8.4.41",
+    "postcss-cli": "^11.0.0",
+    "autoprefixer": "^10.4.20"
+  }
+}

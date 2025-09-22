@@ -1,0 +1,12 @@
+/* =============================================== */
+/*                BAKICILAR BÖLÜMÜ                */
+/* =============================================== */
+.caretakers .section-title {
+    margin-bottom: clamp(20px, 3vw, 28px);
+}
+
+.caretakers-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: clamp(14px, 2vw, 22px);
+}

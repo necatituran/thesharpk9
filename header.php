@@ -4,6 +4,17 @@
 <head>
     <meta charset="<?php bloginfo('charset'); ?>">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <script>document.documentElement.classList.remove('no-js'); document.documentElement.classList.add('js');</script>
+
+    <script>
+        (function () {
+          var p = new URLSearchParams(location.search);
+          if (p.get('debug-motion') === '1' || localStorage.getItem('motion-okay') === '1') {
+            document.documentElement.classList.add('motion-okay');
+            localStorage.setItem('motion-okay', '1');
+          }
+        })();
+    </script>
     <?php wp_head(); ?>
 </head>
 
@@ -102,21 +113,4 @@
             <a href="#about">About Us</a>
         </nav>
     </div>
-    <!-- Mobile Menu Overlay -->
-    <div class="mobile-menu">
-        <button class="mobile-menu-close">
-            <i class="fas fa-times"></i>
-        </button>
-        <nav class="mobile-menu-nav">
-            <a href="<?php echo esc_url(home_url('/')); ?>">Home</a>
-            <a href="#services">Our Services</a>
-            <a href="#caretakers">Caretakers</a>
-            <a href="#trainers">Trainers</a>
-            <a href="#about">About Us</a>
-        </nav>
-    </div>
-    </div>
 
-    </div>
-    </header>
-    </div>

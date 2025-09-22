@@ -1,0 +1,33 @@
+/* =============================================== */
+/*                 YARDIMCI SINIFLAR (UTILITIES)    */
+/* =============================================== */
+.u-card {
+    background: var(--pc-surface);
+    border-radius: var(--pc-radius);
+    box-shadow: var(--pc-shadow);
+    overflow: hidden;
+}
+
+.u-chip {
+    background: var(--pc-surface-2);
+    border-radius: 999px;
+    padding: .35rem .7rem;
+    font-weight: 600;
+}
+
+.u-ghost {
+    background: transparent;
+    border: 1px solid rgba(0, 0, 0, .08);
+}
+
+.shine::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(120deg, transparent, rgba(255, 255, 255, .65), transparent);
+    transform: translateX(-120%);
+}
+
+.shine:hover::after {
+    animation: sweep 900ms ease;
+}

@@ -1,0 +1,36 @@
+/* =============================================== */
+/*                OUR SERVICES — Final CTA         */
+/* =============================================== */
+.section--cta-final {
+    background: var(--gold-500);
+    padding-block: clamp(2.5rem, 7vw, 4.5rem);
+    text-align: center;
+}
+
+.section--cta-final .container {
+    max-width: 600px;
+}
+
+.section--cta-final .section-title {
+    color: var(--green-900);
+    margin-bottom: 1.2em;
+}
+
+.section--cta-final .cta-strip {
+    display: flex;
+    gap: 1.2rem;
+    justify-content: center;
+    margin-top: 0.5em;
+}
+
+.section--cta-final .btn-primary {
+    background: var(--green-900);
+    color: var(--gold-500);
+    border: none;
+}
+
+.section--cta-final .btn-ghost {
+    background: transparent;
+    color: var(--green-900);
+    border: 2px solid var(--green-900);
+}

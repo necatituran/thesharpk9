@@ -1,0 +1,43 @@
+:root {
+    /* Renk Paleti */
+    --green-900: #1F3D2B;
+    --green-800: #234E41;
+    --gold-500: #E5B301;
+    --cream: #F6F2E7;
+    --accent-500: #FF8A00;
+    --text: #2C2C2C;
+    --white: #FFFFFF;
+
+    /* Design Tokens */
+    --pc-bg: #F3EFD9;
+    --pc-surface: #FFFFFF;
+    --pc-surface-2: #FEFAEC;
+    --pc-text: #1E1E1E;
+    --pc-muted: #6E6E6E;
+    --pc-primary: #1F3D2B;
+    --pc-accent: #E5B800;
+    --pc-success: #16A34A;
+
+    --pc-radius: 16px;
+    --pc-radius-lg: 22px;
+    --pc-shadow: 0 10px 30px rgba(0, 0, 0, .08);
+
+    --pc-container: 1120px;
+    --pc-gap: clamp(12px, 1.6vw, 24px);
+
+    --pc-h1: clamp(28px, 3.5vw, 44px);
+    --pc-h2: clamp(22px, 2.4vw, 32px);
+    --pc-h3: clamp(18px, 1.8vw, 24px);
+
+    /* === EKLENEN/DÜZELTİLEN DEĞİŞKENLER === */
+    --transition: all 0.3s ease;
+    /* Tanımsız --transition değişkeni eklendi */
+    --shadow: var(--pc-shadow);
+    /* --shadow için --pc-shadow'a referans verildi */
+    --cream-100: #fdf6ed;
+    /* Fallback değerinden yeni değişken oluşturuldu */
+    --cream-300: #f5e7d2;
+    /* Fallback değerinden yeni değişken oluşturuldu */
+    --green-100: #eaf6ea;
+    /* Fallback değerinden yeni değişken oluşturuldu */
+}

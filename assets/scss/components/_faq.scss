@@ -1,0 +1,40 @@
+/* =============================================== */
+/*                OUR SERVICES — FAQ               */
+/* =============================================== */
+.faq details,
+details {
+    border: 1px solid rgba(0, 0, 0, .08);
+    border-radius: 12px;
+    padding: 10px 12px;
+    background: #fff;
+    transition: box-shadow .25s ease;
+    margin-bottom: 1.2em;
+}
+
+details+details {
+    margin-top: 8px;
+}
+
+details summary {
+    list-style: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    font-weight: 600;
+}
+
+details[open],
+details.is-open {
+    box-shadow: var(--pc-shadow);
+    border-radius: var(--pc-radius);
+}
+
+details[open] summary:after {
+    transform: rotate(135deg);
+}
+
+.faq details[open] summary:after {
+    transform: rotate(135deg);
+}

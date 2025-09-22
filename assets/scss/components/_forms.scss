@@ -1,0 +1,76 @@
+/* --- CONTACT FORM --- */
+.c-form .f-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+}
+
+.c-form .f-field {
+    display: grid;
+    gap: 6px;
+    width: 100%;
+    min-width: 0;
+}
+
+.c-form .f-field span {
+    display: block;
+    font-weight: 700;
+    color: var(--green-900);
+    font-size: 13px;
+    margin-bottom: 2px;
+}
+
+.c-form .f-field input,
+.c-form .f-field textarea {
+    width: 100% !important;
+    min-width: 0;
+    box-sizing: border-box;
+    font: inherit;
+    -webkit-appearance: none;
+    appearance: none;
+    border-radius: 12px;
+    border: 1px solid rgba(31, 61, 43, .18);
+    background: rgba(255, 255, 255, .9);
+    padding: 12px;
+    outline: none;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .6);
+    transition: var(--transition);
+}
+
+.c-form ::placeholder {
+    color: #738178;
+    opacity: .8;
+}
+
+.c-form .f-field input:focus,
+.c-form .f-field textarea:focus {
+    border-color: rgba(229, 179, 1, .7);
+    box-shadow: 0 0 0 4px rgba(229, 179, 1, .16);
+}
+
+.c-form .f-field textarea {
+    min-height: 120px;
+    resize: vertical;
+}
+
+.c-form .f-consent {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    margin: 6px 0;
+    font-size: 13px;
+    color: #3c4b42;
+}
+
+.f-submit {
+    width: 100%;
+    margin-top: 4px;
+}
+
+.f-note {
+    text-align: center;
+    font-size: 12px;
+    color: #5a6a60;
+    margin-top: 6px;
+    margin-bottom: 0;
+}

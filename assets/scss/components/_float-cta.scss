@@ -1,0 +1,12 @@
+.float-cta {
+  position: fixed;
+  z-index: 9999;
+  inset-inline-end: max(14px, env(safe-area-inset-right));
+  display: grid;
+  gap: 10px;
+  &.is-left {
+    inset-inline-end: auto;
+    inset-inline-start: max(14px, env(safe-area-inset-left));
+  }
+}
+.fbtn { font: inherit; }
