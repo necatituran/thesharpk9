@@ -1,64 +1,57 @@
-<footer class="site-footer">
+﻿<footer class="site-footer">
     <div class="container">
-        <div class="f-grid">
-            <div class="f-brand">
-                <a class="f-logo shine-logo" href="<?php echo esc_url(home_url('/')); ?>">
-                    <img src="<?php echo get_template_directory_uri(); ?>/assets/images/thesharp_logo.png" alt="The Sharp K9 logo">
+        <div class="site-footer__cols">
+            <div class="footer-col footer-col--brand">
+                <a class="site-footer__brand-logo shine-logo" href="<?php echo esc_url(home_url('/')); ?>">
+                    <img src="<?php echo get_template_directory_uri(); ?>/assets/images/thesharp_logo.png"
+                        alt="The Sharp K9 logo">
                 </a>
-                <p class="f-tag">Trainer-led pet care, enrichment, and OTSD support across the DC metro area.</p>
-                <div class="f-social">
-                    <a href="https://www.instagram.com/thesharpk9" target="_blank" rel="noopener" aria-label="Instagram">IG</a>
-                    <a href="https://www.facebook.com/thesharpk9" target="_blank" rel="noopener" aria-label="Facebook">FB</a>
+                <p class="site-footer__tagline">Trainer-led pet care, enrichment, and OTSD support across the DC metro
+                    area.</p>
+                <div class="site-footer__social">
+                    <a href="https://www.instagram.com/thesharpk9" target="_blank" rel="noopener"
+                        aria-label="Instagram">IG</a>
+                    <a href="https://www.facebook.com/thesharpk9" target="_blank" rel="noopener"
+                        aria-label="Facebook">FB</a>
                 </div>
             </div>
-            <div class="f-col">
-                <h4>Contact</h4>
-                <a href="tel:2404154103">(240) 415-4103</a>
-                <a href="mailto:hello@thesharpk9.com">hello@thesharpk9.com</a>
-                <span>Rockville, MD</span>
-                <a class="btn btn-primary shine f-cta" href="#contact">Book Free Consult</a>
+            <div class="footer-col footer-col--contact">
+                <h4 class="footer-col__title">Contact</h4>
+                <a href="tel:2404154103" class="footer-col__link">(240) 415-4103</a>
+                <a href="mailto:hello@thesharpk9.com" class="footer-col__link">hello@thesharpk9.com</a>
+                <span class="footer-col__meta">Rockville, MD</span>
+                <a class="btn animated-button btn--gold" href="#contact">Book Free Consult</a>
             </div>
-            <div class="f-col">
-                <h4>Services</h4>
-                <a href="<?php echo esc_url(home_url('/services')); ?>">Our Services</a>
-                <a href="<?php echo esc_url(home_url('/service-dog-support')); ?>">OTSD Support</a>
-                <a href="<?php echo esc_url(home_url('/private-training')); ?>">Private Training</a>
-            </div>
-            <div class="f-col">
-                <h4>Resources</h4>
-                <a href="<?php echo esc_url(home_url('/faq')); ?>">FAQ</a>
-                <a href="<?php echo esc_url(home_url('/coverage')); ?>">Coverage</a>
-                <a href="<?php echo esc_url(home_url('/contact')); ?>">Contact</a>
-            </div>
+            <nav class="footer-nav">
+                <h4 class="footer-nav__title">Services</h4>
+                <a href="<?php echo esc_url(home_url('/services')); ?>" class="footer-nav__item">Our Services</a>
+                <a href="<?php echo esc_url(home_url('/service-dog-support')); ?>" class="footer-nav__item">OTSD
+                    Support</a>
+                <a href="<?php echo esc_url(home_url('/private-training')); ?>" class="footer-nav__item">Private
+                    Training</a>
+            </nav>
+            <nav class="footer-nav">
+                <h4 class="footer-nav__title">Resources</h4>
+                <a href="<?php echo esc_url(home_url('/faq')); ?>" class="footer-nav__item">FAQ</a>
+                <a href="<?php echo esc_url(home_url('/coverage')); ?>" class="footer-nav__item">Coverage</a>
+                <a href="<?php echo esc_url(home_url('/contact')); ?>" class="footer-nav__item">Contact</a>
+            </nav>
         </div>
-        <div class="f-legal">
+        <div class="site-footer__legal">
             <span>&copy; <?php echo date('Y'); ?> The Sharp K9 LLC. All rights reserved.</span>
-            <div class="f-links">
+            <div class="site-footer__links">
                 <a href="<?php echo esc_url(home_url('/terms')); ?>">Terms</a>
                 <a href="<?php echo esc_url(home_url('/privacy')); ?>">Privacy</a>
             </div>
         </div>
     </div>
 </footer>
-<div id="float-cta-root" data-float-cta data-phone="+90 555 111 22 33" data-consult-url="/contact#consult" data-call-label="Call"
-    data-consult-label="Consult" data-position="right" data-offset-y="24" data-style="pulsating" data-dense="false" data-allow-motion="true">
-</div>
-<noscript>
-    <a class="vbtn vbtn--pulsating vbtn--gold" href="tel:+905551112233">Call</a>
-    <a class="vbtn vbtn--pulsating vbtn--goldSoft" href="/contact#consult">Consult</a>
-</noscript>
-<script>
-  console.log('[CTA] footer mount marker present');
-</script>
 <?php wp_footer(); ?>
+
+<!-- Float CTA Island Mount -->
+<div id="float-cta-island" data-island="float-cta" data-phone="2404154103" data-wa="12404154103" aria-hidden="false">
+</div>
+
 </body>
 
 </html>
-
-
-
-
-
-
-
-

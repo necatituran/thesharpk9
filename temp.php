@@ -361,10 +361,11 @@
         <div class="container">
             <h2 class="section-title">Ready to get started?</h2>
             <div class="cta-strip">
-                <a href="tel:2404154103" class="btn btn-primary shine">Call (240) 415-4103</a>
-                <a href="#contact" class="btn btn-ghost">Book Free Consult</a>
+                <a href="tel:2404154103" class="btn btn--primary shine">Call (240) 415-4103</a>
+                <a href="#contact" class="btn btn--ghost">Book Free Consult</a>
             </div>
         </div>
     </section>
 </main>
 <?php get_footer(); ?>
+

@@ -4,6 +4,9 @@
     --green-800: #234E41;
     --gold-500: #E5B301;
     --cream: #F6F2E7;
+    --cream-100: #fffdf7;
+    --cream-200: #fff7e6;
+    --cream-300: #ffe9c2;
     --accent-500: #FF8A00;
     --text: #2C2C2C;
     --white: #FFFFFF;
@@ -40,4 +43,11 @@
     /* Fallback değerinden yeni değişken oluşturuldu */
     --green-100: #eaf6ea;
     /* Fallback değerinden yeni değişken oluşturuldu */
+    --below-hero-bg: var(--cream);
+
+    /* Footer tokens used by layout/_footer.scss */
+    --cream-50: #faf7f1;
+    /* ensure gold/green keys referenced in footer exist */
+    --gold-500: #E5B301;
+    --green-900: #1F3D2B;
 }

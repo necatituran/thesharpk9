@@ -8,11 +8,11 @@
 
     <script>
         (function () {
-          var p = new URLSearchParams(location.search);
-          if (p.get('debug-motion') === '1' || localStorage.getItem('motion-okay') === '1') {
-            document.documentElement.classList.add('motion-okay');
-            localStorage.setItem('motion-okay', '1');
-          }
+            var params = new URLSearchParams(window.location.search);
+            if (params.get('debug-motion') === '1' || localStorage.getItem('motion-okay') === '1') {
+                document.documentElement.classList.add('motion-okay');
+                localStorage.setItem('motion-okay', '1');
+            }
         })();
     </script>
     <?php wp_head(); ?>
@@ -21,96 +21,99 @@
 <body <?php body_class(); ?>>
     <script>
         document.addEventListener('scroll', function () {
-            var header = document.querySelector('.header');
+            var header = document.querySelector('.site-header');
             if (!header) return;
-            if (window.scrollY > 8) header.classList.add('scrolled');
-            else header.classList.remove('scrolled');
+            if (window.scrollY > 8) {
+                header.classList.add('site-header--scrolled');
+            } else {
+                header.classList.remove('site-header--scrolled');
+            }
         });
 
-        // Mobile menu toggle
         document.addEventListener('DOMContentLoaded', function () {
-            var menuToggle = document.querySelector('.mobile-menu-toggle');
-            var mobileMenu = document.querySelector('.mobile-menu');
-            var menuClose = document.querySelector('.mobile-menu-close');
-            if (menuToggle && mobileMenu) {
-                menuToggle.addEventListener('click', function () {
-                    mobileMenu.classList.toggle('active');
+            var toggle = document.querySelector('.site-header__toggle');
+            var mobileMenu = document.querySelector('.site-header__mobile');
+            var close = document.querySelector('.site-header__mobile-close');
+            if (!mobileMenu) return;
+
+            function closeMenu() {
+                mobileMenu.classList.remove('is-active');
+                if (toggle) {
+                    toggle.setAttribute('aria-expanded', 'false');
+                }
+            }
+
+            if (toggle) {
+                toggle.addEventListener('click', function () {
+                    var isOpen = mobileMenu.classList.toggle('is-active');
+                    toggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
                 });
             }
-            if (menuClose && mobileMenu) {
-                menuClose.addEventListener('click', function () {
-                    mobileMenu.classList.remove('active');
-                });
+
+            if (close) {
+                close.addEventListener('click', closeMenu);
             }
+
+            mobileMenu.querySelectorAll('.site-nav__item').forEach(function (link) {
+                link.addEventListener('click', closeMenu);
+            });
         });
     </script>
 
-    <!-- Top Utility Bar -->
-    <div class="top-utility-bar">
-        <div class="contact-info">
-            <i class="fas fa-paw"></i>
-            <span>Trusted Care for Every Paw</span>
-        </div>
-        <img src="<?php echo get_template_directory_uri(); ?>/assets/images/k9sharp_logo.png" alt="The Sharp K9 Logo"
-            class="logo-center shine-logo">
-        <div class="social-icons">
-            <a href="#"><i class="fab fa-instagram"></i></a>
-            <a href="#"><i class="fab fa-facebook-f"></i></a>
-            <a href="#"><i class="fab fa-tiktok"></i></a>
-        </div>
-    </div>
-
-    <!-- Header / Navbar -->
-    <div class="header-wrap">
-        <header class="header">
-            <div class="container">
-                <div class="header-content">
-                    <a href="<?php echo esc_url(home_url('/')); ?>" class="brand">
-                        <img src="<?php echo get_template_directory_uri(); ?>/assets/images/thesharp_logo.png"
-                            alt="The Sharp K9 Wordmark" class="logo">
-                    </a>
-                    <nav class="nav-menu">
-                        <?php
-                        // Eğer özel menü istiyorsan, aşağıdaki satırları kullanabilirsin:
-                        // wp_nav_menu([
-                        //     'theme_location' => 'primary',
-                        //     'container' => false,
-                        //     'menu_class' => '',
-                        //     'fallback_cb' => false
-                        // ]);
-                        ?>
-                        <!-- Statik menü örneği -->
-                        <a href="<?php echo esc_url(home_url('/')); ?>">Home</a>
-                        <a href="#services">Our Services</a>
-                        <a href="#caretakers">Caretakers</a>
-                        <a href="#trainers">Trainers</a>
-                        <a href="#about">About Us</a>
-                    </nav>
-                    <div class="header-cta">
-                        <a href="tel:2404154103" class="call-button">
-                            <i class="fa-solid fa-angles-right"></i>
-                            Get Quote
-                        </a>
-                    </div>
-                    <button class="mobile-menu-toggle">
-                        <i class="fas fa-bars"></i>
-                    </button>
+    <header class="site-header">
+        <div class="site-header__utility">
+            <div class="container site-header__utility-inner">
+                <div class="site-header__contact">
+                    <i class="fas fa-paw" aria-hidden="true"></i>
+                    <span>Trusted Care for Every Paw</span>
+                </div>
+                <img src="<?php echo get_template_directory_uri(); ?>/assets/images/k9sharp_logo.png"
+                    alt="The Sharp K9 Logo" class="site-header__badge shine-logo">
+                <div class="site-header__social">
+                    <a href="#" aria-label="Instagram"><i class="fab fa-instagram" aria-hidden="true"></i></a>
+                    <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f" aria-hidden="true"></i></a>
+                    <a href="#" aria-label="TikTok"><i class="fab fa-tiktok" aria-hidden="true"></i></a>
                 </div>
             </div>
-        </header>
-    </div>
+        </div>
 
-    <!-- Mobile Menu Overlay (fullscreen) -->
-    <div class="mobile-menu">
-        <button class="mobile-menu-close">
-            <i class="fas fa-times"></i>
-        </button>
-        <nav class="mobile-menu-nav">
-            <a href="<?php echo esc_url(home_url('/')); ?>">Home</a>
-            <a href="#services">Our Services</a>
-            <a href="#caretakers">Caretakers</a>
-            <a href="#trainers">Trainers</a>
-            <a href="#about">About Us</a>
-        </nav>
-    </div>
+        <div class="site-header__bar">
+            <div class="container site-header__bar-inner">
+                <a href="<?php echo esc_url(home_url('/')); ?>" class="site-header__brand">
+                    <img src="<?php echo get_template_directory_uri(); ?>/assets/images/thesharp_logo.png"
+                        alt="The Sharp K9 Wordmark" class="site-header__logo">
+                </a>
+                <nav class="site-nav" aria-label="Primary">
+                    <a href="<?php echo esc_url(home_url('/')); ?>" class="site-nav__item">Home</a>
+                    <a href="#services" class="site-nav__item">Our Services</a>
+                    <a href="#caretakers" class="site-nav__item">Caretakers</a>
+                    <a href="#trainers" class="site-nav__item">Trainers</a>
+                    <a href="#about" class="site-nav__item">About Us</a>
+                </nav>
+                <div class="site-header__cta">
+                    <a href="tel:2404154103" class="btn animated-button btn--gold btn--sm">
+                        <i class="fa fa-comments-o" aria-hidden="true"></i>
+                        <span>Get Quote</span>
+                    </a>
+                </div>
+                <button class="site-header__toggle" type="button" aria-expanded="false"
+                    aria-controls="site-header-mobile">
+                    <span class="sr-only">Toggle menu</span>
+                    <i class="fas fa-bars" aria-hidden="true"></i>
+                </button>
+            </div>
+        </div>
 
+        <div class="site-header__mobile" id="site-header-mobile">
+            <button class="site-header__mobile-close" type="button" aria-label="Close menu">
+                <i class="fas fa-times" aria-hidden="true"></i>
+            </button>
+            <nav class="site-nav site-nav--mobile" aria-label="Mobile">
+                <a href="<?php echo esc_url(home_url('/')); ?>" class="site-nav__item">Home</a>
+                <a href="#services" class="site-nav__item">Our Services</a>
+                <a href="#caretakers" class="site-nav__item">Caretakers</a>
+                <a href="#trainers" class="site-nav__item">Trainers</a>
+                <a href="#about" class="site-nav__item">About Us</a>
+            </nav>
+        </div>
+    </header>

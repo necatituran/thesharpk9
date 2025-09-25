@@ -1,0 +1,59 @@
+/* =============================================== */
+/*                    WAVES UTILS                  */
+/* =============================================== */
+
+/* Her section dalgasi icin guvenli katman ve gorunurluk */
+.section,
+.hero,
+#why,
+#testimonials,
+#services {
+  position: relative;
+  z-index: 0; /* waves & content katmanlamasi icin taban */
+}
+
+/* Dalga elemani - hem ust hem alt icin ortak */
+.wave {
+  position: absolute;
+  left: 0; right: 0;
+  line-height: 0;
+  height: auto;
+  display: block;
+  pointer-events: none;
+  z-index: 1;         /* arka plan ustunde, icerik altinda */
+  transform: translateZ(0);
+}
+
+.wave--top    { top: -1px; }
+.wave--bottom { bottom: -1px; }
+
+/* SVG boyutu ve varsayilan fill */
+.wave svg {
+  width: 100%;
+  height: 120px;
+  display: block;
+}
+
+.wave path {
+  fill: var(--wave-fill, var(--below-hero-bg, var(--cream)));
+}
+
+.wave--flip svg {
+  transform: rotate(180deg);
+}
+
+/* Icerik dalganin ustunde kalsin */
+.section > .container,
+.hero .hero-content {
+  position: relative;
+  z-index: 2;
+}
+
+/* Testimonials dalga rengi ve tasma kontrolleri */
+#testimonials.home-testimonials {
+  position: relative;
+  overflow: visible;
+  background: var(--green-800);
+  --wave-fill: var(--cream);
+  color: var(--cream);
+}

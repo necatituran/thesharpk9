@@ -1,0 +1,55 @@
+.caretakers {
+  &__grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: clamp(14px, 2vw, 22px);
+  }
+  
+  &__card {
+    // Card styles
+  }
+  
+  &__header {
+    // Header styles
+  }
+  
+  &__avatar {
+    // Avatar styles
+  }
+  
+  &__id {
+    // ID styles
+  }
+  
+  &__name {
+    // Name styles
+  }
+  
+  &__role {
+    // Role styles
+  }
+  
+  &__body {
+    // Body styles
+  }
+  
+  &__stats {
+    // Stats styles
+  }
+  
+  &__bio {
+    // Bio styles
+  }
+  
+  &__chips {
+    // Chips styles
+  }
+  
+  &__rating {
+    // Rating styles
+  }
+  
+  &__quote {
+    // Quote styles
+  }
+}

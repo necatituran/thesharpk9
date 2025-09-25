@@ -1,158 +1,179 @@
 <?php /* Template Name: Our Services */ ?>
 <?php get_header(); ?>
-<main>
-    <div data-component="HealthBadge"></div>
+<main class="page page--our-services">
 
-    <!-- Hero Aurora Island -->
-    <div class="hero hero--aurora">
-        <div data-island="HeroAurora" data-props='<?php echo json_encode([
-            "title" => "Our Services",
-            "subtitle" => "Modern, tailored care for pets, livestock, and service dogs. Thoughtful routines. Health-first standards.",
-            "ctas" => [
-                ["label" => "Call (240) 415-4103", "href" => "tel:2404154103", "variant" => "primary"],
-                ["label" => "Book Free Consult", "href" => "#contact", "variant" => "ghost"]
-            ],
-            "badges" => ["★ 4.9/5 average", "Insured & CPR/First Aid trained", "Multi-species expertise"],
-            "note" => "Compassion in every visit."
-        ], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES); ?>'>
+    <!-- Hero (React Island) -->
+    <section class="hero theme-cream">
+        <div class="animated-gradient">
+            <div data-island="HeroContainer" data-props='<?php echo json_encode([
+                "headlineStatic" => "Pet",
+                "rotatingWords" => ["Care", "Health", "Happiness"],
+                "subcopy" => "Trainer-led programs for behavior, enrichment, and health—tailored for pets, working and service dogs. Thoughtful routines. Health-first standards.",
+                "ctas" => [
+                    ["label" => "Call (240) 415-4103", "href" => "tel:2404154103", "variant" => "primary"],
+                    ["label" => "Make Appointment", "href" => "#contact", "variant" => "ghost"]
+                ],
+                "stats" => [
+                    ["label" => "Happy clients", "value" => 250, "suffix" => "+"],
+                    ["label" => "Training hours", "value" => 4000, "suffix" => "+"],
+                    ["label" => "5-star satisfaction", "value" => 98, "suffix" => "%"]
+                ],
+                "badges" => [
+                    "Reactivity management",
+                    "Puppy training",
+                    "Obedience training",
+                    "Aggression training",
+                    "Service dog support"
+                ],
+                "footnote" => "⭐️ 4.9/5 average • Insured & CPR/First Aid trained • Multi-species expertise — Compassion in every visit.",
+                "theme" => "cream"
+            ], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES); ?>'>
+            </div>
         </div>
+
         <noscript>
             <div class="container hero__content">
-                <h1 class="hero__title">Our Services</h1>
-                <p class="hero__subtitle">Modern, tailored care for pets, livestock, and service dogs.</p>
+                <h1 class="hero__title">Pet Care</h1>
+                <p class="hero__subtitle">Trainer-led programs for behavior, enrichment, and health.</p>
             </div>
         </noscript>
-    </div>
+    </section>
+
+    <?php
+    $service_cards = [
+        [
+            'id' => 'pet-care',
+            'eyebrow' => ['label' => 'Pet Care', 'icon' => '??'],
+            'title' => 'Pet Care',
+            'session' => 'Typical session: 45–75 min',
+            'dek' => 'Thoughtful, enrichment-focused care for high-maintenance pets. We specialize in pets with complex routines and extra needs.',
+            'bullets' => ['Habitat maintenance', 'Complicated routines', 'Training reinforcement', 'Intense exercise', 'Medication administration', 'Bike rides or jogging'],
+            'media' => [
+                'img' => get_template_directory_uri() . '/assets/images/otsd_1.webp',
+                'alt' => 'Pet Care',
+            ],
+            'cta' => ['label' => 'Learn more / Book', 'href' => '#contact'],
+            'span' => '2x1',
+        ],
+        [
+            'id' => 'livestock',
+            'eyebrow' => ['label' => 'Livestock', 'icon' => '??'],
+            'title' => 'Livestock Care',
+            'session' => 'Typical session: 60–90 min',
+            'dek' => 'Reliable care for barn friends and farm animals, including poultry, goats, horses, and more.',
+            'bullets' => ['Complex feeding', 'Medication administration', 'Turn-out/in', 'Livestock guardian grooming', 'Poultry & waterfowl enrichment', 'Foal/young horse desensitization'],
+            'media' => [
+                'img' => get_template_directory_uri() . '/assets/images/livestock_care.jpg',
+                'alt' => 'Livestock Care',
+            ],
+            'cta' => ['label' => 'Learn more / Book', 'href' => '#contact'],
+            'span' => '1x1',
+        ],
+        [
+            'id' => 'training',
+            'eyebrow' => ['label' => 'Training', 'icon' => '??'],
+            'title' => 'Private Dog Training',
+            'session' => 'Typical session: 75–90 min',
+            'dek' => 'Custom training packages for every dog and goal, matched to your needs and style.',
+            'bullets' => ['Puppy training', 'Obedience', 'Bike-joring', 'Reactivity', 'Aggression'],
+            'media' => [
+                'img' => get_template_directory_uri() . '/assets/images/doggy_1.jpg',
+                'alt' => 'Private Dog Training',
+            ],
+            'cta' => ['label' => 'Learn more / Book', 'href' => '#contact'],
+            'span' => '1x1',
+        ],
+        [
+            'id' => 'otsd',
+            'eyebrow' => ['label' => 'OTSD', 'icon' => '??'],
+            'title' => 'OTSD Support',
+            'session' => 'Typical session: 60 min',
+            'dek' => 'Guidance for self-trained service dog teams and ADA compliance, including public access and rights education.',
+            'bullets' => ['ADA/EEOC/FAA/FHA guidance', 'Task training', 'Public access prep', 'Rights education', 'Ongoing coaching'],
+            'media' => [
+                'img' => get_template_directory_uri() . '/assets/images/otsd_2.webp',
+                'alt' => 'OTSD Support',
+            ],
+            'cta' => ['label' => 'Learn more / Book', 'href' => '#contact'],
+            'span' => '1x1',
+        ],
+    ];
+    ?>
 
     <!-- Service Categories -->
-    <section class="section section--services" id="service-categories" data-component="RevealOnScroll,ServiceHoverVideo"
-        data-target=".svc-card">
-        <div class="container reveal">
-            <h2 class="section-title">Service Categories</h2>
-            <div class="bento">
-                <!-- Pet Care: Primary Card, spans 2 columns -->
-                <article class="svc-card svc-card--primary u-card" itemscope itemtype="https://schema.org/Service">
-                    <div class="svc-media"
-                        data-poster="<?php echo get_template_directory_uri(); ?>/assets/images/otsd_1.webp"
-                        data-video="<?php echo get_template_directory_uri(); ?>/assets/videos/hover-demo.mp4">
-                        <span class="svc-chip">Pet Care</span>
-                        <div class="svc-media-ring">
-                            <img src="<?php echo get_template_directory_uri(); ?>/assets/images/otsd_1.webp"
-                                alt="Pet Care" loading="lazy">
-                        </div>
-                    </div>
-                    <div class="svc-body">
-                        <h3 class="svc-title" itemprop="name">Pet Care</h3>
-                        <div class="svc-meta">Typical session: 45-75 min</div>
-                        <p class="svc-dek" itemprop="description">
-                            Thoughtful, enrichment-focused care for high-maintenance pets. We specialize in
-                            pets with
-                            complex routines and extra needs.
-                        </p>
-                        <ul class="svc-bullets">
-                            <li>Habitat maintenance</li>
-                            <li>Complicated routines</li>
-                            <li>Training reinforcement</li>
-                            <li>Intense exercise</li>
-                            <li>Medication administration</li>
-                            <li>Bike rides or jogging</li>
-                        </ul>
-                    </div>
-                    <a href="#contact" class="svc-cta" rel="nofollow"
-                        aria-label="Learn more or book Pet Care services">Learn more / Book</a>
-                </article>
-
-                <article class="svc-card u-card" itemscope itemtype="https://schema.org/Service">
-                    <div class="svc-media"
-                        data-poster="<?php echo get_template_directory_uri(); ?>/assets/images/livestock_care.jpg"
-                        data-video="<?php echo get_template_directory_uri(); ?>/assets/videos/hover-demo.mp4">
-                        <span class="svc-chip">Livestock</span>
-                        <div class="svc-media-ring">
-                            <img src="<?php echo get_template_directory_uri(); ?>/assets/images/livestock_care.jpg"
-                                alt="Livestock Care" loading="lazy">
-                        </div>
-                    </div>
-                    <div class="svc-body">
-                        <h3 class="svc-title" itemprop="name">Livestock Care</h3>
-                        <div class="svc-meta">Typical session: 60-90 min</div>
-                        <p class="svc-dek" itemprop="description">
-                            Reliable care for barn friends and farm animals, including poultry, goats,
-                            horses, and more.
-                        </p>
-                        <ul class="svc-bullets">
-                            <li>Complex feeding</li>
-                            <li>Medication administration</li>
-                            <li>Turn-out/in</li>
-                            <li>Livestock guardian grooming</li>
-                            <li>Poultry &amp; waterfowl enrichment</li>
-                            <li>Foal/young horse desensitization</li>
-                        </ul>
-                    </div>
-                    <a href="#contact" class="svc-cta" rel="nofollow"
-                        aria-label="Learn more or book Livestock Care services">Learn more / Book</a>
-                </article>
-
-                <article class="svc-card u-card" itemscope itemtype="https://schema.org/Service">
-                    <div class="svc-media"
-                        data-poster="<?php echo get_template_directory_uri(); ?>/assets/images/doggy_1.jpg"
-                        data-video="<?php echo get_template_directory_uri(); ?>/assets/videos/hover-demo.mp4">
-                        <span class="svc-chip">Training</span>
-                        <div class="svc-media-ring">
-                            <img src="<?php echo get_template_directory_uri(); ?>/assets/images/doggy_1.jpg"
-                                alt="Private Dog Training" loading="lazy">
-                        </div>
-                    </div>
-                    <div class="svc-body">
-                        <h3 class="svc-title" itemprop="name">Private Dog Training</h3>
-                        <div class="svc-meta">Typical session: 75-90 min</div>
-                        <p class="svc-dek" itemprop="description">
-                            Custom training packages for every dog and goal, matched to your needs and
-                            style.
-                        </p>
-                        <ul class="svc-bullets">
-                            <li>Puppy training</li>
-                            <li>Obedience</li>
-                            <li>Bike-joring</li>
-                            <li>Reactivity</li>
-                            <li>Aggression</li>
-                        </ul>
-                    </div>
-                    <a href="#contact" class="svc-cta" rel="nofollow"
-                        aria-label="Learn more or book Private Dog Training services">Learn more / Book</a>
-                </article>
-
-                <article class="svc-card u-card" itemscope itemtype="https://schema.org/Service">
-                    <div class="svc-media"
-                        data-poster="<?php echo get_template_directory_uri(); ?>/assets/images/otsd_2.webp"
-                        data-video="<?php echo get_template_directory_uri(); ?>/assets/videos/hover-demo.mp4">
-                        <span class="svc-chip">OTSD</span>
-                        <div class="svc-media-ring">
-                            <img src="<?php echo get_template_directory_uri(); ?>/assets/images/otsd_2.webp"
-                                alt="OTSD Support" loading="lazy">
-                        </div>
-                    </div>
-                    <div class="svc-body">
-                        <h3 class="svc-title" itemprop="name">OTSD Support</h3>
-                        <div class="svc-meta">Typical session: 60 min</div>
-                        <p class="svc-dek" itemprop="description">
-                            Guidance for self-trained service dog teams and ADA compliance, including public
-                            access and
-                            rights education.
-                        </p>
-                        <ul class="svc-bullets">
-                            <li>ADA/EEOC/FAA/FHA guidance</li>
-                            <li>Task training</li>
-                            <li>Public access prep</li>
-                            <li>Rights education</li>
-                            <li>Ongoing coaching</li>
-                        </ul>
-                    </div>
-                    <a href="#contact" class="svc-cta" rel="nofollow"
-                        aria-label="Learn more or book OTSD Support services">Learn more / Book</a>
-                </article>
+    <section class="section section--services aurora-bg aurora-bg--services aurora-bg--paws" id="service-categories"
+        data-component="ServiceBentoGrid" data-allow-motion="true" data-props='<?php
+        echo json_encode([
+            'allowMotion' => true,
+            'cards' => $service_cards,
+        ], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
+        ?>'>
+        <div class="container" data-fallback>
+            <div class="svc-bento svc-bento--fallback">
+                <div class="svc-bento__grid">
+                    <?php foreach ($service_cards as $card):
+                        $span_class = '';
+                        if (!empty($card['span'])) {
+                            $span_class = ' svc-bento__card--' . esc_attr($card['span']);
+                        }
+                        ?>
+                        <article class="svc-bento__card<?php echo $span_class; ?>" <?php if (!empty($card['id'])): ?>
+                                data-card-id="<?php echo esc_attr($card['id']); ?>" <?php endif; ?>>
+                            <?php if (!empty($card['media']['img'])): ?>
+                                <div class="svc-bento__media">
+                                    <img src="<?php echo esc_url($card['media']['img']); ?>"
+                                        alt="<?php echo esc_attr($card['media']['alt'] ?? $card['title']); ?>" loading="lazy"
+                                        decoding="async">
+                                </div>
+                            <?php endif; ?>
+                            <?php if (!empty($card['eyebrow']['label'])): ?>
+                                <div class="svc-bento__eyebrow">
+                                    <span class="svc-bento__pill">
+                                        <?php if (!empty($card['eyebrow']['icon'])): ?>
+                                            <i class="svc-bento__icon"
+                                                aria-hidden="true"><?php echo esc_html($card['eyebrow']['icon']); ?></i>
+                                        <?php endif; ?>
+                                        <span
+                                            class="svc-bento__pill-text"><?php echo esc_html($card['eyebrow']['label']); ?></span>
+                                    </span>
+                                </div>
+                            <?php endif; ?>
+                            <?php if (!empty($card['title'])): ?>
+                                <h3 class="svc-bento__title"><?php echo esc_html($card['title']); ?></h3>
+                            <?php endif; ?>
+                            <?php if (!empty($card['session'])): ?>
+                                <div class="svc-bento__meta"><?php echo esc_html($card['session']); ?></div>
+                            <?php endif; ?>
+                            <?php if (!empty($card['dek'])): ?>
+                                <p class="svc-bento__dek"><?php echo esc_html($card['dek']); ?></p>
+                            <?php endif; ?>
+                            <?php if (!empty($card['bullets'])): ?>
+                                <ul class="svc-bento__bullets">
+                                    <?php foreach ($card['bullets'] as $item): ?>
+                                        <li><?php echo esc_html($item); ?></li>
+                                    <?php endforeach; ?>
+                                </ul>
+                            <?php endif; ?>
+                            <?php if (!empty($card['cta']['href']) && !empty($card['cta']['label'])): ?>
+                                <a class="svc-bento__cta" href="<?php echo esc_url($card['cta']['href']); ?>"
+                                    rel="nofollow"><?php echo esc_html($card['cta']['label']); ?></a>
+                            <?php endif; ?>
+                        </article>
+                    <?php endforeach; ?>
+                </div>
             </div>
         </div>
-
+        <noscript>
+            <div class="container">
+                <h2 class="section-title">Service Categories</h2>
+                <ul>
+                    <li><strong>Pet Care:</strong> Thoughtful, enrichment-focused care...</li>
+                    <li><strong>Livestock Care:</strong> Reliable care for farm animals...</li>
+                    <li><strong>Private Dog Training:</strong> Custom training packages...</li>
+                    <li><strong>OTSD Support:</strong> Guidance for self-trained teams...</li>
+                </ul>
+            </div>
+        </noscript>
     </section>
 
     <!-- Why Choose Us -->
@@ -392,8 +413,8 @@
         <div class="container reveal">
             <h2 class="section-title">Ready to get started?</h2>
             <div class="cta-strip">
-                <a href="tel:2404154103" class="btn btn-primary shine">Call (240) 415-4103</a>
-                <a href="#contact" class="btn btn-ghost">Book Free Consult</a>
+                <a href="tel:2404154103" class="btn animated-button btn--ghost-cream">Call (240) 415-4103</a>
+                <a href="#contact" class="btn btn--ghost">Book Free Consult</a>
             </div>
         </div>
     </section>

@@ -50,32 +50,6 @@
     }
 }
 
-@media (min-width: 992px) {
-    .process--zigzag .stepper {
-        grid-template-columns: 1fr 1fr;
-        column-gap: 70px;
-    }
-
-    .process--zigzag .step:nth-child(odd) {
-        grid-column: 1 / span 1;
-        grid-template-columns: 1fr 110px;
-        text-align: right;
-    }
-
-    .process--zigzag .step:nth-child(even) {
-        grid-column: 2 / span 1;
-        grid-template-columns: 110px 1fr;
-        text-align: left;
-    }
-
-    .process--zigzag .step:nth-child(odd) .step-icon {
-        grid-area: 1 / 2;
-    }
-
-    .process--zigzag .step:nth-child(even) .step-icon {
-        grid-area: 1 / 1;
-    }
-}
 
 @media (min-width: 1000px) {
     .coverage {

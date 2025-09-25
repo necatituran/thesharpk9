@@ -1,0 +1,30 @@
+/* Animated paw-print overlay blended with aurora */
+.aurora-bg.aurora-bg--services.aurora-bg--paws {
+  position: relative;
+  isolation: isolate;
+}
+
+.aurora-bg.aurora-bg--services.aurora-bg--paws::after {
+  content: "";
+  position: absolute;
+  inset: -8%;
+  z-index: -1;
+  opacity: 0.1;
+  background-image:
+    radial-gradient(40% 30% at 15% 20%, rgba(231, 198, 87, 0.18), transparent 60%),
+    radial-gradient(45% 35% at 85% 70%, rgba(47, 166, 106, 0.18), transparent 60%),
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='96' height='96' viewBox='0 0 96 96' fill='none'><g fill='%232b6b49' fill-opacity='0.22'><circle cx='25' cy='25' r='10'/><circle cx='55' cy='25' r='8'/><circle cx='70' cy='45' r='7'/><circle cx='40' cy='20' r='6'/><path d='M20 60c0-12 18-12 18 0 0 8-9 12-18 12s-9-4-9-12c0-12 9-12 9 0z'/></g></svg>");
+  background-repeat: repeat;
+  background-size: auto, auto, 180px 180px;
+  background-position: 0% 0%, 0% 0%, 0% 0%;
+}
+
+:where(html.motion-okay, [data-allow-motion="true"]) .aurora-bg.aurora-bg--services.aurora-bg--paws::after {
+  animation: paws-aurora-drift 28s ease-in-out infinite alternate;
+}
+
+@keyframes paws-aurora-drift {
+  0%   { background-position: 0% 0%, 0% 0%, 0% 0%; }
+  50%  { background-position: 80% 40%, 10% 60%, 30% 20%; }
+  100% { background-position: 20% 80%, 80% 20%, 60% 40%; }
+}

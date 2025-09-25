@@ -1,0 +1,46 @@
+.rotating-text .headline{ display:inline-flex; align-items:baseline; gap:.2em; flex-wrap:wrap; }
+.rotating-text h1{ font-size: clamp(2.1rem, 5vw, 3.5rem); font-weight:900; line-height:1.06; }
+.rotating-text .word-rotating .highlight{
+  background:#facc15; padding:.06em .28em; border-radius:8px; box-shadow:0 6px 16px rgba(202,138,4,.35);
+}
+
+.rotating-text .headline .word-static,
+.rotating-text .headline .word-rotating {
+  white-space: nowrap;
+}
+
+.rotating-text .headline .word-static {
+  display: inline-block;
+}
+
+.rotating-text .headline .word-rotating,
+.rotating-text .headline .word-rotating .highlight {
+  display: inline-block;
+  background: #facc15;
+  padding: 0.06em 0.28em;
+  border-radius: 8px;
+  box-shadow: 0 6px 16px rgba(202, 138, 4, 0.35);
+  line-height: 1;
+}
+
+.rotating-text .headline .word-rotating.is-animating .highlight {
+  animation: fadeRotate 0.6s ease forwards;
+}
+
+@keyframes fadeRotate {
+  0%, 10% {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  15%, 45% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  50%, 60% {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  100% {
+    opacity: 0;
+  }
+}

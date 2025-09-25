@@ -101,6 +101,19 @@ if (!function_exists('petcare_enqueue_assets')) {
         // Enqueue React islands bundle if available
         $bundle = petcare_get_latest_islands_bundle();
         if ($bundle) {
+            // If there is a matching CSS file from the Vite build, enqueue it before the JS
+            $bundle_dir = dirname($bundle['path']);
+            $css_files = glob($bundle_dir . '/islands.*.css');
+            if ($css_files && isset($css_files[0]) && file_exists($css_files[0])) {
+                $css_path = $css_files[0];
+                $css_uri = str_replace(get_template_directory(), get_template_directory_uri(), $css_path);
+                wp_enqueue_style(
+                    'petcare-islands-style',
+                    $css_uri,
+                    array('petcare-main'),
+                    filemtime($css_path)
+                );
+            }
             wp_enqueue_script(
                 'petcare-islands',
                 $bundle['uri'],

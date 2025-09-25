@@ -1,0 +1,78 @@
+.eyebrow-badge{
+  display:inline-flex; align-items:center; gap:8px;
+  padding:6px 10px; border-radius:9999px;
+  background:rgba(255,255,255,.10);
+  border:1px solid rgba(255,255,255,.18);
+  color:#fff; font-weight:700; font-size:.85rem;
+  box-shadow: 0 10px 22px rgba(0,0,0,.18), inset 0 1px 0 rgba(255,255,255,.12);
+}
+.eyebrow-badge .icon{ width:18px; height:18px; fill:#facc15; filter: drop-shadow(0 1px 0 rgba(0,0,0,.25)); }
+
+.svc-bento {
+  &__eyebrow {
+    margin-bottom: clamp(12px, 1.8vw, 18px);
+  }
+
+  &__pill {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.4rem 0.85rem 0.4rem 0.7rem;
+    border-radius: 999px;
+    border: 1px solid transparent;
+    background:
+      linear-gradient(135deg, rgba(255, 255, 255, 0.65), rgba(255, 255, 255, 0.4)) padding-box,
+      linear-gradient(135deg, rgba(229, 179, 1, 0.85), rgba(50, 120, 80, 0.85)) border-box;
+    color: var(--green-900);
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    font-size: clamp(0.75rem, 1.6vw, 0.9rem);
+  }
+
+  &__pill::after {
+    content: "";
+    position: absolute;
+    inset: -20%;
+    border-radius: inherit;
+    background: radial-gradient(50% 50% at 30% 20%, rgba(255, 255, 255, 0.55), transparent 70%);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.4s ease;
+  }
+
+  &__icon {
+    font-style: normal;
+    font-size: clamp(0.95rem, 2vw, 1.1rem);
+    line-height: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  &__pill-text {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.2rem;
+    white-space: nowrap;
+  }
+}
+
+:where(html.motion-okay, [data-allow-motion="true"]) .svc-bento.is-animated .svc-bento__pill::after {
+  animation: svc-bento-pill-shimmer 6s ease-in-out infinite;
+}
+
+@keyframes svc-bento-pill-shimmer {
+  0% {
+    opacity: 0;
+    transform: translate3d(-10%, -6%, 0);
+  }
+  45% {
+    opacity: 0.4;
+    transform: translate3d(6%, 8%, 0);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(-8%, -4%, 0);
+  }
+}

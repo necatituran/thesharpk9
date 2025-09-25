@@ -1,8 +1,5 @@
-/* abstracts & utils */
+/* tokens */
 @use "abstracts/variables";
-@use "utils/animations";
-@use "utils/helpers";
-@use "utils/fixed-elements";
 
 /* base */
 @use "base/reset";
@@ -12,9 +9,8 @@
 @use "layout/grid";
 @use "layout/header";
 @use "layout/footer";
-@use "layout/responsive";
 
-/* all components (global import for full restore) */
+/* shared components */
 @use "components/buttons";
 @use "components/cards";
 @use "components/hero";
@@ -28,6 +24,7 @@
 @use "components/cta-final";
 @use "components/value-props";
 @use "components/otsd";
+@use "components/services";
 @use "components/caretakers";
 @use "components/why";
 @use "components/process";
@@ -39,6 +36,27 @@
 @use "components/forms";
 @use "components/vendor-buttons";
 @use "components/float-cta";
+@use "components/aurora-bg";
+@use "components/bento-grid";
+@use "components/eyebrow-badge";
+@use "components/bg-paws";
+@use "components/animated-gradient";
+@use "components/rotating-text";
+@use "components/buttons-3d";
+@use "components/floating-image";
+@use "components/hero-layout";
+@use "components/shuffle-gallery";
+@use "components/team-block";
+@use "components/caretakers-block";
+@use "components/missing-stubs";
 
-/* page bundle(s) — allowed to coexist; we'll slim this later */
+/* utilities */
+@use "utils/animations";
+@use "utils/helpers";
+@use "utils/fixed-elements";
+@use "utils/waves";
+
+/* pages */
+@use "pages/sections";
 @use "pages/our-services";
+@use "pages/caretakers-page";

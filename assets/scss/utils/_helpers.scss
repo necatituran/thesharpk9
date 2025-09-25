@@ -1,6 +1,18 @@
 /* =============================================== */
 /*                 YARDIMCI SINIFLAR (UTILITIES)    */
 /* =============================================== */
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+/* =============================================== */
 .u-card {
     background: var(--pc-surface);
     border-radius: var(--pc-radius);
@@ -30,4 +42,14 @@
 
 .shine:hover::after {
     animation: sweep 900ms ease;
+}
+
+.text-muted {
+  color: var(--pc-muted) !important;
+}
+.text-accent {
+  color: var(--gold-500) !important;
+}
+.text-primary {
+  color: var(--green-900) !important;
 }

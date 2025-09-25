@@ -1,0 +1,39 @@
+:root { --oval: clamp(360px, 44vw, 720px); }
+
+.dog-stage{ position:relative; width:100%; display:flex; justify-content:center; }
+.dog-frame{
+  position:absolute; top:50%; left:50%; transform:translate(-50%,-50%);
+  width: var(--oval);
+  height: calc(var(--oval) * 1.22);
+  border-radius: 50%;
+  background: radial-gradient(60% 60% at 50% 45%, rgba(255,255,255,.06), rgba(0,0,0,.12)),
+              linear-gradient(180deg, #1a5f37, #174f30);
+  box-shadow: 0 28px 60px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.35);
+  backdrop-filter: blur(16px) saturate(120%);
+}
+/* Ensure no old pseudo-elements from previous versions */
+.dog-frame::before, .dog-frame::after { content:none !important; }
+
+.floating-image{
+  position:relative; z-index:1;
+  width: clamp(340px, 36vw, 640px);
+  height:auto;
+  filter: drop-shadow(0 18px 28px rgba(0,0,0,.35));
+  transition: filter .35s ease;
+}
+
+.badge-stack{ position:relative; }
+@media (min-width:981px){
+  .hero .right .hero-badge:nth-child(1){ position:absolute; right: 8%; top: 8%; }
+  .hero .right .hero-badge:nth-child(2){ position:absolute; right: -2%; top: 44%; }
+  .hero .right .hero-badge:nth-child(3){ position:absolute; right: 16%; top: 70%; }
+}
+
+@keyframes idleFloat {
+  0%,100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+/* Cleanup: disable any old pseudo-elements that might draw extra shapes */
+.dog-stage::before, .dog-stage::after,
+.dog-frame::before, .dog-frame::after { content:none !important; }

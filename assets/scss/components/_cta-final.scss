@@ -1,36 +1,45 @@
 /* =============================================== */
-/*                OUR SERVICES — Final CTA         */
+/*                Final CTA (front page)           */
 /* =============================================== */
-.section--cta-final {
-    background: var(--gold-500);
-    padding-block: clamp(2.5rem, 7vw, 4.5rem);
-    text-align: center;
+
+.section--cta-final.cta-final {
+  background: linear-gradient(180deg, rgba(6,51,35,.95), rgba(6,51,35,1));
+  color: #fff;
+  padding-block: clamp(2.5rem, 7vw, 4.5rem);
 }
 
 .section--cta-final .container {
-    max-width: 600px;
+  /* 600px kilidini kaldır */
+  max-width: var(--container-max, 1200px);
 }
 
-.section--cta-final .section-title {
-    color: var(--green-900);
-    margin-bottom: 1.2em;
+.section--cta-final .cta-final__row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+  flex-wrap: wrap;
 }
 
-.section--cta-final .cta-strip {
-    display: flex;
-    gap: 1.2rem;
-    justify-content: center;
-    margin-top: 0.5em;
+.section--cta-final .cta-final__copy {
+  max-inline-size: 58ch; /* metin satır uzunluğu kontrol */
 }
 
-.section--cta-final .btn-primary {
-    background: var(--green-900);
-    color: var(--gold-500);
-    border: none;
+.section--cta-final .cta-final__actions {
+  display: flex;
+  gap: 1rem;
+  flex-shrink: 0;
 }
 
-.section--cta-final .btn-ghost {
-    background: transparent;
-    color: var(--green-900);
-    border: 2px solid var(--green-900);
+/* Doğru sınıf: btn--primary */
+.section--cta-final .btn--primary {
+  background: var(--gold-500);
+  color: var(--green-900);
+  border: none;
+  box-shadow: 0 10px 30px rgba(0,0,0,.25);
 }
+
+.section--cta-final .btn-3d { margin-right: .5rem; }
+
+/* Front page’de sızan “Apply” gibi global float CTA’yı kapat */
+.home .float-cta { display: none; }

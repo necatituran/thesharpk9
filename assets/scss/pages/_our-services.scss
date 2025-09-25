@@ -18,3 +18,7 @@
 @use "../components/hiring";
 /* If this page uses the aurora hero, keep this; otherwise remove later */
 @use "../components/hero-aurora";
+
+.page.page--our-services, .page.page--caretakers {
+  .section-title { color: inherit; }
+}

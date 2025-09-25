@@ -1,0 +1,98 @@
+/* ===================================================== */
+/* Button System: base + animated + modifiers            */
+/* ===================================================== */
+
+.btn {
+  --btn-bg1: var(--gold-400, #facc15);
+  --btn-bg2: var(--gold-600, #ca8a04);
+  --btn-shadow: #92400e;
+  --btn-text: #fff;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .5rem;
+
+  padding: clamp(.7rem, 1.6vw, 1rem) clamp(1.1rem, 2.6vw, 1.6rem);
+  font-weight: 700;
+  font-size: clamp(.95rem, 1.1vw, 1.05rem);
+  line-height: 1;
+  border-radius: 9999px;
+  border: 0;
+  cursor: pointer;
+  text-decoration: none;
+  color: var(--btn-text);
+  background: linear-gradient(to bottom, var(--btn-bg1), var(--btn-bg2));
+  box-shadow: 0 6px var(--btn-shadow);
+  transition: transform .2s ease, box-shadow .2s ease, filter .2s ease;
+  will-change: transform, box-shadow;
+}
+
+.btn:hover { transform: translateY(-3px); box-shadow: 0 10px var(--btn-shadow), 0 0 24px rgba(0,0,0,.12); }
+.btn:active { transform: translateY(2px); box-shadow: 0 4px var(--btn-shadow); }
+@media (prefers-reduced-motion: reduce) {
+  .btn { transition: none; }
+}
+
+/* effect alias for geriye dönük uyum */
+.animated-button { @extend .btn; }
+
+/* =================== Color modifiers ================== */
+
+/* Gold (default primary) */
+.btn--gold {
+  --btn-bg1: var(--gold-400, #facc15);
+  --btn-bg2: var(--gold-600, #ca8a04);
+  --btn-shadow: #92400e;
+  --btn-text: #1f3d2b; /* okunurluk için hafif koyu metin de tercih edilebilir */
+}
+
+/* Cream (brand cream ile – kontrast için yeşil metin) */
+.btn--cream {
+  --btn-bg1: var(--cream-200, #fff7e6);
+  --btn-bg2: var(--cream-300, #ffe9c2);
+  --btn-shadow: #b08b54;
+  --btn-text: var(--green-900, #063323);
+}
+
+/* Green (ikincil “call” için alternatif) */
+.btn--green {
+  --btn-bg1: #2e7d5b;
+  --btn-bg2: #1e6b4c;
+  --btn-shadow: #124b34;
+  --btn-text: #fff;
+}
+
+/* Ghost/Cream outline (daha hafif alternatif) */
+.btn--ghost-cream {
+  background: rgba(255,255,255,.12);
+  color: var(--cream-100, #fffdf7);
+  border: 1px solid rgba(255,255,255,.35);
+  box-shadow: 0 6px rgba(255,255,255,.2);
+}
+.btn--ghost-cream:hover { background: rgba(255,255,255,.18); }
+
+/* =================== Size modifiers =================== */
+
+.btn--sm {
+  padding: .6rem 1rem;
+  font-size: .95rem;
+  box-shadow: 0 4px var(--btn-shadow);
+}
+
+/* CTA-final düzeni */
+.section--cta-final .cta-final__actions {
+  display: flex; gap: 1rem; flex-wrap: wrap; justify-content: center;
+}
+.section--cta-final .cta-final__actions .btn {
+  min-width: clamp(12rem, 24vw, 18rem); /* mobilde devasa olmasın, ama dokunması kolay olsun */
+}
+
+/* dar ekran optimizasyonu */
+@media (max-width: 640px) {
+  .section--cta-final .cta-final__actions .btn {
+    width: min(100%, 22rem);
+    font-size: .95rem;
+    padding: .7rem 1.1rem;
+  }
+}

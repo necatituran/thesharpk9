@@ -7,7 +7,7 @@
     display: grid;
     place-items: center;
     background-color: var(--green-900);
-    overflow: clip;
+    overflow: visible; /* dalga gorunur kalsin */
 }
 
 .hero-video {
@@ -15,6 +15,7 @@
     inset: 0;
     width: 100%;
     height: 100%;
+    overflow: hidden;           /* tasmayi video icinde kes */
 }
 
 .hero-video video {
@@ -39,6 +40,8 @@
     text-align: center;
     color: var(--cream);
     padding-inline: clamp(16px, 4vw, 40px);
+    justify-self: center;
+    margin-inline: auto;
     animation: hero-in 600ms ease both;
 }
 

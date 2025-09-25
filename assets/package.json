@@ -1,5 +1,12 @@
+
 {
-  "devDependencies": {
+  "scripts": {
+    "build:css": "cd assets && npx sass scss:css --no-source-map && npx postcss css/*.css --replace --use autoprefixer",
+    "watch:css": "cd assets && npx sass scss:css --watch --no-source-map",
+    "islands:build": "cd react-islands && npm run build",
+    "build:all": "npm run build:css && npm run islands:build && node build-react-islands.js"
+  },
+    "devDependencies": {
     "sass": "^1.93.0"
   }
 }

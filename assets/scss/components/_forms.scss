@@ -59,7 +59,7 @@
     gap: 8px;
     margin: 6px 0;
     font-size: 13px;
-    color: #3c4b42;
+    color: var(--text);
 }
 
 .f-submit {
@@ -70,7 +70,7 @@
 .f-note {
     text-align: center;
     font-size: 12px;
-    color: #5a6a60;
+    color: var(--pc-muted);
     margin-top: 6px;
     margin-bottom: 0;
 }

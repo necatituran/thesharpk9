@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vivid 3D Hero Section Demo</title>
+    <link rel="stylesheet" href="/wp-content/themes/petcare-wp-theme/assets/css/main.css">
+    <style>
+        body {
+            margin: 0;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+            background-color: #f8f9fa;
+        }
+
+        .demo-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .demo-heading {
+            text-align: center;
+            margin-bottom: 2rem;
+            color: var(--green-900);
+        }
+
+        .demo-description {
+            text-align: center;
+            margin-bottom: 3rem;
+            color: var(--pc-muted);
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="demo-container">
+        <h1 class="demo-heading">Vivid 3D Hero Section</h1>
+        <p class="demo-description">This demo showcases the updated hero section with vivid animations, 3D buttons, and
+            floating image effects.</p>
+    </div>
+
+    <div data-component="HeroContainer"
+        data-props='{"subtitle": "Professional pet care services that bring joy to your furry friends and peace of mind to you."}'>
+    </div>
+
+    <script type="module" src="/wp-content/themes/petcare-wp-theme/dist/react-islands/islands.DT6A_Tph.js"></script>
+</body>
+
+</html>

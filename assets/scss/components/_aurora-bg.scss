@@ -1,0 +1,85 @@
+﻿.aurora-bg {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background-color: rgba(31, 61, 43, 0.92);
+  color: var(--cream);
+
+  &::before,
+  &::after {
+    content: "";
+    position: absolute;
+    inset: -12%;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  &::before {
+    background:
+      radial-gradient(60% 50% at 20% 25%, rgba(229, 179, 1, 0.24), transparent 70%),
+      radial-gradient(50% 45% at 80% 18%, rgba(87, 190, 135, 0.18), transparent 75%),
+      radial-gradient(70% 60% at 50% 80%, rgba(31, 61, 43, 0.45), transparent 80%);
+    opacity: 0.85;
+  }
+
+  &::after {
+    background:
+      conic-gradient(from 120deg,
+        rgba(229, 179, 1, 0.65),
+        rgba(31, 61, 43, 0.35),
+        rgba(229, 179, 1, 0.45),
+        rgba(31, 61, 43, 0.4),
+        rgba(229, 179, 1, 0.65)
+      );
+    background-size: 160% 160%;
+    opacity: 0.32;
+    mix-blend-mode: screen;
+    transform: rotate(4deg);
+  }
+
+  > * {
+    position: relative;
+    z-index: 1;
+  }
+
+  &--services {
+    background-color: rgba(16, 32, 24, 0.94);
+    color: var(--cream);
+  }
+}
+
+:where(html.motion-okay, [data-allow-motion="true"]) .aurora-bg::after {
+  animation: aurora-bg-pan 22s ease-in-out infinite alternate;
+}
+
+:where(html.motion-okay, [data-allow-motion="true"]) .aurora-bg::before {
+  animation: aurora-bg-breathe 26s ease-in-out infinite alternate;
+}
+
+@keyframes aurora-bg-pan {
+  0% {
+    transform: rotate(4deg) scale(1.05) translate3d(-6%, -4%, 0);
+    opacity: 0.28;
+  }
+  50% {
+    transform: rotate(6deg) scale(1.08) translate3d(4%, 5%, 0);
+    opacity: 0.4;
+  }
+  100% {
+    transform: rotate(3deg) scale(1.02) translate3d(-3%, 2%, 0);
+    opacity: 0.3;
+  }
+}
+
+@keyframes aurora-bg-breathe {
+  0% {
+    opacity: 0.75;
+  }
+  50% {
+    opacity: 0.92;
+  }
+  100% {
+    opacity: 0.78;
+  }
+}
+

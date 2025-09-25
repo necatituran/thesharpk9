@@ -4,7 +4,17 @@
     "scss:watch": "sass --watch assets/scss/main.scss assets/css/main.css",
     "scss:prod": "sass --no-source-map --style=compressed assets/scss/main.scss assets/css/main.css",
     "postcss:fix": "postcss assets/css/main.css --use autoprefixer -o assets/css/main.css",
-    "build:css": "npm run scss:prod && npm run postcss:fix"
+    "build:css": "npm run scss:prod && npm run postcss:fix",
+    "dev:css": "npm run scss:dev && npm run postcss:fix",
+
+    "islands:build": "npm --prefix react-islands run build",
+    "islands:dev": "npm --prefix react-islands run dev",
+
+    "copy:islands": "node build-react-islands.js",
+
+    "build:all": "npm run build:css && npm run islands:build && npm run copy:islands",
+
+    "dev": "npm run scss:watch"
   },
   "devDependencies": {
     "sass": "^1.77.0",

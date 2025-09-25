@@ -1,105 +1,433 @@
 /* islands_patch.css — loaded AFTER main.css, scoped to /our-services only */
 :root {
-    --pc-primary: #1F3D2B;
-    --pc-bg: #F6F1E5;
-    --pc-card: #fff;
-    --pc-radius: 16px;
-    --pc-shadow: 0 2px 12px rgba(0, 0, 0, .06);
+  --pc-primary: #1F3D2B;
+  --pc-bg: #F6F1E5;
+  --pc-card: #fff;
+  --pc-radius: 16px;
+  --pc-shadow: 0 2px 12px rgba(0, 0, 0, .06);
 }
 
 /* container + section rhythm */
 body.page-id-11 .container {
-    max-width: 1100px;
-    margin-inline: auto;
-    padding-inline: 16px;
+  max-width: 1100px;
+  margin-inline: auto;
+  padding-inline: 16px;
 }
 
 body.page-id-11 .section {
-    padding: clamp(32px, 4vw, 64px) 0;
+  padding: clamp(32px, 4vw, 64px) 0;
 }
 
 /* HERO (keep content above the video) */
+body.page-id-11 .hero--aurora {
+  position: relative;
+  min-height: 56vh;
+  color: #fff;
+  overflow: hidden;
+  /* Ensure aurora doesn't spill */
+  isolation: isolate;
+  /* Create new stacking context for pseudo-elements */
+}
+
+body.page-id-11 .hero--aurora .hero__video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 0;
+}
+
+body.page-id-11 .hero--aurora::before,
+body.page-id-11 .hero--aurora::after {
+  content: "";
+  position: absolute;
+  inset: -10%;
+  /* Slightly larger to ensure full coverage on animation */
+  pointer-events: none;
+  z-index: -2;
+  /* Behind content and overlay */
+}
+
+body.page-id-11 .hero--aurora::before {
+  background:
+    radial-gradient(40% 35% at 20% 30%, color-mix(in srgb, var(--green-900, #254b3f) 65%, #000 35%) 0%, transparent 60%),
+    radial-gradient(35% 40% at 80% 20%, color-mix(in srgb, var(--gold-500, #d4af37) 75%, #ffffff 25%) 0%, transparent 65%),
+    radial-gradient(45% 40% at 60% 80%, color-mix(in srgb, var(--green-900, #254b3f) 55%, #00ffcc 15%) 0%, transparent 70%);
+  animation: auroraShift 26s ease-in-out infinite alternate;
+  filter: blur(48px) saturate(120%);
+}
+
+body.page-id-11 .hero--aurora::after {
+  inset: -12%;
+  z-index: -1;
+  /* Between aurora and content */
+  opacity: 0.35;
+  mix-blend-mode: soft-light;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='grain'%3E%3CfeTurbulence baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3CfeComponentTransfer%3E%3CfeFuncA type='table' tableValues='0 0 .035 .065'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23grain)'/%3E%3C/svg%3E");
+  background-size: 180px 180px;
+  animation: grainMove 8s linear infinite;
+}
+
+@keyframes auroraShift {
+  0% {
+    transform: translate3d(-2%, -1%, 0) scale(1.02) rotate(0deg);
+  }
+
+  100% {
+    transform: translate3d(2%, 1%, 0) scale(1.06) rotate(3deg);
+  }
+}
+
+@keyframes grainMove {
+  0% {
+    transform: translate(0, 0);
+  }
+
+  100% {
+    transform: translate(-10%, -6%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  body.page-id-11 .hero--aurora::before,
+  body.page-id-11 .hero--aurora::after {
+    animation: none;
+  }
+}
+
+body.page-id-11 .hero--aurora .hero__overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(0, 0, 0, .35), rgba(0, 0, 0, .6));
+  z-index: 1;
+  pointer-events: none;
+}
+
+body.page-id-11 .hero--aurora .hero__content {
+  position: relative;
+  z-index: 2;
+  padding-bottom: 100px;
+  /* Space for CTA footer */
+}
+
+body.page-id-11 .hero--aurora .hero__cta-footer {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  background: rgba(0, 0, 0, 0.4);
+  /* Translucent background for the footer */
+  padding: 16px 0;
+  z-index: 3;
+  /* Above other hero elements */
+}
+
+body.page-id-11 .hero--aurora .hero__cta-footer .hero__ctas {
+  display: flex;
+  gap: 16px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+body.page-id-11 .hero--aurora .hero__cta-footer .btn {
+  min-width: 180px;
+  text-align: center;
+}
+
+/* Original hero-services styles, adjusted for new structure */
 body.page-id-11 .section--hero-services {
-    position: relative;
-    min-height: 56vh;
-    color: #fff;
-}
-
-body.page-id-11 .section--hero-services .hero-bg {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    z-index: 0;
-}
-
-body.page-id-11 .section--hero-services .hero-overlay {
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(180deg, rgba(0, 0, 0, .35), rgba(0, 0, 0, .6));
-    z-index: 1;
-    pointer-events: none;
-}
-
-body.page-id-11 .section--hero-services .container {
-    position: relative;
-    z-index: 2;
+  /* This class might still be used by WordPress, but the React component handles the inner structure */
+  /* Ensure it doesn't conflict with .hero--aurora */
 }
 
 /* SERVICES grid */
 body.page-id-11 .section--services .bento {
-    display: grid;
-    grid-template-columns: repeat(12, minmax(0, 1fr));
-    gap: clamp(12px, 1.6vw, 20px);
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: clamp(12px, 1.6vw, 20px);
 }
 
 body.page-id-11 .svc-card {
-    grid-column: span 6;
-    background: var(--pc-card);
-    border-radius: var(--pc-radius);
-    overflow: hidden;
-    box-shadow: var(--pc-shadow);
+  grid-column: span 6;
+  background: var(--pc-card);
+  border-radius: var(--pc-radius);
+  overflow: hidden;
+  box-shadow: var(--pc-shadow);
 }
 
 body.page-id-11 .svc-card--primary {
-    grid-column: span 12;
+  grid-column: span 12;
 }
 
 /* media framing (image/video fill) */
 body.page-id-11 .svc-media {
-    position: relative;
-    aspect-ratio: 16/9;
-    background: #000;
+  position: relative;
+  aspect-ratio: 16/9;
+  background: #000;
 }
 
 body.page-id-11 .svc-media img,
 body.page-id-11 .svc-media video {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  -o-object-fit: cover;
+  object-fit: cover;
 }
 
 /* Coverage map sizing */
 body.page-id-11 .coverage-map {
-    min-height: 380px;
+  min-height: 380px;
 }
 
 body.page-id-11 .coverage-map .coverage-map__leaflet {
-    height: 100%;
-    min-height: 360px;
+  height: 100%;
+  min-height: 360px;
 }
 
 /* Reveal safety net (keep LAST so it wins the cascade) */
 html.js .reveal {
-    opacity: 1 !important;
-    transform: none !important;
-    visibility: visible !important;
+  opacity: 1 !important;
+  transform: none !important;
+  visibility: visible !important;
 }
 
 .reveal {
-    will-change: opacity, transform;
-    transition: opacity .4s ease, transform .4s ease;
+  will-change: opacity, transform;
+  transition: opacity .4s ease, transform .4s ease;
 }
+
+/* === Caretakers Bento Variant === */
+.svc-bento--team {
+  position: relative;
+
+  .svc-bento__grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(20px, 2.5vw, 28px);
+  }
+
+  .svc-bento__card {
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 18px;
+    backdrop-filter: blur(8px);
+    box-shadow: 0 12px 34px rgba(0, 0, 0, 0.22);
+    transition: transform 0.35s ease, box-shadow 0.35s ease;
+  }
+
+  .svc-bento__card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 18px 44px rgba(212, 175, 55, 0.35);
+  }
+
+  .svc-bento__media--avatar {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 14px;
+  }
+
+  .svc-bento__media--avatar img {
+    width: 132px;
+    height: 132px;
+    -o-object-fit: cover;
+    object-fit: cover;
+    border-radius: 999px;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.25);
+    transition: transform 0.4s ease, filter 0.4s ease;
+  }
+
+  .svc-bento__card:hover .svc-bento__media--avatar img {
+    transform: scale(1.04);
+    filter: brightness(1.04) saturate(1.05);
+  }
+
+  .svc-bento__title {
+    color: rgba(255, 255, 255, 0.96);
+    text-shadow: 0 2px 14px rgba(0, 0, 0, 0.35);
+  }
+
+  .svc-bento__dek,
+  .svc-bento__meta,
+  .svc-bento__bullets li,
+  .svc-bento__details {
+    color: rgba(255, 255, 255, 0.85);
+  }
+
+  .svc-bento__bullets {
+    list-style: none;
+    margin: 0 0 12px;
+    padding-left: 0;
+    display: grid;
+    gap: 6px;
+  }
+
+  .svc-bento__bullets--tight li {
+    margin-bottom: 4px;
+  }
+
+  .svc-bento__bullets li {
+    position: relative;
+    padding-left: 18px;
+  }
+
+  .svc-bento__bullets li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0.55em;
+    width: 8px;
+    height: 8px;
+    border-radius: 999px;
+    background: var(--caretaker-bullet, #2fa66a);
+    transform: translateY(-50%);
+  }
+
+  .svc-bento__details {
+    margin-top: 8px;
+  }
+
+  .svc-bento__details summary {
+    cursor: pointer;
+    font-weight: 600;
+    margin-bottom: 6px;
+    list-style: none;
+    color: rgba(255, 255, 255, 0.92);
+  }
+
+  .svc-bento__details summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .svc-bento__details[open] summary {
+    color: rgba(255, 255, 255, 1);
+  }
+
+  .svc-bento__cta {
+    display: inline-block;
+    font-weight: 700;
+    padding: 10px 14px;
+    border-radius: 12px;
+    color: var(--green-900, #254b3f);
+    background: linear-gradient(180deg, var(--gold-500, #d4af37) 0%, rgba(255, 243, 167, 0.95) 50%, var(--gold-500, #d4af37) 100%);
+    border: 1px solid color-mix(in srgb, var(--gold-500, #d4af37) 80%, #ffffff 20%);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.7), inset 0 -2px 0 rgba(0, 0, 0, 0.08);
+    transition: transform 0.15s ease, box-shadow 0.2s ease;
+  }
+
+  :where(html.motion-okay, [data-allow-motion="true"]) & .svc-bento__cta:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.8), inset 0 -2px 0 rgba(0, 0, 0, 0.12);
+  }
+}
+
+@media (max-width: 1024px) {
+  .svc-bento--team .svc-bento__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .svc-bento--team .svc-bento__grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Team aurora background */
+.aurora-bg--team {
+  position: relative;
+  isolation: isolate;
+}
+
+.aurora-bg--team::before,
+.aurora-bg--team::after {
+  content: "";
+  position: absolute;
+  inset: -10%;
+  pointer-events: none;
+  z-index: -2;
+}
+
+.aurora-bg--team::before {
+  background:
+    radial-gradient(40% 35% at 20% 30%, color-mix(in srgb, var(--green-900, #254b3f) 65%, #000 35%) 0%, transparent 60%),
+    radial-gradient(35% 40% at 80% 20%, color-mix(in srgb, var(--gold-500, #d4af37) 75%, #ffffff 25%) 0%, transparent 65%),
+    radial-gradient(45% 40% at 60% 80%, color-mix(in srgb, var(--green-900, #254b3f) 55%, #00ffcc 15%) 0%, transparent 70%);
+  animation: auroraShiftTeam 26s ease-in-out infinite alternate;
+  filter: blur(48px) saturate(120%);
+}
+
+.aurora-bg--team::after {
+  inset: -12%;
+  z-index: -1;
+  opacity: 0.35;
+  mix-blend-mode: soft-light;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='grain'%3E%3CfeTurbulence baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3CfeComponentTransfer%3E%3CfeFuncA type='table' tableValues='0 0 .035 .065'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23grain)'/%3E%3C/svg%3E");
+  background-size: 180px 180px;
+  animation: grainMoveTeam 8s linear infinite;
+}
+
+@keyframes auroraShiftTeam {
+  0% {
+    transform: translate3d(-2%, -1%, 0) scale(1.02) rotate(0deg);
+  }
+
+  100% {
+    transform: translate3d(2%, 1%, 0) scale(1.06) rotate(3deg);
+  }
+}
+
+@keyframes grainMoveTeam {
+  0% {
+    transform: translate(0, 0);
+  }
+
+  100% {
+    transform: translate(-10%, -6%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .aurora-bg--team::before,
+  .aurora-bg--team::after {
+    animation: none;
+  }
+}
+
+/* === HOMEPAGE WAVE OVERLAP FIX === */
+body.home section#why,
+body.home .why,
+body.front-page section#why {
+  position: relative;
+  z-index: 10;
+  /* lift above any previous decorative waves */
+  isolation: isolate;
+  /* ensure new stacking context */
+}
+
+/* keep the section above neighbors on small screens too */
+@media (max-width: 768px) {
+
+  body.home section#why,
+  body.home .why {
+    z-index: 12;
+  }
+}
+
+/* contain previous section’s wave if it uses pseudo elements */
+body.home .section--has-wave {
+  position: relative;
+  overflow: hidden;
+  z-index: 0;
+}
+
+body.home .section--has-wave::after,
+body.home .section--has-wave::before {
+  pointer-events: none;
+}
+
+/*# sourceMappingURL=data:application/json;base64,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QUE4SDtJQUM5SCwrRUFBK0U7SUFDL0Usc0hBQXNIO0lBQ3RILHNEQUFzRDtFQUN4RDs7RUFFQTtJQUNFLDJCQUEyQjtJQUMzQixzSEFBc0g7RUFDeEg7QUFDRjs7QUFFQTtFQUNFO0lBQ0UsZ0RBQWdEO0VBQ2xEO0FBQ0Y7O0FBRUE7RUFDRTtJQUNFLDBCQUEwQjtFQUM1QjtBQUNGOztBQUVBLDJCQUEyQjtBQUMzQjtFQUNFLGtCQUFrQjtFQUNsQixrQkFBa0I7QUFDcEI7O0FBRUE7O0VBRUUsV0FBVztFQUNYLGtCQUFrQjtFQUNsQixXQUFXO0VBQ1gsb0JBQW9CO0VBQ3BCLFdBQVc7QUFDYjs7QUFFQTtFQUNFOzs7MkhBR3lIO0VBQ3pILDZEQUE2RDtFQUM3RCxpQ0FBaUM7QUFDbkM7O0FBRUE7RUFDRSxXQUFXO0VBQ1gsV0FBVztFQUNYLGFBQWE7RUFDYiwwQkFBMEI7RUFDMUIsbWNBQW1jO0VBQ25jLDRCQUE0QjtFQUM1QiwyQ0FBMkM7QUFDN0M7O0FBRUE7RUFDRTtJQUNFLDREQUE0RDtFQUM5RDs7RUFFQTtJQUNFLDBEQUEwRDtFQUM1RDtBQUNGOztBQUVBO0VBQ0U7SUFDRSwwQkFBMEI7RUFDNUI7O0VBRUE7SUFDRSwrQkFBK0I7RUFDakM7QUFDRjs7QUFFQTs7RUFFRTs7SUFFRSxlQUFlO0VBQ2pCO0FBQ0Y7O0FBRUEsc0NBQXNDO0FBQ3RDOzs7RUFHRSxrQkFBa0I7RUFDbEIsV0FBVztFQUNYLDZDQUE2QztFQUM3QyxrQkFBa0I7RUFDbEIsZ0NBQWdDO0FBQ2xDOztBQUVBLDBEQUEwRDtBQUMxRDs7RUFFRTs7SUFFRSxXQUFXO0VBQ2I7QUFDRjs7QUFFQSwrREFBK0Q7QUFDL0Q7RUFDRSxrQkFBa0I7RUFDbEIsZ0JBQWdCO0VBQ2hCLFVBQVU7QUFDWjs7QUFFQTs7RUFFRSxvQkFBb0I7QUFDdEIiLCJmaWxlIjoiaXNsYW5kc19wYXRjaC5jc3MiLCJzb3VyY2VzQ29udGVudCI6WyIvKiBpc2xhbmRzX3BhdGNoLmNzcyDigJQgbG9hZGVkIEFGVEVSIG1haW4uY3NzLCBzY29wZWQgdG8gL291ci1zZXJ2aWNlcyBvbmx5ICovXHJcbjpyb290IHtcclxuICAgIC0tcGMtcHJpbWFyeTogIzFGM0QyQjtcclxuICAgIC0tcGMtYmc6ICNGNkYxRTU7XHJcbiAgICAtLXBjLWNhcmQ6ICNmZmY7XHJcbiAgICAtLXBjLXJhZGl1czogMTZweDtcclxuICAgIC0tcGMtc2hhZG93OiAwIDJweCAxMnB4IHJnYmEoMCwgMCwgMCwgLjA2KTtcclxufVxyXG5cclxuLyogY29udGFpbmVyICsgc2VjdGlvbiByaHl0aG0gKi9cclxuYm9keS5wYWdlLWlkLTExIC5jb250YWluZXIge1xyXG4gICAgbWF4LXdpZHRoOiAxMTAwcHg7XHJcbiAgICBtYXJnaW4taW5saW5lOiBhdXRvO1xyXG4gICAgcGFkZGluZy1pbmxpbmU6IDE2cHg7XHJcbn1cclxuXHJcbmJvZHkucGFnZS1pZC0xMSAuc2VjdGlvbiB7XHJcbiAgICBwYWRkaW5nOiBjbGFtcCgzMnB4LCA0dncsIDY0cHgpIDA7XHJcbn1cclxuXHJcbi8qIEhFUk8gKGtlZXAgY29udGVudCBhYm92ZSB0aGUgdmlkZW8pICovXHJcbmJvZHkucGFnZS1pZC0xMSAuc2VjdGlvbi0taGVyby1zZXJ2aWNlcyB7XHJcbiAgICBwb3NpdGlvbjogcmVsYXRpdmU7XHJcbiAgICBtaW4taGVpZ2h0OiA1NnZoO1xyXG4gICAgY29sb3I6ICNmZmY7XHJcbn1cclxuXHJcbmJvZHkucGFnZS1pZC0xMSAuc2VjdGlvbi0taGVyby1zZXJ2aWNlcyAuaGVyby1iZyB7XHJcbiAgICBwb3NpdGlvbjogYWJzb2x1dGU7XHJcbiAgICBpbnNldDogMDtcclxuICAgIHdpZHRoOiAxMDAlO1xyXG4gICAgaGVpZ2h0OiAxMDAlO1xyXG4gICAgb2JqZWN0LWZpdDogY292ZXI7XHJcbiAgICB6LWluZGV4OiAwO1xyXG59XHJcblxyXG5ib2R5LnBhZ2UtaWQtMTEgLnNlY3Rpb24tLWhlcm8tc2VydmljZXMgLmhlcm8tb3ZlcmxheSB7XHJcbiAgICBwb3NpdGlvbjogYWJzb2x1dGU7XHJcbiAgICBpbnNldDogMDtcclxuICAgIGJhY2tncm91bmQ6IGxpbmVhci1ncmFkaWVudCgxODBkZWcsIHJnYmEoMCwgMCwgMCwgLjM1KSwgcmdiYSgwLCAwLCAwLCAuNikpO1xyXG4gICAgei1pbmRleDogMTtcclxuICAgIHBvaW50ZXItZXZlbnRzOiBub25lO1xyXG59XHJcblxyXG5ib2R5LnBhZ2UtaWQtMTEgLnNlY3Rpb24tLWhlcm8tc2VydmljZXMgLmNvbnRhaW5lciB7XHJcbiAgICBwb3NpdGlvbjogcmVsYXRpdmU7XHJcbiAgICB6LWluZGV4OiAyO1xyXG59XHJcblxyXG4vKiBTRVJWSUNFUyBncmlkICovXHJcbmJvZHkucGFnZS1pZC0xMSAuc2VjdGlvbi0tc2VydmljZXMgLmJlbnRvIHtcclxuICAgIGRpc3BsYXk6IGdyaWQ7XHJcbiAgICBncmlkLXRlbXBsYXRlLWNvbHVtbnM6IHJlcGVhdCgxMiwgbWlubWF4KDAsIDFmcikpO1xyXG4gICAgZ2FwOiBjbGFtcCgxMnB4LCAxLjZ2dywgMjBweCk7XHJcbn1cclxuXHJcbmJvZHkucGFnZS1pZC0xMSAuc3ZjLWNhcmQge1xyXG4gICAgZ3JpZC1jb2x1bW46IHNwYW4gNjtcclxuICAgIGJhY2tncm91bmQ6IHZhcigtLXBjLWNhcmQpO1xyXG4gICAgYm9yZGVyLXJhZGl1czogdmFyKC0tcGMtcmFkaXVzKTtcclxuICAgIG92ZXJmbG93OiBoaWRkZW47XHJcbiAgICBib3gtc2hhZG93OiB2YXIoLS1wYy1zaGFkb3cpO1xyXG59XHJcblxyXG5ib2R5LnBhZ2UtaWQtMTEgLnN2Yy1jYXJkLS1wcmltYXJ5IHtcclxuICAgIGdyaWQtY29sdW1uOiBzcGFuIDEyO1xyXG59XHJcblxyXG4vKiBtZWRpYSBmcmFtaW5nIChpbWFnZS92aWRlbyBmaWxsKSAqL1xyXG5ib2R5LnBhZ2UtaWQtMTEgLnN2Yy1tZWRpYSB7XHJcbiAgICBwb3NpdGlvbjogcmVsYXRpdmU7XHJcbiAgICBhc3BlY3QtcmF0aW86IDE2Lzk7XHJcbiAgICBiYWNrZ3JvdW5kOiAjMDAwO1xyXG59XHJcblxyXG5ib2R5LnBhZ2UtaWQtMTEgLnN2Yy1tZWRpYSBpbWcsXHJcbmJvZHkucGFnZS1pZC0xMSAuc3ZjLW1lZGlhIHZpZGVvIHtcclxuICAgIHBvc2l0aW9uOiBhYnNvbHV0ZTtcclxuICAgIGluc2V0OiAwO1xyXG4gICAgd2lkdGg6IDEwMCU7XHJcbiAgICBoZWlnaHQ6IDEwMCU7XHJcbiAgICBvYmplY3QtZml0OiBjb3ZlcjtcclxufVxyXG5cclxuLyogQ292ZXJhZ2UgbWFwIHNpemluZyAqL1xyXG5ib2R5LnBhZ2UtaWQtMTEgLmNvdmVyYWdlLW1hcCB7XHJcbiAgICBtaW4taGVpZ2h0OiAzODBweDtcclxufVxyXG5cclxuYm9keS5wYWdlLWlkLTExIC5jb3ZlcmFnZS1tYXAgLmNvdmVyYWdlLW1hcF9fbGVhZmxldCB7XHJcbiAgICBoZWlnaHQ6IDEwMCU7XHJcbiAgICBtaW4taGVpZ2h0OiAzNjBweDtcclxufVxyXG5cclxuLyogUmV2ZWFsIHNhZmV0eSBuZXQgKGtlZXAgTEFTVCBzbyBpdCB3aW5zIHRoZSBjYXNjYWRlKSAqL1xyXG5odG1sLmpzIC5yZXZlYWwge1xyXG4gICAgb3BhY2l0eTogMSAhaW1wb3J0YW50O1xyXG4gICAgdHJhbnNmb3JtOiBub25lICFpbXBvcnRhbnQ7XHJcbiAgICB2aXNpYmlsaXR5OiB2aXNpYmxlICFpbXBvcnRhbnQ7XHJcbn1cclxuXHJcbi5yZXZlYWwge1xyXG4gICAgd2lsbC1jaGFuZ2U6IG9wYWNpdHksIHRyYW5zZm9ybTtcclxuICAgIHRyYW5zaXRpb246IG9wYWNpdHkgLjRzIGVhc2UsIHRyYW5zZm9ybSAuNHMgZWFzZTtcclxufSJdfQ== */
