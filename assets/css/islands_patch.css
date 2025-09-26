@@ -701,3 +701,23 @@ body.page-id-11 .service-card:focus-visible {
 body.page-id-11 .service-card:focus-visible .service-image {
   opacity: 0;
 }
+
+/* Homepage Process Section Stepper */
+.process__step.is-active {
+  transform: scale(1.01);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, .08);
+}
+
+#processBar {
+  transition: width .35s ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #processBar {
+    transition: none;
+  }
+
+  .process__step.is-active {
+    transform: none;
+  }
+}
