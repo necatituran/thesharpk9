@@ -3,7 +3,7 @@ import react from "@vitejs/plugin-react";
 import { fileURLToPath, URL } from "node:url";
 import { resolve } from "path";
 import { copyFileSync } from "fs";
-import purgecss from "@fullhuman/postcss-purgecss";
+import purgecss from "vite-plugin-purgecss";
 
 const entry = fileURLToPath(new URL("./src/main.jsx", import.meta.url));
 
@@ -35,30 +35,26 @@ export default defineConfig({
     "process.env.NODE_ENV": JSON.stringify("production"),
     "process.env": {},
   },
-  plugins: [react(), copyLeafletImages()],
-
-  css: {
-    postcss: {
-      plugins: [
-        purgecss({
-          content: [
-            '../*.php',
-            './**/*.{ts,tsx,jsx,js}',
-            '../assets/js/**/*.{js,ts}',
-          ],
-          safelist: {
-            standard: [
-              "is-active", "burst-once", "carousel-active", "leaflet-mounted", "reveal",
-              "stepper--h", "step", "step-dot", "why-cap", "pkg-card", "rev-card", "faq",
-              "btn", "btn--ghost", "btn--ghost-cream", "label-badge", "section", "section--services",
-              "section--hero-services", "section--coverage", "section--cta-final"
-            ],
-            deep: [/--active$/, /--open$/],
-          },
-        }),
+  plugins: [
+    react(),
+    copyLeafletImages(),
+    purgecss({
+      content: [
+        '../*.php',
+        './**/*.{ts,tsx,jsx,js}',
+        '../assets/js/**/*.{js,ts}',
       ],
-    },
-  },
+      safelist: {
+        standard: [
+          "is-active", "burst-once", "carousel-active", "leaflet-mounted", "reveal",
+          "stepper--h", "step", "step-dot", "why-cap", "pkg-card", "rev-card", "faq",
+          "btn", "btn--ghost", "btn--ghost-cream", "label-badge", "section", "section--services",
+          "section--hero-services", "section--coverage", "section--cta-final"
+        ],
+        deep: [/--active$/, /--open$/],
+      },
+    }),
+  ],
 
   build: {
     outDir: "../dist/react-islands",

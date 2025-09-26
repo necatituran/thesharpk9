@@ -24,3 +24,5 @@
 - Restored StepperActive (IO-based) as a React Island and used it across pages.
 
 - Upgraded IconBurst, Counters, TestimonialCarousel, FAQAccordion, and CoverageMap islands to be functional.
+
+- Added a CSS purge step to the Vite build process to prepare for bundle size reduction.

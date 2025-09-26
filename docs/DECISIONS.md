@@ -72,3 +72,8 @@
 
 - **Decision:** Upgraded IconBurst, Counters, TestimonialCarousel, FAQAccordion, and CoverageMap islands from placeholders to minimal functional versions.
 - **Rationale:** To provide core functionality for the "Our Services" page, keeping the implementations lightweight and scoped to avoid global side effects.
+
+## 2025-09-26: CSS Purging and Minification
+
+- **Decision:** Added `vite-plugin-purgecss` to the Vite build pipeline to remove unused CSS.
+- **Rationale:** To reduce the final CSS bundle size by scanning theme files and React components and removing unused styles.
