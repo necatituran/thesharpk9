@@ -1,0 +1,26 @@
+// assets/scss/sections/_process.scss
+
+.process {
+  &__step.is-active {
+    transform: scale(1.01);
+    box-shadow: 0 12px 28px rgba(0, 0, 0, .08);
+  }
+
+  #processBar {
+    width: 0%;
+    height: 6px;
+    border-radius: 4px;
+    background: linear-gradient(90deg, #f5b400, #ffda6b);
+    transition: width .35s ease;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    &__step.is-active {
+      transform: none;
+    }
+
+    #processBar {
+      transition: none;
+    }
+  }
+}

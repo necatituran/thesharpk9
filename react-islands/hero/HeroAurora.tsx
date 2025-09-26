@@ -29,7 +29,7 @@ export default function HeroAurora({ title, subtitle, badges = [], ctas = [], no
   return (
     <section className={`hero hero--aurora ${inView ? "is-revealed" : "reveal"}`} ref={ref}>
       {videoSrc && (
-        <video className="hero__video" autoPlay loop muted playsInline aria-hidden="true" poster="">
+        <video className="hero__video" autoPlay loop muted playsInline aria-hidden="true" preload="none" poster="">
           <source src={videoSrc} type="video/mp4" />
         </video>
       )}

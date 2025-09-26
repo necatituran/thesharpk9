@@ -13,21 +13,17 @@
 /* shared components */
 @use "components/buttons";
 @use "components/cards";
-@use "components/hero";
 @use "components/hero-aurora";
 @use "components/hero-services";
 @use "components/subhero";
 @use "components/why-pills";
 @use "components/stepper-h";
 @use "components/coverage";
-@use "components/faq";
 @use "components/cta-final";
 @use "components/value-props";
 @use "components/otsd";
 @use "components/services";
 @use "components/caretakers";
-@use "components/why";
-@use "components/process";
 @use "components/why-it-works";
 @use "components/social";
 @use "components/hiring";
@@ -49,12 +45,20 @@
 @use "components/team-block";
 @use "components/caretakers-block";
 @use "components/missing-stubs";
+@use "components/utilities";
 
 /* utilities */
 @use "utils/animations";
 @use "utils/helpers";
 @use "utils/fixed-elements";
 @use "utils/waves";
+
+/* sections (front-page) */
+@use "sections/hero";
+@use "sections/process";
+@use "sections/why";
+@use "sections/testimonials";
+@use "sections/faq";
 
 /* pages */
 @use "pages/sections";

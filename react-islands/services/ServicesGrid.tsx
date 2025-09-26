@@ -43,7 +43,7 @@ const ServicesGrid: React.FC<ServicesGridProps> = ({ services }) => {
                 aria-label={`${service.title} hover video`}
               />
             ) : (
-              <img src={service.imgSrc} alt={service.title} className="service-image" />
+              <img src={service.imgSrc} alt={service.title} className="service-image" loading="lazy" />
             )}
           </div>
           <div className="service-content">

@@ -1,0 +1,14 @@
+// assets/scss/sections/_why.scss
+
+// Wave overlap fix for the "Why" section
+// This ensures it sits above any decorative waves from previous sections.
+.home .why,
+.front-page .why {
+  position: relative;
+  z-index: 10;
+  isolation: isolate;
+
+  @media (max-width: 768px) {
+    z-index: 12;
+  }
+}

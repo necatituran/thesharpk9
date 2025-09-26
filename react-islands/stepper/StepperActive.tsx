@@ -50,7 +50,7 @@ export default function StepperActive({
       ? (container.querySelector(progressBarSelector) as HTMLElement | null)
       : null;
 
-    const defaultThresholds = [0, 0.1, 0.25, 0.5, 0.75, 1];
+    const defaultThresholds = [0, 0.01, 0.1, 0.25, 0.5];
     const io = new IntersectionObserver(
       (entries) => {
         const visible = entries
@@ -60,6 +60,7 @@ export default function StepperActive({
 
         const top = visible[0].target as HTMLElement;
         const index = targets.findIndex((t) => t.section === top);
+        console.info('[StepperActive] visible top:', top?.id, 'index=', index);
         if (index === -1) return;
 
         // toggle active class
@@ -87,6 +88,10 @@ export default function StepperActive({
         threshold: Array.isArray(thresholds) && thresholds.length > 0 ? thresholds : defaultThresholds,
       }
     );
+
+    console.info('[StepperActive] container:', container);
+    console.info('[StepperActive] steps:', steps.length, 'selector=', stepSelector);
+    console.info('[StepperActive] targets:', targets.length);
 
     targets.forEach(({ section }) => io.observe(section));
     return () => io.disconnect();

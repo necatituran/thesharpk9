@@ -30,3 +30,10 @@
 - Unified Process section: top card-based block only, scroll-driven via StepperActive; removed duplicate horizontal stepper.
 
 - “Unified Process section: removed duplicate horizontal stepper; StepperActive now drives the card-based Process with scroll; progress bar updates on scroll.”
+
+- Enforced `poster` and `preload="none"` for videos, and added `loading="lazy"` to images to improve loading performance.
+- Added `prefers-reduced-motion` fallbacks to CSS for animations to enhance accessibility.
+
+- Migrated front-page styles (Hero, Process, Why, Testimonials, FAQ) from `islands_patch.css` to new SCSS partials.
+
+- Consolidated SCSS partials, removing duplicates and enforcing a clear separation between `sections` and `components`.

@@ -84,3 +84,25 @@
 - **Rationale:** To eliminate duplicate content, improve maintainability, and create a more interactive, scroll-driven user experience.
 
 - “Unified Process section: removed duplicate horizontal stepper; StepperActive now drives the card-based Process with scroll; progress bar updates on scroll.”
+
+## 2025-09-26: Media Islands Performance and Accessibility
+
+- **Decision:** Enforced `poster` and `preload="none"` for videos, and added `loading="lazy"` to images across the theme and React components to improve loading performance.
+- **Rationale:** To reduce initial page load times and defer the loading of offscreen media assets.
+- **Decision:** Added `prefers-reduced-motion` fallbacks to CSS for animations to enhance accessibility.
+- **Rationale:** To provide a better experience for users who are sensitive to motion.
+
+## 2025-09-26: Front-Page Styles Migration to SCSS
+
+- **Decision:** Migrated ad-hoc styles for front-page sections (Hero, Process, Why, Testimonials, FAQ) from `assets/css/islands_patch.css` into dedicated SCSS partials under `assets/scss/sections/`.
+- **Rationale:** To improve modularity, maintainability, and scalability of the theme's stylesheet by organizing styles into a proper BEM/section-based SCSS structure. This reduces reliance on a temporary patch file and prepares for future migrations.
+
+## 2025-09-26: Hero Section Polish
+
+- **Decision:** Polished the hero section by adding a layered gradient mesh and a subtle micro-parallax effect on the headline and CTAs.
+- **Rationale:** To enhance the visual appeal of the hero section without altering the existing markup or media assets, ensuring a modern and engaging user experience. The parallax effect is disabled for users who prefer reduced motion.
+
+## 2025-09-26: SCSS Consolidation and Refactor
+
+- **Decision:** Consolidated SCSS partials by removing duplicate files from `assets/scss/components` and enforcing a clear separation between `sections` and `components`.
+- **Rationale:** To improve maintainability, reduce redundancy, and ensure a single source of truth for all styles. This simplifies the import structure in `main.scss` and prevents future conflicts.

@@ -3,7 +3,8 @@
     <!-- Hero Section -->
     <section class="hero" id="hero">
         <div class="hero-video">
-            <video autoplay muted loop playsinline preload="auto">
+            <video autoplay muted loop playsinline preload="none"
+                poster="<?php echo get_template_directory_uri(); ?>/assets/images/hero-services-poster.jpg">
                 <source src="<?php echo get_template_directory_uri(); ?>/assets/videos/petcare_hero_video.mp4"
                     type="video/mp4">
                 Your browser does not support the video tag.
@@ -42,7 +43,8 @@
                 <!-- Service Card 1 -->
                 <article class="services__card">
                     <div class="services__media">
-                        <video class="services__video" autoplay muted loop playsinline preload="metadata">
+                        <video class="services__video" autoplay muted loop playsinline preload="none"
+                            poster="<?php echo get_template_directory_uri(); ?>/assets/images/otsd_1.webp">
                             <source src="<?php echo get_template_directory_uri(); ?>/assets/videos/sensory_dog.mp4"
                                 type="video/mp4">
                             Your browser does not support the video tag.
@@ -62,7 +64,8 @@
                 <!-- Service Card 2 -->
                 <article class="services__card">
                     <div class="services__media">
-                        <video class="services__video" autoplay muted loop playsinline preload="metadata">
+                        <video class="services__video" autoplay muted loop playsinline preload="none"
+                            poster="<?php echo get_template_directory_uri(); ?>/assets/images/otsd_2.webp">
                             <source src="<?php echo get_template_directory_uri(); ?>/assets/videos/bts_dog.mp4"
                                 type="video/mp4">
                             Your browser does not support the video tag.
@@ -82,7 +85,8 @@
                 <!-- Service Card 3 -->
                 <article class="services__card">
                     <div class="services__media">
-                        <video class="services__video" autoplay muted loop playsinline preload="metadata">
+                        <video class="services__video" autoplay muted loop playsinline preload="none"
+                            poster="<?php echo get_template_directory_uri(); ?>/assets/images/livestock_care.jpg">
                             <source src="<?php echo get_template_directory_uri(); ?>/assets/videos/desent.mp4"
                                 type="video/mp4">
                             Your browser does not support the video tag.
@@ -102,7 +106,8 @@
                 <!-- Service Card 4 -->
                 <article class="services__card">
                     <div class="services__media">
-                        <video class="services__video" autoplay muted loop playsinline preload="metadata">
+                        <video class="services__video" autoplay muted loop playsinline preload="none"
+                            poster="<?php echo get_template_directory_uri(); ?>/assets/images/dog_2.jpg">
                             <source src="<?php echo get_template_directory_uri(); ?>/assets/videos/social_dog.mp4"
                                 type="video/mp4">
                             Your browser does not support the video tag.
@@ -133,7 +138,7 @@
                     <header class="caretakers__head">
                         <div class="caretakers__avatar">
                             <img src="<?php echo get_template_directory_uri(); ?>/assets/images/rachael.jpg"
-                                alt="Rachael Lauren" itemprop="image">
+                                alt="Rachael Lauren" itemprop="image" loading="lazy">
                         </div>
                         <div class="caretakers__id">
                             <h3 class="caretakers__name" itemprop="name">Rachael Lauren</h3>
@@ -174,7 +179,7 @@
                     <header class="caretakers__head">
                         <div class="caretakers__avatar">
                             <img src="<?php echo get_template_directory_uri(); ?>/assets/images/taylor.png"
-                                alt="Taylor Hendershot" itemprop="image">
+                                alt="Taylor Hendershot" itemprop="image" loading="lazy">
                         </div>
                         <div class="caretakers__id">
                             <h3 class="caretakers__name" itemprop="name">Taylor Hendershot</h3>
@@ -215,7 +220,7 @@
                     <header class="caretakers__head">
                         <div class="caretakers__avatar">
                             <img src="<?php echo get_template_directory_uri(); ?>/assets/images/nara.jpg"
-                                alt="Nara Nemo" itemprop="image">
+                                alt="Nara Nemo" itemprop="image" loading="lazy">
                         </div>
                         <div class="caretakers__id">
                             <h3 class="caretakers__name" itemprop="name">Nara Nemo</h3>
@@ -259,8 +264,13 @@
             <h2 class="section-title">Our Simple Process</h2>
             <p class="section-subtitle">Clear steps from hello → booked → results.</p>
 
-            <div class="process__timeline" data-component="StepperActive" data-step-selector=".process__step"
-                data-progress-bar-selector="#processBar">
+            <div class="process__timeline" data-component="StepperActive" data-props='{
+    "containerSelector": ".process",
+    "stepSelector": ".process__steps .process__step[data-for]",
+    "progressBarSelector": "#processBar",
+    "rootMargin": "0px 0px -55% 0px",
+    "thresholds": [0.01, 0.1, 0.25, 0.5]
+  }'>
                 <div class="process__progress">
                     <div class="process__bar" id="processBar"></div>
                 </div>
@@ -412,7 +422,7 @@
                             <header class="t-head">
                                 <img class="t-avatar"
                                     src="<?php echo get_template_directory_uri(); ?>/assets/images/avatars/1.jpeg"
-                                    alt="">
+                                    alt="" loading="lazy">
                                 <div class="t-author">
                                     <strong class="name">Lena G.</strong>
                                     <span class="meta"><span class="stars"
@@ -435,7 +445,7 @@
                             <header class="t-head">
                                 <img class="t-avatar"
                                     src="<?php echo get_template_directory_uri(); ?>/assets/images/avatars/2.jpeg"
-                                    alt="">
+                                    alt="" loading="lazy">
                                 <div class="t-author">
                                     <strong class="name">Michael B.</strong>
                                     <span class="meta"><span class="stars"
@@ -458,7 +468,7 @@
                             <header class="t-head">
                                 <img class="t-avatar"
                                     src="<?php echo get_template_directory_uri(); ?>/assets/images/avatars/3.jpeg"
-                                    alt="">
+                                    alt="" loading="lazy">
                                 <div class="t-author">
                                     <strong class="name">Kim T.</strong>
                                     <span class="meta"><span class="stars"
@@ -483,7 +493,7 @@
                             <header class="t-head">
                                 <img class="t-avatar"
                                     src="<?php echo get_template_directory_uri(); ?>/assets/images/avatars/1.jpeg"
-                                    alt="">
+                                    alt="" loading="lazy">
                                 <div class="t-author">
                                     <strong class="name">Lena G.</strong>
                                     <span class="meta"><span class="stars"
@@ -506,7 +516,7 @@
                             <header class="t-head">
                                 <img class="t-avatar"
                                     src="<?php echo get_template_directory_uri(); ?>/assets/images/avatars/2.jpeg"
-                                    alt="">
+                                    alt="" loading="lazy">
                                 <div class="t-author">
                                     <strong class="name">Michael B.</strong>
                                     <span class="meta"><span class="stars"
@@ -529,7 +539,7 @@
                             <header class="t-head">
                                 <img class="t-avatar"
                                     src="<?php echo get_template_directory_uri(); ?>/assets/images/avatars/3.jpeg"
-                                    alt="">
+                                    alt="" loading="lazy">
                                 <div class="t-author">
                                     <strong class="name">Kim T.</strong>
                                     <span class="meta"><span class="stars"
@@ -569,7 +579,8 @@
             <div class="social-grid">
                 <figure class="s-card">
                     <div class="video-wrapper">
-                        <video class="s-video" autoplay muted loop playsinline>
+                        <video class="s-video" autoplay muted loop playsinline preload="none"
+                            poster="<?php echo get_template_directory_uri(); ?>/assets/images/doggy_1.jpg">
                             <source src="<?php echo get_template_directory_uri(); ?>/assets/videos/border_720p_h264.mp4"
                                 type="video/mp4">
                         </video>
@@ -578,7 +589,8 @@
                 </figure>
                 <figure class="s-card">
                     <div class="video-wrapper">
-                        <video class="s-video" autoplay muted loop playsinline>
+                        <video class="s-video" autoplay muted loop playsinline preload="none"
+                            poster="<?php echo get_template_directory_uri(); ?>/assets/images/cat_bg.png">
                             <source src="<?php echo get_template_directory_uri(); ?>/assets/videos/cat_720p_h264.mp4"
                                 type="video/mp4">
                         </video>
@@ -587,7 +599,8 @@
                 </figure>
                 <figure class="s-card">
                     <div class="video-wrapper">
-                        <video class="s-video" autoplay muted loop playsinline>
+                        <video class="s-video" autoplay muted loop playsinline preload="none"
+                            poster="<?php echo get_template_directory_uri(); ?>/assets/images/chickens_1.jpg">
                             <source src="<?php echo get_template_directory_uri(); ?>/assets/videos/horse_720p_h264.mp4"
                                 type="video/mp4">
                         </video>
@@ -626,7 +639,7 @@
                     </div>
                     <div class="map-card">
                         <img src="<?php echo get_template_directory_uri(); ?>/assets/images/map.png"
-                            alt="Our service area map">
+                            alt="Our service area map" loading="lazy">
                     </div>
                 </article>
                 <form class="c-card c-form" action="#" method="post" novalidate>
