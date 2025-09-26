@@ -259,13 +259,14 @@
             <h2 class="section-title">Our Simple Process</h2>
             <p class="section-subtitle">Clear steps from hello → booked → results.</p>
 
-            <div class="process__timeline">
+            <div class="process__timeline" data-component="StepperActive" data-step-selector=".process__step"
+                data-progress-bar-selector="#processBar">
                 <div class="process__progress">
                     <div class="process__bar" id="processBar"></div>
                 </div>
 
                 <div class="process__steps" data-steps="4">
-                    <article class="process__step" data-step="1">
+                    <article class="process__step" data-step="1" data-for="#services">
                         <div class="process__icon">
                             <div class="process__icon-circle" aria-hidden="true">📞</div>
                             <div class="process__num">1</div>
@@ -274,7 +275,7 @@
                         <p class="process__desc">Tell us about your pet's needs and routine.</p>
                     </article>
 
-                    <article class="process__step" data-step="2">
+                    <article class="process__step" data-step="2" data-for="#caretakers">
                         <div class="process__icon">
                             <div class="process__icon-circle" aria-hidden="true">💡</div>
                             <div class="process__num">2</div>
@@ -283,7 +284,7 @@
                         <p class="process__desc">Trainer reviews goals and sets milestones.</p>
                     </article>
 
-                    <article class="process__step" data-step="3">
+                    <article class="process__step" data-step="3" data-for="#why">
                         <div class="process__icon">
                             <div class="process__icon-circle" aria-hidden="true">📅</div>
                             <div class="process__num">3</div>
@@ -292,19 +293,14 @@
                         <p class="process__desc">Pick dates; we prep a tailored plan.</p>
                     </article>
 
-                    <article class="process__step" data-step="4">
+                    <article class="process__step" data-step="4" data-for="#contact">
                         <div class="process__icon">
                             <div class="process__icon-circle" aria-hidden="true">📊</div>
                             <div class="process__num">4</div>
                         </div>
-                        <h3 class="process__title">Review &amp; Re-book</h3>
+                        <h3 class="process__title">Review & Re-book</h3>
                         <p class="process__desc">Track progress, adjust, keep momentum.</p>
                     </article>
-                </div>
-
-                <div class="process__controls" aria-hidden="true">
-                    <button class="btn" data-action="start">Start</button>
-                    <button class="btn" data-action="reset">Reset</button>
                 </div>
             </div>
         </div>
@@ -346,7 +342,7 @@
 
             <details class="faq-item" open>
                 <summary>What types of pets do you care for?</summary>
-                <div class="faq-body">Dogs, cats, rodents, birds, reptiles, livestock, and more. High-maintenance &amp;
+                <div class="faq-body">Dogs, cats, rodents, birds, reptiles, livestock, and more. High-maintenance &
                     special-needs pets are welcome.</div>
             </details>
 
@@ -358,7 +354,7 @@
 
             <details class="faq-item">
                 <summary>Do you provide habitat maintenance?</summary>
-                <div class="faq-body">Yes&mdash;feeding schedules, water changes, substrate refresh, temperature &amp;
+                <div class="faq-body">Yes&mdash;feeding schedules, water changes, substrate refresh, temperature &
                     humidity checks.</div>
             </details>
 
@@ -370,7 +366,7 @@
 
             <details class="faq-item">
                 <summary>Is my pet&rsquo;s safety guaranteed?</summary>
-                <div class="faq-body">Insured &amp; background-checked caretakers, GPS-logged visits, safety protocols,
+                <div class="faq-body">Insured & background-checked caretakers, GPS-logged visits, safety protocols,
                     emergency contacts on file.</div>
             </details>
         </div>
@@ -421,7 +417,7 @@
                                     <strong class="name">Lena G.</strong>
                                     <span class="meta"><span class="stars"
                                             aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span> &bull; Board
-                                        &amp; Train</span>
+                                        & Train</span>
                                 </div>
                                 <span class="verified" title="Verified Reviewer"
                                     aria-label="Verified Reviewer">&#10003;</span>
@@ -492,7 +488,7 @@
                                     <strong class="name">Lena G.</strong>
                                     <span class="meta"><span class="stars"
                                             aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span> &bull; Board
-                                        &amp; Train</span>
+                                        & Train</span>
                                 </div>
                                 <span class="verified" title="Verified Reviewer"
                                     aria-label="Verified Reviewer">&#10003;</span>
@@ -587,7 +583,7 @@
                                 type="video/mp4">
                         </video>
                     </div>
-                    <figcaption><strong>Lily</strong><span>Loose-leash &amp; recall progress</span></figcaption>
+                    <figcaption><strong>Lily</strong><span>Loose-leash & recall progress</span></figcaption>
                 </figure>
                 <figure class="s-card">
                     <div class="video-wrapper">
@@ -612,11 +608,11 @@
                 <article class="c-card c-benefits">
                     <h3 class="c-title">During your consult, we'll discuss:</h3>
                     <ul class="c-list">
-                        <li>Goals &amp; baseline behaviors</li>
-                        <li>Home routine &amp; enrichment</li>
-                        <li>Program options &amp; schedule</li>
-                        <li>Transparent pricing &amp; expected timeline</li>
-                        <li>Care/safety protocols &amp; medication</li>
+                        <li>Goals & baseline behaviors</li>
+                        <li>Home routine & enrichment</li>
+                        <li>Program options & schedule</li>
+                        <li>Transparent pricing & expected timeline</li>
+                        <li>Care/safety protocols & medication</li>
                     </ul>
                     <div class="c-pill"><span class="g-dot"></span><strong>Same-week openings</strong></div>
                 </article>
@@ -643,16 +639,17 @@
                         <label class="f-field"><span>Phone *</span><input required type="tel" name="phone"
                                 autocomplete="tel" /></label>
                         <label class="f-field"><span>ZIP Code</span><input name="zip" inputmode="numeric" /></label>
-                        <label class="f-field f-span2"><span>Tell us about your pet &amp; goals</span><textarea
+                        <label class="f-field f-span2"><span>Tell us about your pet & goals</span><textarea
                                 name="message" rows="4"></textarea></label>
                     </div>
                     <div class="f-consent">
                         <input id="agree" type="checkbox" required />
-                        <label for="agree">I agree to the <a href="/terms">Terms</a> &amp; <a
+                        <label for="agree">I agree to the <a href="/terms">Terms</a> & <a
                                 href="/privacy">Privacy</a>.</label>
                     </div>
                     <button class="btn btn--primary shine f-submit" type="submit">Send Request</button>
-                    <p class="f-note">Average reply time: <strong>&lt; 2 hours</strong>.</p>
+                    <p class="f-note">Average reply time: <strong>
+                            < 2 hours</strong>.</p>
                 </form>
             </div>
         </div>

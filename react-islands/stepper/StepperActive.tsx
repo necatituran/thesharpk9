@@ -9,6 +9,10 @@ interface StepperActiveProps {
   thresholds?: number[];
   /** Limits search to a container; default ".stepper--h" */
   containerSelector?: string;
+  /** Selector for steps; default ".stepper--h .step[data-for]" */
+  stepSelector?: string;
+  /** Optional selector for a progress bar to update */
+  progressBarSelector?: string;
 }
 
 /**
@@ -21,8 +25,12 @@ const StepperActive: React.FC<StepperActiveProps> = ({
   rootMargin = "-35% 0px -60% 0px",
   thresholds,
   containerSelector = ".stepper--h",
+  stepSelector = ".stepper--h .step[data-for]",
+  progressBarSelector,
 }) => {
   useEffect(() => {
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
     // Find the nearest stepper container relative to the mounting root
     const container =
       (root?.closest(containerSelector) as HTMLElement | null) ||
@@ -32,7 +40,7 @@ const StepperActive: React.FC<StepperActiveProps> = ({
     if (!container) return;
 
     const stepNodes = Array.from(
-      container.querySelectorAll<HTMLElement>(".stepper--h .step[data-for]")
+      container.querySelectorAll<HTMLElement>(stepSelector)
     );
 
     if (stepNodes.length === 0) return;
@@ -71,6 +79,27 @@ const StepperActive: React.FC<StepperActiveProps> = ({
 
         // Toggle "is-active" class
         stepNodes.forEach((s) => s.classList.toggle("is-active", s === match.step));
+
+        // Update progress bar if selector is provided
+        if (progressBarSelector) {
+          const progressBar = document.querySelector(progressBarSelector) as HTMLElement | null;
+          if (progressBar) {
+            const activeIndex = stepNodes.findIndex(s => s === match.step);
+            const totalSteps = stepNodes.length;
+            if (activeIndex !== -1) {
+              const progress = ((activeIndex + 1) / totalSteps) * 100;
+              if (prefersReducedMotion) {
+                progressBar.style.transition = 'none';
+              }
+              progressBar.style.width = `${progress}%`;
+              if (prefersReducedMotion) {
+                // Force reflow to apply width change instantly
+                void progressBar.offsetWidth;
+                progressBar.style.transition = '';
+              }
+            }
+          }
+        }
       },
       {
         root: null,
@@ -84,7 +113,7 @@ const StepperActive: React.FC<StepperActiveProps> = ({
     return () => {
       io.disconnect();
     };
-  }, [root, rootMargin, thresholds, containerSelector]);
+  }, [root, rootMargin, thresholds, containerSelector, stepSelector, progressBarSelector]);
 
   // Controller island: no UI
   return null;
