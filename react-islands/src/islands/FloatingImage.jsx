@@ -14,7 +14,7 @@ const FloatingImage = ({ src, alt }) => {
         initial={{ opacity: 0.85, scale: 0.98 }}
         animate={{ opacity: [0.85, 1, 0.9, 0.85], scale: [0.98, 1.01, 1, 0.98] }}
         transition={{ duration: 10, repeat: Infinity, ease: "easeInOut" }}
-        aria-hidden
+        aria-hidden="true"
       />
       <motion.img
         src={src}

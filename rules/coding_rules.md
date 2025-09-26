@@ -15,11 +15,12 @@
 - **Rule:** CSS styles for React Islands must be scoped to prevent global style conflicts.
 - **Rationale:** Ensures that component-specific styles do not unintentionally affect other parts of the application or WordPress theme, promoting modularity and easier maintenance.
 - **Guidelines:**
-  - **CSS Modules:** Prefer CSS Modules for React components. Name CSS files with `.module.css` or `.module.scss` extension.
-  - **BEM (Block-Element-Modifier):** If not using CSS Modules, adopt a strict BEM naming convention for classes to provide clear ownership and reduce collision risk.
+  - **CSS Modules (Optional):** CSS Modules can be used for React components. Name CSS files with `.module.css` or `.module.scss` extension.
+  - **Current Approach (Page-Scoped & BEM):** For page-specific styles, use `assets/css/islands_patch.css` and scope styles using `body.page-id-XX` selectors. Within these scoped styles, adopt a strict BEM (Block-Element-Modifier) naming convention for classes to provide clear ownership and reduce collision risk.
   - **Utility Classes:** Use utility classes sparingly and only for truly generic, single-purpose styles (e.g., `margin-sm`, `text-center`).
   - **Avoid Global Selectors:** Do not use global element selectors (e.g., `h1`, `p`) within component-specific stylesheets unless explicitly resetting or providing base styles within a controlled environment.
   - **Vite Integration:** Ensure Vite's CSS handling is configured to support CSS Modules or other scoping mechanisms effectively.
+  - **Future Consideration:** Adopting CSS Modules more broadly is allowed via a future ADR if the project's needs evolve.
 
 ## 3. General Best Practices
 

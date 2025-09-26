@@ -93,7 +93,7 @@
 
     return (
       <section className={`hero ${theme === 'cream' ? 'theme-cream' : ''}`}>
-        <div className="animated-gradient">
+        <div className="animated-gradient hero-grid">
           <div className="left">
             <div className="glass-wrap">
               <RotatingText headlineStatic={headlineStatic} words={rotatingWords} />
@@ -125,7 +125,7 @@
             </div>
           </div>
 
-          <div className="right">
+          <div className="right hero-visual">
             <div className="dog-stage">
               <div className="dog-frame" aria-hidden="true"></div>
               <FloatingImage

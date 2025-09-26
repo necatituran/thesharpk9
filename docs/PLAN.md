@@ -11,7 +11,7 @@
 
 ### Phase 2: React Islands Development - Core Components
 
-- [ ] Implement Hero section as a React Island.
+- [x] Implement Hero section as a React Island.
 - [ ] Implement Services Grid as a React Island.
 - [ ] Implement Interactive Map as a React Island.
 - [ ] Implement FAQ Accordion as a React Island.
@@ -40,6 +40,12 @@
   - [ ] Implement dynamic content (e.g., text, images, video) via props from WordPress.
   - [ ] Add interactive elements (e.g., call-to-action buttons, animations).
   - [ ] Integrate into WordPress `front-page.php` or similar.
+- **Acceptance Criteria:**
+  - Background video via `videoSrc` with cover + overlay
+  - Visible aurora CSS effect
+  - Edge-to-edge CTA footer inside card
+  - A11y: heading order, focusable CTA, aria-labels
+  - Mount via data-island="HeroAurora" and parseProps for `videoSrc`
 
 ### 2.2. Services Grid (React Island)
 

@@ -310,6 +310,23 @@
         </div>
     </section>
 
+    <!-- Simple Process Stepper (React Island) -->
+    <section class="section" id="front-page-stepper">
+        <div class="container reveal">
+            <h2 class="section-title">Our Simple Process</h2>
+            <ol class="stepper stepper--h" aria-label="Our simple process" data-component="StepperActive">
+                <li class="step is-active" data-for="#services"><span class="step-dot">1</span><span
+                        class="step-name">Services</span></li>
+                <li class="step" data-for="#caretakers"><span class="step-dot">2</span><span
+                        class="step-name">Caretakers</span></li>
+                <li class="step" data-for="#why"><span class="step-dot">3</span><span class="step-name">Why Us</span>
+                </li>
+                <li class="step" data-for="#contact"><span class="step-dot">4</span><span
+                        class="step-name">Contact</span></li>
+            </ol>
+        </div>
+    </section>
+
     <!-- Why It Works Section -->
     <section id="why" class="why section" aria-label="Why Our Care Works">
         <div class="container">

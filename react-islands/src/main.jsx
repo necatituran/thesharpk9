@@ -1,17 +1,10 @@
-﻿import React from "react";
-import { createRoot } from "react-dom/client";
+﻿import { createRoot } from "react-dom/client";
 
+// Islands (adjust paths if your folders differ)
 import RevealOnScroll from "./islands/RevealOnScroll";
 import ServiceHoverVideo from "./islands/ServiceHoverVideo";
-import IconBurst from "./islands/IconBurst";
-import Counters from "./islands/Counters";
-import StepperActive from "./islands/StepperActive";
-import CoverageMap from "./islands/CoverageMap";
 import HealthBadge from "./islands/HealthBadge";
 import VideoHoverCard from "./islands/VideoHoverCard";
-import TestimonialCarousel from "./islands/TestimonialCarousel";
-import FAQAccordion from "./islands/FAQAccordion";
-import HeroAurora from "../hero/HeroAurora";
 import ServiceBentoGrid from "./islands/ServiceBentoGrid.jsx";
 import RotatingText from "./islands/RotatingText";
 import AnimatedButton from "./islands/AnimatedButton";
@@ -19,164 +12,146 @@ import FloatingImage from "./islands/FloatingImage";
 import AnimatedGradientBackground from "./islands/AnimatedGradientBackground";
 import HeroContainer from "./islands/HeroContainer";
 
-// Import the float CTA boot function
+// Sibling feature dirs
+import IconBurst from "../iconburst/IconBurst";
+import Counters from "../counters/Counters";
+import StepperActive from "../stepper/StepperActive";
+import CoverageMap from "../coverage/CoverageMap";
+import TestimonialCarousel from "../testimonials/TestimonialCarousel";
+import HeroAurora from "../hero/HeroAurora";
+import ServicesGrid from "../services/ServicesGrid";
+
+// Optional boot file (keep if needed)
 import "./islands/boot-float-cta";
 
-// Extend/ensure the registry:
+// Central registry
 const registry = {
   RevealOnScroll,
-  IconBurst,
-  Counters,
-  CoverageMap,
   ServiceHoverVideo,
-  StepperActive,
   HealthBadge,
   VideoHoverCard,
-  TestimonialCarousel,
-  FAQAccordion,
   ServiceBentoGrid,
-  HeroAurora,
   RotatingText,
   AnimatedButton,
   FloatingImage,
   AnimatedGradientBackground,
   HeroContainer,
+
+  IconBurst,
+  Counters,
+  StepperActive,
+  CoverageMap,
+  TestimonialCarousel,
+  HeroAurora,
+  ServicesGrid,
 };
 
-// Helper: safe JSON parse
-function parseProps(el) {
+// Safe JSON parse with small StepperActive normalization
+function parseProps(el, name) {
   const raw = el.getAttribute("data-props");
   if (!raw) return {};
-  try { 
-    return JSON.parse(raw); 
-  }
-  catch (e) {
+  try {
+    const parsed = JSON.parse(raw);
+
+    // Normalize StepperActive thresholds if provided as CSV string
+    if (name === "StepperActive" && typeof parsed.thresholds === "string") {
+      parsed.thresholds = parsed.thresholds
+        .split(",")
+        .map((s) => Number(s.trim()))
+        .filter((n) => !Number.isNaN(n));
+    }
+
+    return parsed;
+  } catch (e) {
     console.error("[Islands] Invalid JSON in data-props for", el, e);
     return {};
   }
 }
 
-// Mount helper for data-component attributes (existing behavior)
-const mountComponent = () => {
-  console.info("[ISlands] booting components...");
-  const nodes = document.querySelectorAll("[data-component]");
-  const list = Array.from(nodes).map((node) => node.dataset.component || "").filter(Boolean);
-  console.info("[ISlands] found " + list.length + " component mount(s):", list);
-
-  // Add resize listener for reveal count logging
-  const logRevealCounts = () => {
-    const heroNodes = document.querySelectorAll('.section--hero-services .reveal');
-    const svcNodes  = document.querySelectorAll('.section--services .reveal');
-    console.log('[ISlands][reveal][resize]', window.innerWidth, 'hero:', heroNodes.length, 'services:', svcNodes.length);
-  };
-  window.addEventListener('resize', logRevealCounts);
-  logRevealCounts();
-
-  nodes.forEach((node) => {
-    const nameAttr = node.dataset.component;
-    if (!nameAttr) return;
-
-    const names = nameAttr.split(",").map((n) => n.trim()).filter(Boolean);
-    names.forEach((name) => {
-      const Comp = registry[name];
-      if (!Comp) {
-        console.warn(`[ISlands] Unknown component: ${name}`);
-        return;
-      }
-
-      const key = `__islandMounted_${name}`;
-      if (node[key]) return;
-
-      const baseProps = parseProps(node);
-      const props = { ...baseProps, root: node };
-
-      try {
-        console.info("[ISlands] before mount body len", document.body.innerHTML.length);
-
-        // Special handling for HealthBadge - render into document.body
-        if (name === 'HealthBadge') {
-          const container = document.createElement('div');
-          document.body.appendChild(container);
-          const root = createRoot(container);
-          root.render(React.createElement(Comp, props));
-        } else {
-          let mountTarget = node;
-          if (node.childNodes.length > 0) {
-            const wrapper = document.createElement("div");
-            const existing = node.innerHTML;
-            node.appendChild(wrapper);
-            mountTarget = wrapper;
-            if (!props.initialHTML && existing.trim()) {
-              props.initialHTML = existing;
-            }
-          }
-
-          const root = createRoot(mountTarget);
-          root.render(React.createElement(Comp, props));
-        }
-        
-        // Add leaflet-mounted class for CoverageMap
-        if (name === 'CoverageMap') {
-          const placeholder = node.closest('.map-placeholder');
-          if (placeholder) {
-            placeholder.classList.add('leaflet-mounted');
-          }
-        }
-        
-        // Log reveal counts for hero and services sections
-        if (name === 'RevealOnScroll') {
-          const heroNodes = document.querySelectorAll('.section--hero-services.reveal, .section--hero-services .reveal');
-          const svcNodes  = document.querySelectorAll('.section--services .reveal, .section--services.reveal');
-          console.log('[ISlands][reveal] hero nodes:', heroNodes.length, 'services nodes:', svcNodes.length);
-        }
-
-        console.info("[ISlands] mounted:", name);
-        node[key] = true;
-      } catch (error) {
-        console.error(`[ISlands] Failed to mount ${name}`, error);
-      } finally {
-        console.info("[ISlands] after mount body len", document.body.innerHTML.length);
-      }
-    });
-  });
-};
-
-// Mount helper for data-island attributes (new behavior)
-function mountIslands() {
-  const nodes = document.querySelectorAll("[data-island],[data-component]");
-  if (nodes.length === 0) {
-    console.info("[Islands] No island nodes found.");
+// Mount a single island/component on a node exactly once
+function mountOne(el, name) {
+  const Comp = registry[name];
+  if (!Comp) {
+    console.warn("[Islands] Unknown island:", name, el);
     return;
   }
-  nodes.forEach((el) => {
-    const name = el.dataset.island || el.dataset.component;
-    const Comp = registry[name];
-    if (!Comp) {
-      console.warn("[Islands] Unknown island:", name, el);
+
+  // Per-element per-component mount guard
+  const key = `__islandMounted_${name}`;
+  if (el[key]) return;
+
+  const baseProps = parseProps(el, name);
+  const props = { ...baseProps, root: el };
+
+  try {
+    // Special: HealthBadge renders into body (floating UI)
+    if (name === "HealthBadge") {
+      const container = document.createElement("div");
+      document.body.appendChild(container);
+      const root = createRoot(container);
+      root.render(<Comp {...props} />);
+      el[key] = true;
       return;
     }
-    const props = parseProps(el);
-    try {
-      createRoot(el).render(<Comp {...props} />);
-      console.info(`[Islands] Mounted ${name}`, { props, el });
-    } catch (err) {
-      console.error(`[Islands] Failed to mount ${name}`, err);
+
+    // Normal mount: create an inner wrapper so existing HTML remains accessible if needed
+    let mountTarget = el;
+    if (el.childNodes && el.childNodes.length > 0) {
+      const wrapper = document.createElement("div");
+      const existing = el.innerHTML;
+      el.appendChild(wrapper);
+      mountTarget = wrapper;
+
+      if (!props.initialHTML && existing && existing.trim()) {
+        props.initialHTML = existing;
+      }
+    }
+
+    const root = createRoot(mountTarget);
+    root.render(<Comp {...props} />);
+
+    // CoverageMap: add a helper class once mounted
+    if (name === "CoverageMap") {
+      const placeholder = el.closest(".map-placeholder");
+      if (placeholder) placeholder.classList.add("leaflet-mounted");
+    }
+
+    el[key] = true;
+  } catch (err) {
+    console.error(`[Islands] Failed to mount ${name}`, err);
+  }
+}
+
+// Unified mount (prevents double mounting)
+function mountAll() {
+  // Single query selector for both data attributes
+  const nodes = document.querySelectorAll("[data-island], [data-component]");
+  if (!nodes.length) {
+    return;
+  }
+
+  nodes.forEach((el) => {
+    // Prefer data-island over data-component to avoid double rendering
+    const islandName = el.getAttribute("data-island");
+    const componentNames = el.getAttribute("data-component");
+
+    if (islandName) {
+      // Single data-island case
+      mountOne(el, islandName);
+    } else if (componentNames) {
+      // Handle comma-separated data-component values
+      componentNames
+        .split(",")
+        .map((name) => name.trim())
+        .filter(Boolean)
+        .forEach((name) => mountOne(el, name));
     }
   });
 }
 
-// Main mount function that handles both data-component and data-island
-const mount = () => {
-  // Mount existing data-component based islands
-  mountComponent();
-  
-  // Mount data-island based islands
-  mountIslands();
-};
-
-// DOMContentLoaded guard (keep existing if present)
+// Boot
 if (document.readyState === "loading") {
-  document.addEventListener("DOMContentLoaded", mount);
+  document.addEventListener("DOMContentLoaded", mountAll);
 } else {
-  mount();
+  mountAll();
 }

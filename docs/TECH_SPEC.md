@@ -32,10 +32,10 @@ A React Island is a self-contained React component that is rendered and hydrated
 
 ### Mount Strategy
 
-1. **Mount Point Identification:** Each React Island requires a unique HTML element on the WordPress page to serve as its mount point. This element typically has a specific `id` or `data-component` attribute.
-   Example: `<div id="hero-carousel-island" data-props='{"images": ["img1.jpg", "img2.jpg"]}'></div>`
+1. **Mount Point Identification:** Each React Island requires a unique HTML element on the WordPress page to serve as its mount point. This element typically has a `data-island` or `data-component` attribute, which specifies the name of the React component to mount.
+   Example: `<div data-island="HeroAurora" data-props='{"title": "Welcome", "videoSrc": "/path/to/video.mp4"}'></div>`
 
-2. **Island Registration:** A central `main.jsx` (or similar) file in the `react-islands` project is responsible for identifying all potential island mount points on the page and dynamically importing and hydrating the corresponding React components.
+2. **Island Registration:** A central `main.jsx` file in the `react-islands` project is responsible for identifying all potential island mount points on the page and dynamically importing and hydrating the corresponding React components.
 
    ```javascript
    // react-islands/src/main.jsx
@@ -51,15 +51,22 @@ A React Island is a self-contained React component that is rendered and hydrated
      const componentName = el.dataset.component;
      if (islands[componentName]) {
        const { default: Component } = await islands[componentName]();
-       const props = JSON.parse(el.dataset.props || "{}");
+       const props = JSON.parse(el.dataset.props || "{}"); // Data passed via data-props attribute
        hydrateRoot(el, <Component {...props} />);
      }
    });
    ```
 
+   The `parseProps` helper function in `main.jsx` is responsible for safely parsing the JSON string from the `data-props` attribute. For example, the `videoSrc` prop for `HeroAurora` is passed through this mechanism.
+
 3. **Dynamic Imports:** Islands are dynamically imported to ensure that only the necessary JavaScript for a given page is loaded, improving performance.
 
 4. **Server-Side Rendering (SSR) Consideration:** For initial page load performance and SEO, a "pre-rendering" or "server-side rendering" approach could be considered where the initial HTML for the islands is generated on the server (e.g., using a PHP-based React renderer or by pre-building static HTML). However, for this initial scaffolding, client-side hydration is the primary focus.
+
+### 4. Vite Build Configuration
+
+- **Output Directory:** Vite is configured to output bundled React Island assets to `../dist/react-islands/`.
+- **WordPress Enqueue Handle:** The compiled React Islands bundle is enqueued in WordPress using the handle `petcare-islands`.
 
 ### Diagram: React Islands Data Flow
 

@@ -100,68 +100,23 @@
     ];
     ?>
 
-    <!-- Service Categories -->
-    <section class="section section--services aurora-bg aurora-bg--services aurora-bg--paws" id="service-categories"
-        data-component="ServiceBentoGrid" data-allow-motion="true" data-props='<?php
-        echo json_encode([
-            'allowMotion' => true,
-            'cards' => $service_cards,
-        ], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
-        ?>'>
-        <div class="container" data-fallback>
-            <div class="svc-bento svc-bento--fallback">
-                <div class="svc-bento__grid">
-                    <?php foreach ($service_cards as $card):
-                        $span_class = '';
-                        if (!empty($card['span'])) {
-                            $span_class = ' svc-bento__card--' . esc_attr($card['span']);
-                        }
-                        ?>
-                        <article class="svc-bento__card<?php echo $span_class; ?>" <?php if (!empty($card['id'])): ?>
-                                data-card-id="<?php echo esc_attr($card['id']); ?>" <?php endif; ?>>
-                            <?php if (!empty($card['media']['img'])): ?>
-                                <div class="svc-bento__media">
-                                    <img src="<?php echo esc_url($card['media']['img']); ?>"
-                                        alt="<?php echo esc_attr($card['media']['alt'] ?? $card['title']); ?>" loading="lazy"
-                                        decoding="async">
-                                </div>
-                            <?php endif; ?>
-                            <?php if (!empty($card['eyebrow']['label'])): ?>
-                                <div class="svc-bento__eyebrow">
-                                    <span class="svc-bento__pill">
-                                        <?php if (!empty($card['eyebrow']['icon'])): ?>
-                                            <i class="svc-bento__icon"
-                                                aria-hidden="true"><?php echo esc_html($card['eyebrow']['icon']); ?></i>
-                                        <?php endif; ?>
-                                        <span
-                                            class="svc-bento__pill-text"><?php echo esc_html($card['eyebrow']['label']); ?></span>
-                                    </span>
-                                </div>
-                            <?php endif; ?>
-                            <?php if (!empty($card['title'])): ?>
-                                <h3 class="svc-bento__title"><?php echo esc_html($card['title']); ?></h3>
-                            <?php endif; ?>
-                            <?php if (!empty($card['session'])): ?>
-                                <div class="svc-bento__meta"><?php echo esc_html($card['session']); ?></div>
-                            <?php endif; ?>
-                            <?php if (!empty($card['dek'])): ?>
-                                <p class="svc-bento__dek"><?php echo esc_html($card['dek']); ?></p>
-                            <?php endif; ?>
-                            <?php if (!empty($card['bullets'])): ?>
-                                <ul class="svc-bento__bullets">
-                                    <?php foreach ($card['bullets'] as $item): ?>
-                                        <li><?php echo esc_html($item); ?></li>
-                                    <?php endforeach; ?>
-                                </ul>
-                            <?php endif; ?>
-                            <?php if (!empty($card['cta']['href']) && !empty($card['cta']['label'])): ?>
-                                <a class="svc-bento__cta" href="<?php echo esc_url($card['cta']['href']); ?>"
-                                    rel="nofollow"><?php echo esc_html($card['cta']['label']); ?></a>
-                            <?php endif; ?>
-                        </article>
-                    <?php endforeach; ?>
-                </div>
-            </div>
+    <!-- Service Categories (React Island) -->
+    <section class="section section--services aurora-bg aurora-bg--services aurora-bg--paws" id="service-categories">
+        <div class="container">
+            <div data-island="ServicesGrid" data-props='<?php
+            $services_data = [];
+            foreach ($service_cards as $card) {
+                $services_data[] = [
+                    "title" => $card['title'],
+                    "excerpt" => $card['dek'],
+                    "imgSrc" => esc_url($card['media']['img']),
+                    "hoverVideoSrc" => "", // Assuming no hover video for now, can be added later
+                    "ctaText" => $card['cta']['label'],
+                    "ctaLink" => esc_url($card['cta']['href']),
+                ];
+            }
+            echo json_encode(['services' => $services_data], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
+            ?>'></div>
         </div>
         <noscript>
             <div class="container">

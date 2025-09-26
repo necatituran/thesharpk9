@@ -47,8 +47,8 @@ const RotatingText = ({ headlineStatic = "Pet", words = DEFAULT_WORDS }) => {
     <div className="rotating-text">
       <h1 className="headline">
         <span className="word-static">{headlineStatic}</span>
-        <span className={`word-rotating${isAnimating ? " is-animating" : ""}`}>
-          <span className="highlight">{currentWord}</span>
+        <span className="rotating-words">
+          <span className={`highlight ${isAnimating ? "is-animating" : ""}`}>{currentWord}</span>
         </span>
       </h1>
     </div>

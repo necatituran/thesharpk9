@@ -2,82 +2,84 @@
 
 ## 1. Project Overview
 
-This project is a WordPress theme leveraging React Islands for interactive components and Vite for a fast development experience and optimized builds. The goal is to provide a modern, performant, and maintainable frontend for WordPress.
+- WordPress theme with React “islands” (Vite build).
+- Enqueue handle: `petcare-islands` (type="module").
+- React islands build output: `/dist/react-islands/`.
 
 ## 2. Setup
 
-### Prerequisites
+### 2.1. Prerequisites
 
-- Node.js (LTS)
-- npm or yarn
-- PHP (7.4+)
-- Composer
-- WordPress installation
+- Node.js LTS (>=18/20)
+- npm
+- PHP 8.1+ (LocalWP or similar)
+- WordPress installed (local)
 
-### Installation Steps
+### 2.2. Installation (from WordPress theme root)
 
-1. Clone the repository into your WordPress themes directory:
-   ```bash
-   git clone [repo-url] wp-content/themes/petcare-wp-theme
-   ```
-2. Navigate to the theme directory:
-   ```bash
-   cd wp-content/themes/petcare-wp-theme
-   ```
-3. Install PHP dependencies (if any, using Composer):
-   ```bash
-   composer install
-   ```
-4. Install JavaScript dependencies for the theme:
-   ```bash
-   npm install
-   ```
-5. Navigate to the React Islands directory and install its dependencies:
-   ```bash
-   cd react-islands
-   npm install
-   ```
-6. Return to the theme root:
-   ```bash
-   cd ..
-   ```
+```bash
+# Install theme-level deps (if any)
+npm install
+
+# React islands deps
+npm --prefix react-islands install
+```
+
+> **Note:** If cloning the repository directly into a LocalWP WordPress themes directory, the path might look like:
+> `C:\Users\<your-user>\Local Sites\<site-name>\app\public\wp-content\themes\petcare-wp-theme\`
 
 ## 3. Development
 
-### Starting Development Servers
+### 3.1. Run WordPress
 
-- **WordPress (PHP):** Ensure your local WordPress environment is running (e.g., MAMP, Local by Flywheel, Docker).
-- **Vite (React Islands):**
-  ```bash
-  cd react-islands
-  npm run dev
-  ```
-  This will start the Vite development server, enabling hot module replacement for React components.
+- Start your local WordPress environment (e.g., LocalWP site up & running).
 
-### Building for Production
+### 3.2. Run Islands Dev (HMR)
 
-- **React Islands:**
-  ```bash
-  cd react-islands
-  npm run build
-  ```
-  This will compile and optimize your React Islands for production. The output will be placed in the `build` directory within `react-islands`.
-- **Theme Assets (SCSS/JS):**
-  ```bash
-  npm run build-theme-assets
-  ```
-  (Assuming a script exists for compiling SCSS and other theme-specific assets)
+```bash
+npm --prefix react-islands run dev
+```
 
-## 4. Deployment
+- Mounting per `TECH_SPEC.md` (using `data-island` or `data-component` selector).
+- Page-scoped styles: `assets/css/islands_patch.css` (e.g., `body.page-id-11`).
 
-1. Build all production assets (React Islands and theme assets).
-2. Sync the entire `wp-content/themes/petcare-wp-theme` directory to your production server.
-3. Activate the theme in the WordPress admin panel.
+### 3.3. Theme CSS / Utilities
 
-## 5. Common Commands
+```bash
+npm run dev:css # -> runs scss:dev + postcss:fix
+npm run scss:dev
+npm run postcss:fix
+```
 
-- `npm install`: Install theme dependencies.
-- `cd react-islands && npm install`: Install React Islands dependencies.
-- `cd react-islands && npm run dev`: Start Vite development server for React Islands.
-- `cd react-islands && npm run build`: Build React Islands for production.
-- `npm run build-theme-assets`: Build theme-specific assets (e.g., SCSS to CSS).
+## 4. Build for Production
+
+### 4.1. Build All Assets
+
+```bash
+npm run build:all
+# This script runs:
+# - npm run build:css (scss:prod + postcss:fix)
+# - npm --prefix react-islands run build (Vite build for islands)
+# - node build-react-islands.js (copies built islands to theme dist)
+```
+
+- React Islands build output: `/dist/react-islands/`.
+
+## 5. Deployment
+
+1. Run `npm run build:all` to build all production assets.
+2. Upload the entire theme directory (e.g., `wp-content/themes/petcare-wp-theme/`) to your production server, including the `/dist/react-islands/` folder.
+3. Activate/refresh theme in WP Admin.
+
+## 6. Common Commands
+
+- `npm run dev:css`
+- `npm run build:all`
+- `npm --prefix react-islands run dev`
+- `npm --prefix react-islands run build`
+
+## 7. Guardrails
+
+- Agent write access: `react-islands/`, `assets/`, `docs/`, `memory/` only.
+- Don't update the global CSS; page specific updates go to `islands_patch.css`.
+- After any change: update `/docs/DECISIONS.md` + `/memory/progress.md`.
