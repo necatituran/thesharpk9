@@ -77,3 +77,10 @@
 
 - **Decision:** Added `vite-plugin-purgecss` to the Vite build pipeline to remove unused CSS.
 - **Rationale:** To reduce the final CSS bundle size by scanning theme files and React components and removing unused styles.
+
+## 2025-09-26: Unified Process Section Refactor
+
+- **Decision:** Unified the Process section by making the top card-based block the single source of truth, driving it with a scroll-aware `StepperActive` component, and removing the redundant horizontal stepper.
+- **Rationale:** To eliminate duplicate content, improve maintainability, and create a more interactive, scroll-driven user experience.
+
+- “Unified Process section: removed duplicate horizontal stepper; StepperActive now drives the card-based Process with scroll; progress bar updates on scroll.”

@@ -721,3 +721,27 @@ body.page-id-11 .service-card:focus-visible .service-image {
     transform: none;
   }
 }
+
+/* Process: active state & progress bar */
+.process .process__step.is-active {
+  transform: scale(1.01);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, .08);
+}
+
+.process #processBar {
+  width: 0%;
+  height: 6px;
+  border-radius: 4px;
+  background: linear-gradient(90deg, #f5b400, #ffda6b);
+  transition: width .35s ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .process .process__step.is-active {
+    transform: none;
+  }
+
+  .process #processBar {
+    transition: none;
+  }
+}

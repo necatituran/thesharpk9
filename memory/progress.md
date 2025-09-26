@@ -26,3 +26,7 @@
 - Upgraded IconBurst, Counters, TestimonialCarousel, FAQAccordion, and CoverageMap islands to be functional.
 
 - Added a CSS purge step to the Vite build process to prepare for bundle size reduction.
+
+- Unified Process section: top card-based block only, scroll-driven via StepperActive; removed duplicate horizontal stepper.
+
+- “Unified Process section: removed duplicate horizontal stepper; StepperActive now drives the card-based Process with scroll; progress bar updates on scroll.”
