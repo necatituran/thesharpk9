@@ -1,0 +1,68 @@
+﻿/* LEGACY → NEW (Geçici alias katmanı) */
+
+/* HERO */
+.hero { @extend .c-hero; }
+.hero-title { @extend .c-hero__title; }
+.hero-subtitle { @extend .c-hero__subtitle; }
+.hero-ctas { @extend .c-hero__ctas; }
+.hero--aurora { @extend .c-hero--aurora; }
+
+/* HERO SERVICES */
+.section--hero-services { @extend .c-hero-services; }
+.hero-bg { @extend .c-hero-services__bg; }
+.trust-flags { @extend .c-hero-services__flags; }
+
+/* SUBHERO */
+.section--subhero { @extend .c-subhero; }
+.badge--trusted { @extend .c-subhero__badge--trusted; }
+.section--subhero .cta-strip { @extend .c-subhero__actions; }
+
+/* WHY PILLS */
+.why-pills { @extend .c-why-pills; }
+.why-pill { @extend .c-why-pills__item; }
+
+/* STEPPER */
+.stepper--h { @extend .c-stepper; }
+.step { @extend .c-stepper__step; }
+.step-dot { @extend .c-stepper__dot; }
+.step-name { @extend .c-stepper__label; }
+.step.is-active { @extend .c-stepper__step--active; }
+
+/* COVERAGE */
+.coverage { @extend .c-coverage; }
+.coverage-list { @extend .c-coverage__list; }
+.availability-badge { @extend .c-coverage__badge; }
+.coverage-map .coverage-map__leaflet { @extend .c-coverage__map; }
+.map-placeholder { @extend .c-coverage__map-placeholder; }
+
+/* FAQ */
+.faq { @extend .c-faq; }
+
+/* TESTIMONIALS */
+.home-testimonials { @extend .c-testimonials; }
+.rating-row { @extend .c-testimonials__rating-row; }
+.t-grid { @extend .c-testimonials__grid; }
+.t-card { @extend .c-testimonials__card; }
+
+/* CONTACT */
+.contact { @extend .c-contact; }
+.contact-grid { @extend .c-contact__grid; }
+.c-card { @extend .c-card; }
+
+/* TEAM */
+.team-section { @extend .c-team; }
+.team-card { @extend .c-team__card; }
+
+/* VALUE PROPS / FEATURES */
+.value-props { @extend .c-value-props; }
+.features { @extend .c-features; }
+.feature-card { @extend .c-feature-card; }
+
+/* CTA FINAL */
+.section--cta-final { @extend .c-cta-final; }
+.section--cta-final .cta-strip { @extend .c-cta-final__actions; }
+
+/* SOCIAL */
+.social { @extend .c-social; }
+.social-grid { @extend .c-social__grid; }
+.s-card { @extend .c-social__card; }
