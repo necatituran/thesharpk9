@@ -86,8 +86,3 @@
   }
 }
 
-/* Motion reduction */
-@media (prefers-reduced-motion: reduce) {
-  .hero--aurora .hero__overlay::before,
-  .hero--aurora .hero__overlay::after { animation: none !important; }
-}

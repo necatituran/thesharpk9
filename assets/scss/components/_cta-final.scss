@@ -1,45 +1,50 @@
+﻿/* =============================================== */
+/*               COMPONENT / CTA FINAL             */
 /* =============================================== */
-/*                Final CTA (front page)           */
-/* =============================================== */
-
-.section--cta-final.cta-final {
-  background: linear-gradient(180deg, rgba(6,51,35,.95), rgba(6,51,35,1));
+.c-cta-final {
+  background: linear-gradient(180deg, rgba(6, 51, 35, 0.95), rgba(6, 51, 35, 1));
   color: #fff;
   padding-block: clamp(2.5rem, 7vw, 4.5rem);
+
+  > .container {
+    max-width: var(--container-max, 1200px);
+  }
+
+  &__row,
+  .cta-final__row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2rem;
+    flex-wrap: wrap;
+  }
+
+  &__copy,
+  .cta-final__copy {
+    max-inline-size: 58ch;
+  }
+
+  &__actions,
+  .cta-final__actions,
+  .section--cta-final .cta-strip {
+    display: flex;
+    gap: 1rem;
+    flex-shrink: 0;
+    flex-wrap: wrap;
+
+    .btn--primary {
+      background: var(--gold-500);
+      color: var(--green-900);
+      border: none;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+    }
+
+    .btn-3d {
+      margin-right: 0.5rem;
+    }
+  }
 }
 
-.section--cta-final .container {
-  /* 600px kilidini kaldır */
-  max-width: var(--container-max, 1200px);
+.home .float-cta {
+  display: none;
 }
-
-.section--cta-final .cta-final__row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 2rem;
-  flex-wrap: wrap;
-}
-
-.section--cta-final .cta-final__copy {
-  max-inline-size: 58ch; /* metin satır uzunluğu kontrol */
-}
-
-.section--cta-final .cta-final__actions {
-  display: flex;
-  gap: 1rem;
-  flex-shrink: 0;
-}
-
-/* Doğru sınıf: btn--primary */
-.section--cta-final .btn--primary {
-  background: var(--gold-500);
-  color: var(--green-900);
-  border: none;
-  box-shadow: 0 10px 30px rgba(0,0,0,.25);
-}
-
-.section--cta-final .btn-3d { margin-right: .5rem; }
-
-/* Front page’de sızan “Apply” gibi global float CTA’yı kapat */
-.home .float-cta { display: none; }

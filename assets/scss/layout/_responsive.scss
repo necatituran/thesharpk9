@@ -1,215 +1,152 @@
 /* =============================================== */
-/*                RESPONSIVE TASARIM              */
+/*              LAYOUT / RESPONSIVE HELPERS        */
 /* =============================================== */
 
-@media (min-width: 600px) {
-    .bento {
-        grid-template-columns: repeat(2, 1fr);
-    }
-
-    .pkg-grid {
-        grid-template-columns: repeat(2, 1fr);
-    }
+/* Breakpoint token'ları (tek yerden yönet) */
+:root {
+  --bp-sm: 576px;
+  --bp-md: 768px;
+  --bp-lg: 1024px;
+  --bp-xl: 1280px;
 }
 
-@media (min-width: 780px) {
-    .bento {
-        grid-template-columns: repeat(2, 1fr);
-    }
+/* -------------------------------------------------
+  GRID: Responsive kolon yardımcıları
+  Kullanım:
+    <div class="l-grid l-grid--cols-1 l-grid--md-2 l-grid--lg-3">...</div>
+-------------------------------------------------- */
+
+.l-grid--cols-1  { grid-template-columns: 1fr; }
+.l-grid--cols-2  { grid-template-columns: repeat(2, 1fr); }
+.l-grid--cols-3  { grid-template-columns: repeat(3, 1fr); }
+.l-grid--cols-4  { grid-template-columns: repeat(4, 1fr); }
+.l-grid--cols-6  { grid-template-columns: repeat(6, 1fr); }
+.l-grid--cols-12 { grid-template-columns: repeat(12, 1fr); }
+
+@media (min-width:  var(--bp-sm)) {
+  .l-grid--sm-1  { grid-template-columns: 1fr; }
+  .l-grid--sm-2  { grid-template-columns: repeat(2, 1fr); }
+  .l-grid--sm-3  { grid-template-columns: repeat(3, 1fr); }
+  .l-grid--sm-4  { grid-template-columns: repeat(4, 1fr); }
 }
 
-@media (min-width: 900px) {
-    .pkg-grid {
-        grid-template-columns: repeat(3, 1fr);
-    }
-
-    .rev-grid {
-        grid-template-columns: repeat(3, 1fr);
-    }
+@media (min-width:  var(--bp-md)) {
+  .l-grid--md-1  { grid-template-columns: 1fr; }
+  .l-grid--md-2  { grid-template-columns: repeat(2, 1fr); }
+  .l-grid--md-3  { grid-template-columns: repeat(3, 1fr); }
+  .l-grid--md-4  { grid-template-columns: repeat(4, 1fr); }
+  .l-grid--md-6  { grid-template-columns: repeat(6, 1fr); }
 }
 
-@media (min-width: 980px) {
-    .contact-grid .c-benefits {
-        grid-column: span 5;
-    }
-
-    .contact-grid .c-info {
-        grid-column: span 3;
-    }
-
-    .contact-grid .c-form {
-        grid-column: span 4;
-    }
-
-    .site-footer .f-brand {
-        grid-column: span 4;
-    }
-
-    .site-footer .f-col {
-        grid-column: span 2;
-    }
+@media (min-width:  var(--bp-lg)) {
+  .l-grid--lg-1  { grid-template-columns: 1fr; }
+  .l-grid--lg-2  { grid-template-columns: repeat(2, 1fr); }
+  .l-grid--lg-3  { grid-template-columns: repeat(3, 1fr); }
+  .l-grid--lg-4  { grid-template-columns: repeat(4, 1fr); }
+  .l-grid--lg-6  { grid-template-columns: repeat(6, 1fr); }
 }
 
-
-@media (min-width: 1000px) {
-    .coverage {
-        grid-template-columns: 1.1fr .9fr;
-    }
+@media (min-width:  var(--bp-xl)) {
+  .l-grid--xl-2  { grid-template-columns: repeat(2, 1fr); }
+  .l-grid--xl-3  { grid-template-columns: repeat(3, 1fr); }
+  .l-grid--xl-4  { grid-template-columns: repeat(4, 1fr); }
+  .l-grid--xl-6  { grid-template-columns: repeat(6, 1fr); }
+  .l-grid--xl-12 { grid-template-columns: repeat(12, 1fr); }
 }
 
-@media (min-width: 1024px) {
-    .bento {
-        grid-template-columns: repeat(3, 1fr);
-    }
+/* -------------------------------------------------
+  GRID: Responsive span yardımcıları
+  Kullanım:
+    <div class="l-grid">
+      <div class="u-col-span-12 u-col-lg-span-6">...</div>
+    </div>
+-------------------------------------------------- */
 
-    .bento .svc-card--primary {
-        grid-column: span 2;
-    }
+[class*="u-col-span-"] { grid-column: span 12; } /* default */
 
-    .pkg-grid {
-        grid-template-columns: repeat(3, 1fr);
-    }
+.u-col-span-1  { grid-column: span 1; }
+.u-col-span-2  { grid-column: span 2; }
+.u-col-span-3  { grid-column: span 3; }
+.u-col-span-4  { grid-column: span 4; }
+.u-col-span-5  { grid-column: span 5; }
+.u-col-span-6  { grid-column: span 6; }
+.u-col-span-7  { grid-column: span 7; }
+.u-col-span-8  { grid-column: span 8; }
+.u-col-span-9  { grid-column: span 9; }
+.u-col-span-10 { grid-column: span 10; }
+.u-col-span-11 { grid-column: span 11; }
+.u-col-span-12 { grid-column: span 12; }
+
+@media (min-width: var(--bp-sm)) {
+  .u-col-sm-span-1  { grid-column: span 1; }
+  .u-col-sm-span-2  { grid-column: span 2; }
+  .u-col-sm-span-3  { grid-column: span 3; }
+  .u-col-sm-span-4  { grid-column: span 4; }
+  .u-col-sm-span-5  { grid-column: span 5; }
+  .u-col-sm-span-6  { grid-column: span 6; }
+  .u-col-sm-span-7  { grid-column: span 7; }
+  .u-col-sm-span-8  { grid-column: span 8; }
+  .u-col-sm-span-9  { grid-column: span 9; }
+  .u-col-sm-span-10 { grid-column: span 10; }
+  .u-col-sm-span-11 { grid-column: span 11; }
+  .u-col-sm-span-12 { grid-column: span 12; }
 }
 
-@media (min-width: 1100px) {
-    .svc-card--primary {
-        grid-column: span 2;
-    }
+@media (min-width: var(--bp-md)) {
+  .u-col-md-span-1  { grid-column: span 1; }
+  .u-col-md-span-2  { grid-column: span 2; }
+  .u-col-md-span-3  { grid-column: span 3; }
+  .u-col-md-span-4  { grid-column: span 4; }
+  .u-col-md-span-5  { grid-column: span 5; }
+  .u-col-md-span-6  { grid-column: span 6; }
+  .u-col-md-span-7  { grid-column: span 7; }
+  .u-col-md-span-8  { grid-column: span 8; }
+  .u-col-md-span-9  { grid-column: span 9; }
+  .u-col-md-span-10 { grid-column: span 10; }
+  .u-col-md-span-11 { grid-column: span 11; }
+  .u-col-md-span-12 { grid-column: span 12; }
 }
 
-/* --- Max-Width Media Queries --- */
-
-@media (max-width: 992px) {
-    h1 {
-        font-size: 2.8rem;
-    }
-
-    .hero h1 {
-        font-size: 3rem;
-    }
-
-    .nav-menu {
-        display: none;
-    }
-
-    .mobile-menu-toggle {
-        display: block;
-    }
+@media (min-width: var(--bp-lg)) {
+  .u-col-lg-span-1  { grid-column: span 1; }
+  .u-col-lg-span-2  { grid-column: span 2; }
+  .u-col-lg-span-3  { grid-column: span 3; }
+  .u-col-lg-span-4  { grid-column: span 4; }
+  .u-col-lg-span-5  { grid-column: span 5; }
+  .u-col-lg-span-6  { grid-column: span 6; }
+  .u-col-lg-span-7  { grid-column: span 7; }
+  .u-col-lg-span-8  { grid-column: span 8; }
+  .u-col-lg-span-9  { grid-column: span 9; }
+  .u-col-lg-span-10 { grid-column: span 10; }
+  .u-col-lg-span-11 { grid-column: span 11; }
+  .u-col-lg-span-12 { grid-column: span 12; }
 }
 
-@media (max-width: 768px) {
-    section {
-        padding: 60px 0;
-    }
+/* -------------------------------------------------
+  STACK HELPERS (kırılımlarda tek kolona düşür)
+-------------------------------------------------- */
 
-    h1 {
-        font-size: 2.3rem;
-    }
+@media (max-width: var(--bp-lg))  { .l-grid--lg-stack { grid-template-columns: 1fr !important; } }
+@media (max-width: var(--bp-md))  { .l-grid--md-stack { grid-template-columns: 1fr !important; } }
+@media (max-width: var(--bp-sm))  { .l-grid--sm-stack { grid-template-columns: 1fr !important; } }
 
-    h2 {
-        font-size: 2rem;
-    }
+/* -------------------------------------------------
+  BİRKAÇ SIK MİMARİ KALIP
+  (Bileşen-özel şeyleri buraya koymuyoruz; sadece layout örüntüleri)
+-------------------------------------------------- */
 
-    .hero {
-        min-height: 600px;
-    }
-
-    .call-now {
-        display: block;
-    }
-
-    .top-utility-bar {
-        padding: 6px 10px;
-        flex-direction: column;
-        gap: 8px;
-    }
+/* İki sütun içerik + görsel */
+@media (min-width: var(--bp-lg)) {
+  .l-split { display: grid; grid-template-columns: 1.1fr .9fr; gap: var(--pc-gap); }
 }
 
-@media (max-width: 640px) {
-    .c-form .f-grid {
-        grid-template-columns: 1fr !important;
-    }
+/* Form grid (genel kalıp) */
+.c-form__grid { display: grid; grid-template-columns: 1fr; gap: var(--pc-gap); }
+@media (min-width: var(--bp-sm)) { .c-form__grid { grid-template-columns: repeat(2, 1fr); } }
+/* Tek kolona düşürmek için: .l-grid--sm-stack veya özel bir modifier kullanabilirsin */
 
-    .c-form .f-field input,
-    .c-form .f-field textarea {
-        font-size: 16px;
-        /* iOS zoom fix */
-        padding: 14px;
-    }
-
-    .map-card img,
-    .map-card iframe {
-        height: 280px;
-    }
-
-    .contact-cta {
-        flex-direction: column;
-        gap: 8px;
-    }
-
-    .contact-cta .btn {
-        width: 100%;
-    }
-}
-
-@media (max-width: 576px) {
-    .container {
-        width: 95%;
-        padding-inline: 15px;
-    }
-
-    h1 {
-        font-size: 2rem;
-    }
-
-    .hero {
-        min-height: 500px;
-    }
-
-    .hero-content {
-        padding: 0 15px;
-    }
-
-    .btn-large {
-        padding: 14px 25px;
-        font-size: 1rem;
-    }
-
-    .logo {
-        height: 80px;
-    }
-
-    .header.scrolled .logo {
-        height: 70px;
-    }
-
-    .mobile-menu-nav a {
-        font-size: 1.2rem;
-    }
-}
-
-/* =============================================== */
-/*                AZALTILMIŞ HAREKET              */
-/* =============================================== */
-@media (prefers-reduced-motion: reduce) {
-
-    *,
-    *::before,
-    *::after {
-        animation-duration: 0.01ms !important;
-        animation-iteration-count: 1 !important;
-        transition-duration: 0.01ms !important;
-        animation-delay: -0.01ms !important;
-    }
-
-    .fade-in,
-    .reveal,
-    .is-revealed {
-        opacity: 1;
-        transform: none;
-    }
-
-    *:hover {
-        transform: none !important;
-    }
-}
+/* -------------------------------------------------
+  NOT: prefers-reduced-motion
+  Bunu utils/_animations.scss içinde zaten güvenli biçimde ele aldık.
+  Burada TEKRARLAMAYACAĞIZ.
+-------------------------------------------------- */

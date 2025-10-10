@@ -47,7 +47,7 @@ const CoverageMap = () => {
       center={[39.4143, -77.4105]}
       scrollWheelZoom={false}
       keyboard={false}
-      className="coverage-map__leaflet"
+      className="c-coverage__map"
       style={{ height: "100%", width: "100%" }}
       bounds={bounds}
       boundsOptions={{ padding: [48, 48] }}

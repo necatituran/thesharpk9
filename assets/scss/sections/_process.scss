@@ -14,13 +14,5 @@
     transition: width .35s ease;
   }
 
-  @media (prefers-reduced-motion: reduce) {
-    &__step.is-active {
-      transform: none;
-    }
 
-    #processBar {
-      transition: none;
-    }
-  }
 }

@@ -86,10 +86,3 @@ html.js .reveal {
 .u-img3d-wrap.u-tilt:is(:hover, :focus-within) .u-img3d {
   transform: scale(1.05) translateY(-6px) rotateY(-8deg) rotateX(4deg);
 }
-
-@media (prefers-reduced-motion: reduce) {
-  .u-img3d-wrap:is(:hover, :focus-within) .u-img3d,
-  .u-img3d-wrap.u-tilt:is(:hover, :focus-within) .u-img3d {
-    transform: none;
-  }
-}

@@ -3,7 +3,7 @@
 <main class="page page--our-services">
 
     <!-- Hero (React Island) -->
-    <section class="hero theme-cream">
+    <section class="c-hero theme-cream">
         <div class="animated-gradient">
             <div data-island="HeroContainer" data-props='<?php echo json_encode([
                 "headlineStatic" => "Pet",
@@ -32,9 +32,9 @@
         </div>
 
         <noscript>
-            <div class="container hero__content">
-                <h1 class="hero__title">Pet Care</h1>
-                <p class="hero__subtitle">Trainer-led programs for behavior, enrichment, and health.</p>
+            <div class="container c-hero__content">
+                <h1 class="c-hero__title">Pet Care</h1>
+                <p class="c-hero__subtitle">Trainer-led programs for behavior, enrichment, and health.</p>
             </div>
         </noscript>
     </section>
@@ -223,14 +223,14 @@
     <section class="section" id="process">
         <div class="container reveal">
             <h2 class="section-title">Our Simple Process</h2>
-            <ol class="stepper stepper--h" aria-label="Our simple process" data-component="StepperActive">
-                <li class="step is-active" data-for="#service-categories"><span class="step-dot">1</span><span
-                        class="step-name">Contact</span></li>
-                <li class="step" data-for="#packages"><span class="step-dot">2</span><span class="step-name">Free
+            <ol class="stepper c-stepper" aria-label="Our simple process" data-component="StepperActive">
+                <li class="c-stepper__step c-stepper__step--active" data-for="#service-categories"><span class="c-stepper__dot">1</span><span
+                        class="c-stepper__label">Contact</span></li>
+                <li class="c-stepper__step" data-for="#packages"><span class="c-stepper__dot">2</span><span class="c-stepper__label">Free
                         Consult</span></li>
-                <li class="step" data-for="#coverage"><span class="step-dot">3</span><span class="step-name">Get on the
+                <li class="c-stepper__step" data-for="#coverage"><span class="c-stepper__dot">3</span><span class="c-stepper__label">Get on the
                         Books</span></li>
-                <li class="step" data-for="#faq"><span class="step-dot">4</span><span class="step-name">Review &amp;
+                <li class="c-stepper__step" data-for="#faq"><span class="c-stepper__dot">4</span><span class="c-stepper__label">Review &amp;
                         Re-book</span></li>
             </ol>
         </div>
@@ -238,10 +238,10 @@
 
     <!-- Coverage & Availability -->
     <section class="section section--coverage" id="coverage">
-        <div class="container coverage">
+        <div class="container c-coverage">
             <div class="coverage-list-wrap">
                 <h3 class="h5">Coverage Areas</h3>
-                <ul class="coverage-list">
+                <ul class="c-coverage__list">
                     <li>Rockville, MD</li>
                     <li>Bethesda, MD</li>
                     <li>Silver Spring, MD</li>
@@ -249,10 +249,10 @@
                     <li>Potomac, MD</li>
                     <li>Surrounding areas</li>
                 </ul>
-                <span class="availability-badge">Accepting new clients</span>
+                <span class="c-coverage__badge">Accepting new clients</span>
             </div>
             <div class="coverage-map">
-                <div class="map-placeholder" aria-label="Service area map placeholder" data-component="CoverageMap">
+                <div class="c-coverage__map-placeholder" aria-label="Service area map placeholder" data-component="CoverageMap">
                     Map placeholder &mdash; we'll mount a React Leaflet map here later.
                 </div>
             </div>
@@ -295,10 +295,10 @@
     </section>
 
     <!-- FAQ -->
-    <section class="section faq" id="faq" data-component="FAQAccordion">
+    <section class="section c-faq" id="faq" data-component="FAQAccordion">
         <div class="container reveal">
             <h2 class="section-title">Frequently Asked Questions</h2>
-            <div class="faq" itemscope itemtype="https://schema.org/FAQPage">
+            <div class="c-faq" itemscope itemtype="https://schema.org/FAQPage">
                 <details itemprop="mainEntity" itemscope itemtype="https://schema.org/Question">
                     <summary><span itemprop="name">What types of pets do you care for?</span></summary>
                     <div class="faq-body" itemprop="acceptedAnswer" itemscope itemtype="https://schema.org/Answer">
@@ -364,7 +364,7 @@
     </section>
 
     <!-- Final CTA Strip -->
-    <section class="section section--cta-final">
+    <section class="section c-cta-final">
         <div class="container reveal">
             <h2 class="section-title">Ready to get started?</h2>
             <div class="cta-strip">

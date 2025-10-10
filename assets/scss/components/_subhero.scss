@@ -1,28 +1,31 @@
+﻿/* =============================================== */
+/*             COMPONENT / SUBHERO STRIP           */
 /* =============================================== */
-/*                OUR SERVICES — Sub-Hero         */
-/* =============================================== */
-
+.c-subhero,
 .section--subhero {
-    padding-block: clamp(3rem, 8vw, 6rem);
-    background: linear-gradient(120deg, var(--cream-100) 70%, var(--green-100) 100%);
-    text-align: center;
-}
+  padding-block: clamp(3rem, 8vw, 6rem);
+  background: linear-gradient(120deg, var(--cream-100) 70%, var(--green-100) 100%);
+  text-align: center;
 
-.section--subhero .container {
+  > .container {
     max-width: 700px;
-}
+    margin-inline: auto;
+  }
 
-.section--subhero .section-title {
+  &__title,
+  .section-title {
     margin-bottom: 0.5em;
-}
+  }
 
-.section--subhero .section-subtitle {
+  &__subtitle,
+  .section-subtitle {
     font-size: 1.25rem;
     margin-bottom: 1.2em;
     color: var(--green-900);
-}
+  }
 
-.badge--trusted {
+  &__badge--trusted,
+  .badge--trusted {
     display: inline-block;
     background: var(--gold-500);
     color: var(--green-900);
@@ -30,26 +33,29 @@
     font-weight: 500;
     padding: 0.35em 1.1em;
     border-radius: 999px;
-    box-shadow: 0 2px 8px 0 rgba(60, 80, 60, 0.07);
+    box-shadow: 0 2px 8px rgba(60, 80, 60, 0.07);
     margin-bottom: 1.5em;
     letter-spacing: 0.02em;
-}
+  }
 
-.section--subhero .cta-strip {
+  &__actions,
+  .cta-strip {
     display: flex;
     gap: 1rem;
     justify-content: center;
     margin-top: 1.2em;
-}
+    flex-wrap: wrap;
 
-.section--subhero .btn-primary {
-    background: var(--gold-500);
-    color: var(--green-900);
-    border: none;
-}
+    .btn-primary {
+      background: var(--gold-500);
+      color: var(--green-900);
+      border: none;
+    }
 
-.section--subhero .btn-ghost {
-    background: transparent;
-    color: var(--green-900);
-    border: 2px solid var(--green-900);
+    .btn-ghost {
+      background: transparent;
+      color: var(--green-900);
+      border: 2px solid var(--green-900);
+    }
+  }
 }

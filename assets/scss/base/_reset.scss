@@ -1,8 +1,40 @@
 /* =============================================== */
-/*                  TEMEL STİLLER                 */
+/*                   BASE / RESET                  */
 /* =============================================== */
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
+
+/* Kutulama: tüm öğelerde tutarlı ölçüm */
+*, *::before, *::after {
+  box-sizing: border-box;
 }
+
+/* Varsayılan margin/padding sıfırlama
+   Not: Tipografik boşlukları _typography.scss yeniden verecek */
+* {
+  margin: 0;
+  padding: 0;
+}
+
+/* Tarayıcı metin ölçekleme & scroll davranışı */
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  scroll-behavior: smooth; /* reduce-motion altında kapatacağız */
+}
+
+/* Medya elemanları taşmasın, satır-içi boşluk davranışı net olsun */
+img, picture, video, canvas, svg {
+  display: block;
+  max-width: 100%;
+}
+
+/* Form kontrolleri yazı tipi miras alsın (tipografide belirlediğimiz aileyi kullanır) */
+button, input, select, textarea {
+  font: inherit;
+}
+
+/* Odak görünürlüğü: erişilebilir, marka rengine uygun */
+:focus-visible {
+  outline: 2px solid var(--gold-500);
+  outline-offset: 2px;
+}
+

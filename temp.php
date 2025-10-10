@@ -1,21 +1,21 @@
 <?php /* Template Name: Our Services */ ?>
 <?php get_header(); ?>
 <main>
-    <section class="section section--hero-services" data-beams="on">
-        <video class="hero-bg" muted playsinline autoplay loop preload="metadata"
+    <section class="section c-hero-services" data-beams="on">
+        <video class="c-hero-services__bg" muted playsinline autoplay loop preload="metadata"
             poster="<?php echo get_template_directory_uri(); ?>/assets/images/hero-services-poster.jpg">
             <source src="<?php echo get_template_directory_uri(); ?>/assets/images/IMG_1735.mp4" type="video/mp4" />
         </video>
         <div class="hero-overlay"></div>
         <div class="container">
-            <h1 class="hero-title">Our Services</h1>
-            <p class="hero-dek">Modern, tailored care for pets, livestock, and service dogs. Thoughtful routines.
+            <h1 class="c-hero__title">Our Services</h1>
+            <p class="c-hero-services__dek">Modern, tailored care for pets, livestock, and service dogs. Thoughtful routines.
                 Health-first standards. Compassion in every visit.</p>
-            <div class="hero-ctas">
+            <div class="c-hero__ctas">
                 <a class="btn btn--gold" href="tel:2404154103">Call (240) 415-4103</a>
                 <a class="btn btn--ghost" href="#contact">Book Free Consult</a>
             </div>
-            <ul class="trust-flags" aria-label="Trust & social proof">
+            <ul class="c-hero-services__flags" aria-label="Trust & social proof">
                 <li>&#9733; 4.9/5 average</li>
                 <li>Insured &amp; CPR/First Aid trained</li>
                 <li>Multi-species expertise</li>
@@ -229,21 +229,21 @@
     <section class="section" id="process">
         <div class="container">
             <h2 class="section-title">Our Simple Process</h2>
-            <ol class="stepper stepper--h" aria-label="Our simple process">
-                <li class="step is-active"><span class="step-dot">1</span><span class="step-name">Contact</span></li>
-                <li class="step"><span class="step-dot">2</span><span class="step-name">Free Consult</span></li>
-                <li class="step"><span class="step-dot">3</span><span class="step-name">Get on the Books</span></li>
-                <li class="step"><span class="step-dot">4</span><span class="step-name">Review &amp; Re-book</span></li>
+            <ol class="stepper c-stepper" aria-label="Our simple process">
+                <li class="c-stepper__step c-stepper__step--active"><span class="c-stepper__dot">1</span><span class="c-stepper__label">Contact</span></li>
+                <li class="c-stepper__step"><span class="c-stepper__dot">2</span><span class="c-stepper__label">Free Consult</span></li>
+                <li class="c-stepper__step"><span class="c-stepper__dot">3</span><span class="c-stepper__label">Get on the Books</span></li>
+                <li class="c-stepper__step"><span class="c-stepper__dot">4</span><span class="c-stepper__label">Review &amp; Re-book</span></li>
             </ol>
         </div>
     </section>
 
     <!-- Coverage & Availability -->
     <section class="section section--coverage" id="coverage">
-        <div class="container coverage">
+        <div class="container c-coverage">
             <div class="coverage-list-wrap">
                 <h3 class="h5">Coverage Areas</h3>
-                <ul class="coverage-list">
+                <ul class="c-coverage__list">
                     <li>Rockville, MD</li>
                     <li>Bethesda, MD</li>
                     <li>Silver Spring, MD</li>
@@ -251,10 +251,10 @@
                     <li>Potomac, MD</li>
                     <li>Surrounding areas</li>
                 </ul>
-                <span class="availability-badge">Accepting new clients</span>
+                <span class="c-coverage__badge">Accepting new clients</span>
             </div>
             <div class="coverage-map">
-                <div class="map-placeholder" aria-label="Service area map placeholder">
+                <div class="c-coverage__map-placeholder" aria-label="Service area map placeholder">
                     Map placeholder &mdash; we'll mount a React Leaflet map here later.
                 </div>
             </div>
@@ -295,10 +295,10 @@
     </section>
 
     <!-- FAQ -->
-    <section class="section faq" id="faq">
+    <section class="section c-faq" id="faq">
         <div class="container">
             <h2 class="section-title">Frequently Asked Questions</h2>
-            <div class="faq" itemscope itemtype="https://schema.org/FAQPage">
+            <div class="c-faq" itemscope itemtype="https://schema.org/FAQPage">
                 <details itemprop="mainEntity" itemscope itemtype="https://schema.org/Question">
                     <summary><span itemprop="name">What types of pets do you care for?</span></summary>
                     <div class="faq-body" itemprop="acceptedAnswer" itemscope itemtype="https://schema.org/Answer">
@@ -357,7 +357,7 @@
     </section>
 
     <!-- Final CTA Strip -->
-    <section class="section section--cta-final">
+    <section class="section c-cta-final">
         <div class="container">
             <h2 class="section-title">Ready to get started?</h2>
             <div class="cta-strip">

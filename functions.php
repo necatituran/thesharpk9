@@ -144,3 +144,4 @@ add_filter('script_loader_tag', function ($t, $h, $s) {
         ? '<script type="module" src="' . esc_url($s) . '" id="petcare-islands-js"></script>'
         : $t;
 }, 10, 3);
+

@@ -1,3 +1,4 @@
+﻿/* ~~ UNUSED START: .services ~~ */
 // Services Component - BEM Architecture
 .services {
   &__grid {
@@ -28,12 +29,7 @@
       transform: translateY(-4px); 
       box-shadow: 0 10px 24px rgba(2,6,23,.35); 
     }
-    
-    @media (prefers-reduced-motion: reduce) { 
-      &:hover { 
-        transform: none; 
-      } 
-    }
+
   }
   
   &__media {
@@ -82,14 +78,10 @@
       box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.3), 0 4px 12px rgba(0, 0, 0, 0.2);
     }
     
-    @media (prefers-reduced-motion: reduce) {
-      &:hover {
-        transform: none;
-      }
-    }
-    
     span {
       margin-right: 8px;
     }
   }
 }
+
+/* ~~ UNUSED END: .services ~~ */

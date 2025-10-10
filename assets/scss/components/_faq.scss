@@ -1,0 +1,42 @@
+﻿/* =============================================== */
+/*                 COMPONENT / FAQ                 */
+/* =============================================== */
+.c-faq,
+.faq {
+  display: grid;
+  gap: 14px;
+
+  &__item,
+  details {
+    border: 1px solid rgba(31, 61, 43, 0.12);
+    border-radius: 16px;
+    background: #fff;
+    overflow: hidden;
+
+    summary {
+      cursor: pointer;
+      padding: 16px 20px;
+      font-weight: 600;
+      color: var(--green-900);
+      outline: none;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+
+      &:focus-visible {
+        box-shadow: 0 0 0 2px var(--gold-500);
+      }
+    }
+
+    &[open] summary {
+      border-bottom: 1px solid rgba(31, 61, 43, 0.08);
+    }
+
+    .c-faq__content,
+    .faq-body {
+      padding: 16px 20px 20px;
+      color: var(--text);
+      background: rgba(250, 253, 250, 0.9);
+    }
+  }
+}

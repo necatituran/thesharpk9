@@ -1,69 +1,83 @@
+﻿/* =============================================== */
+/*            COMPONENT / COVERAGE BLOCK           */
 /* =============================================== */
-/*                OUR SERVICES — Coverage          */
-/* =============================================== */
-.coverage {
-    display: grid;
-    gap: 20px;
-    grid-template-columns: 1fr;
-    align-items: stretch;
-}
+.c-coverage {
+  display: grid;
+  gap: 20px;
+  grid-template-columns: 1fr;
+  align-items: stretch;
 
-.coverage-list {
+  &__list-wrap,
+  .coverage-list-wrap {
+    display: grid;
+    gap: 12px;
+  }
+
+  &__list,
+  .coverage-list {
     columns: 2;
     column-gap: 18px;
     list-style: none;
-    padding-left: 0;
+    padding: 0;
     margin: 0;
-}
 
-.coverage-list li {
-    break-inside: avoid;
-    margin: 6px 0;
-    padding-left: 20px;
-    position: relative;
-}
+    li {
+      break-inside: avoid;
+      margin: 6px 0;
+      padding-left: 20px;
+      position: relative;
 
-.coverage-list li::before {
-    content: "\2713";
-    position: absolute;
-    left: 0;
-    color: var(--green-900);
-}
+      &::before {
+        content: "\2713";
+        position: absolute;
+        left: 0;
+        color: var(--green-900);
+      }
+    }
+  }
 
-.availability-badge {
+  &__badge,
+  .availability-badge {
     display: inline-block;
     margin-top: 10px;
     background: #eaf6ea;
     color: #176a3a;
     border: 1px solid #cde7cd;
     border-radius: 999px;
-    padding: .3rem .7rem;
+    padding: 0.3rem 0.7rem;
     animation: pulse 2.6s ease-in-out infinite;
     font-weight: 600;
     font-size: 0.9rem;
-}
+  }
 
-.map-placeholder {
-    height: 320px;
-    border-radius: 16px;
-    background: linear-gradient(135deg, #e7f2ec, #f6f2e7);
-    display: grid;
-    place-items: center;
-    color: #6b7280;
-    border: 1px dashed rgba(0, 0, 0, .12);
-    min-height: 380px;
-}
-
-.coverage-map .coverage-map__leaflet {
+  &__map {
     height: 100%;
     min-height: 360px;
     width: 100%;
     border-radius: 16px;
     overflow: hidden;
-    box-shadow: 0 8px 28px rgba(0, 0, 0, .12);
+    box-shadow: 0 8px 28px rgba(0, 0, 0, 0.12);
+  }
+
+  &__map-placeholder,
+  .map-placeholder {
+    min-height: 380px;
+    border-radius: 16px;
+    background: linear-gradient(135deg, #e7f2ec, #f6f2e7);
+    display: grid;
+    place-items: center;
+    color: #6b7280;
+    border: 1px dashed rgba(0, 0, 0, 0.12);
+    padding: 24px;
+    text-align: center;
+
+    &.leaflet-mounted {
+      background: transparent !important;
+      padding: 0 !important;
+    }
+  }
 }
 
-.map-placeholder.leaflet-mounted {
-    background: transparent !important;
-    padding: 0 !important;
+.coverage-map .coverage-map__leaflet {
+  @extend .c-coverage__map;
 }

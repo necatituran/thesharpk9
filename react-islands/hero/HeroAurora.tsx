@@ -33,10 +33,10 @@ export default function HeroAurora({ title, subtitle, badges = [], ctas = [], no
           <source src={videoSrc} type="video/mp4" />
         </video>
       )}
-      <div className="hero__overlay" aria-hidden="true" />
-      <div className="container hero__content">
-        <h1 className="hero__title">{title}</h1>
-        {subtitle && <p className="hero__subtitle">{subtitle}</p>}
+      <div className="c-hero__overlay" aria-hidden="true" />
+      <div className="container c-hero__content">
+        <h1 className="c-hero__title">{title}</h1>
+        {subtitle && <p className="c-hero__subtitle">{subtitle}</p>}
         {(badges.length > 0 || note) && (
           <div className="hero__meta">
             {badges.length > 0 && <span className="hero__badges">{badges.join("  •  ")}</span>}
@@ -46,7 +46,7 @@ export default function HeroAurora({ title, subtitle, badges = [], ctas = [], no
       </div>
       {ctas.length > 0 && (
         <div className="hero__cta-footer">
-          <div className="container hero__ctas">
+          <div className="container c-hero__ctas">
             {ctas.map((c, i) => (
               <a key={i}
                  className={`btn ${c.variant === "ghost" ? "btn-ghost" : "btn-primary"} btn-large shine`}

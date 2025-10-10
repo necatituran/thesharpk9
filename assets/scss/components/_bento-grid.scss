@@ -192,16 +192,6 @@
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .svc-bento__card,
-  .svc-bento__cta {
-    transition: none;
-  }
-
-  .svc-bento__card:hover {
-    transform: none;
-  }
-}
 
 .svc-bento.is-animated .svc-bento__card {
   opacity: 0;

@@ -1,66 +1,66 @@
-/* tokens */
-@use "abstracts/variables";
+﻿/* abstracts */
+@use 'abstracts/variables' as *;
 
 /* base */
-@use "base/reset";
-@use "base/typography";
+@use 'base/reset' as *;
+@use 'base/typography' as *;
+
+/* utils */
+@use 'utils/animations' as *;
+@use 'utils/helpers' as *;
+@use 'utils/fixed-elements' as *;
+@use 'utils/waves' as *;
 
 /* layout */
-@use "layout/grid";
-@use "layout/header";
-@use "layout/footer";
+@use 'layout/grid' as *;
+@use 'layout/responsive' as *;
+@use 'layout/header' as *;
+@use 'layout/footer' as *;
 
-/* shared components */
-@use "components/buttons";
-@use "components/cards";
-@use "components/hero-aurora";
-@use "components/hero-services";
-@use "components/subhero";
-@use "components/why-pills";
-@use "components/stepper-h";
-@use "components/coverage";
-@use "components/cta-final";
-@use "components/value-props";
-@use "components/otsd";
-@use "components/services";
-@use "components/caretakers";
-@use "components/why-it-works";
-@use "components/social";
-@use "components/hiring";
-@use "components/team";
-@use "components/contact";
-@use "components/forms";
-@use "components/vendor-buttons";
-@use "components/float-cta";
-@use "components/aurora-bg";
-@use "components/bento-grid";
-@use "components/eyebrow-badge";
-@use "components/bg-paws";
-@use "components/animated-gradient";
-@use "components/rotating-text";
-@use "components/buttons-3d";
-@use "components/floating-image";
-@use "components/hero-layout";
-@use "components/shuffle-gallery";
-@use "components/team-block";
-@use "components/caretakers-block";
-@use "components/missing-stubs";
-@use "components/utilities";
+/* core components */
+@use 'components/buttons' as *;
+@use 'components/buttons-3d' as *;
+@use 'components/cards' as *;
+@use 'components/forms' as *;
+@use 'components/utilities' as *;
 
-/* utilities */
-@use "utils/animations";
-@use "utils/helpers";
-@use "utils/fixed-elements";
-@use "utils/waves";
+/* page building blocks (BEM components) */
+@use 'components/hero' as *;
+@use 'components/subhero' as *;
+@use 'components/why-pills' as *;
+@use 'components/stepper' as *;
+@use 'components/coverage' as *;
+@use 'components/faq' as *;
+@use 'components/testimonials' as *;
+@use 'components/contact' as *;
+@use 'components/team' as *;
+@use 'components/value-props' as *;
+@use 'components/social' as *;
+@use 'components/cta-final' as *;
 
-/* sections (front-page) */
-@use "sections/hero";
-@use "sections/process";
-@use "sections/why";
-@use "sections/testimonials";
-@use "sections/faq";
+/* auxiliary components (legacy, to review) */
+@use 'components/hero-aurora' as *;
+@use 'components/hero-layout' as *;
+@use 'components/aurora-bg' as *;
+@use 'components/animated-gradient' as *;
+@use 'components/rotating-text' as *;
+@use 'components/floating-image' as *;
+@use 'components/float-cta' as *;
+@use 'components/services' as *;
+@use 'components/caretakers' as *;
+@use 'components/team-block' as *;
+@use 'components/otsd' as *;
+@use 'components/shuffle-gallery' as *;
+@use 'components/hiring' as *;
+@use 'components/bento-grid' as *;
+@use 'components/eyebrow-badge' as *;
+@use 'components/bg-paws' as *;
+@use 'components/why-it-works' as *;
 
-/* pages */
-@use "pages/sections";
-@use "pages/our-services";
-@use "pages/caretakers-page";
+// @use 'components/stepper-h' as *; // legacy horizontal stepper (superseded)
+
+/* legacy alias (EN SON, override için) */
+@use 'components/legacy-aliases' as *;
+
+/* pages (sayfa-özel ufak ayarlar) */
+@use 'pages/caretakers-page' as *;

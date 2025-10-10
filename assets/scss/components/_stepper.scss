@@ -1,0 +1,124 @@
+﻿/* =============================================== */
+/*               COMPONENT / STEPPER               */
+/* =============================================== */
+.c-stepper,
+.stepper--h {
+  display:flex;
+  justify-content:center;
+  gap:20px;
+  position:relative;
+}
+
+.c-stepper__track,
+.stepper--h::before {
+  content:"";
+  position:absolute;
+  top:50%;
+  left:10%;
+  right:10%;
+  height:3px;
+  background:rgba(0,0,0,.08);
+  transform:translateY(-50%);
+  pointer-events:none;
+}
+
+.c-stepper__step,
+.step {
+  position:relative;
+  z-index:1;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:8px;
+  min-width:120px;
+  text-align:center;
+}
+
+.c-stepper__dot,
+.step-dot {
+  width:38px;
+  height:38px;
+  border-radius:999px;
+  display:grid;
+  place-items:center;
+  background:#fff;
+  border:2px solid var(--gold-500);
+  box-shadow:0 8px 18px rgba(0,0,0,.08);
+  font-weight:800;
+}
+
+.c-stepper__label,
+.step-name {
+  font-weight:750;
+  color:var(--green-900);
+}
+
+.c-stepper__step--active .c-stepper__dot,
+.step.is-active .step-dot {
+  background:var(--gold-500);
+  color:var(--green-900);
+  border-color:var(--gold-500);
+}
+
+.c-stepper--sm,
+.stepper--h.stepper--sm {
+  gap:14px;
+}
+
+.c-stepper--sm .c-stepper__step,
+.stepper--h.stepper--sm .step {
+  min-width:96px;
+}
+
+.c-stepper--sm .c-stepper__dot,
+.stepper--h.stepper--sm .step-dot {
+  width:32px;
+  height:32px;
+}
+
+.c-stepper--lg,
+.stepper--h.stepper--lg {
+  gap:28px;
+}
+
+.c-stepper--lg .c-stepper__step,
+.stepper--h.stepper--lg .step {
+  min-width:140px;
+}
+
+.c-stepper--lg .c-stepper__dot,
+.stepper--h.stepper--lg .step-dot {
+  width:44px;
+  height:44px;
+}
+
+.c-stepper--v,
+.stepper--h.stepper--v {
+  flex-direction:column;
+  align-items:flex-start;
+}
+
+.c-stepper--v .c-stepper__track,
+.stepper--h.stepper--v::before {
+  left:50%;
+  right:auto;
+  top:10%;
+  bottom:10%;
+  width:3px;
+  height:auto;
+  transform:translateX(-50%);
+}
+
+.c-stepper--v .c-stepper__step,
+.stepper--h.stepper--v .step {
+  flex-direction:row;
+  min-width:0;
+  gap:10px;
+}
+
+@media (max-width:768px){
+  .c-stepper,
+  .stepper--h{gap:16px;}
+  .c-stepper__step,
+  .stepper--h .step{min-width:100px;}
+}

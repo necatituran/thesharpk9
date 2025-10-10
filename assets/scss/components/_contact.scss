@@ -1,145 +1,33 @@
+﻿/* =============================================== */
+/*               COMPONENT / CONTACT               */
 /* =============================================== */
-/*                İLETİŞİM BÖLÜMÜ (Contact)       */
-/* =============================================== */
-.contact {
-    background: linear-gradient(180deg, rgba(31, 61, 43, .02), rgba(31, 61, 43, .04));
-    position: relative;
-    overflow: hidden;
-    padding: 80px 0;
-}
+.c-contact {
+  background: linear-gradient(180deg, rgba(31, 61, 43, 0.02), rgba(31, 61, 43, 0.04));
+  position: relative;
+  overflow: hidden;
+  padding: 80px 0;
 
-.contact .section-title {
+  &__title,
+  .section-title {
     margin-bottom: 6px;
-}
+  }
 
-.contact .section-subtitle {
+  &__subtitle,
+  .section-subtitle {
     text-align: center;
     color: #425247;
-    opacity: .92;
+    opacity: 0.92;
     margin: 0 0 18px;
-}
+  }
 
-.contact-grid {
+  &__grid,
+  .contact-grid {
     display: grid;
     grid-template-columns: repeat(12, 1fr);
     gap: clamp(14px, 2vw, 22px);
     max-width: 1100px;
     margin: 0 auto;
+  }
 }
 
-.c-card {
-    grid-column: span 12;
-    position: relative;
-    overflow: hidden;
-    background: rgba(255, 255, 255, .7);
-    border: 1px solid rgba(31, 61, 43, .10);
-    border-radius: 18px;
-    backdrop-filter: blur(6px);
-    box-shadow: 0 14px 34px rgba(0, 0, 0, .10);
-    padding: clamp(14px, 2vw, 18px);
-    transition: var(--transition);
-}
-
-.c-card:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 22px 48px rgba(0, 0, 0, .16);
-}
-
-.c-title {
-    font-weight: 800;
-    color: var(--green-900);
-    margin-bottom: 8px;
-}
-
-.c-list {
-    list-style: none;
-    padding: 0;
-    margin: 0 0 10px;
-    display: grid;
-    gap: 8px;
-    color: var(--text);
-    font-size: 14px;
-}
-
-.c-list li {
-    display: grid;
-    grid-template-columns: 18px 1fr;
-    align-items: start;
-    gap: 8px;
-}
-
-.c-list li::before {
-    content: "";
-    width: 10px;
-    height: 10px;
-    margin-top: 6px;
-    border-radius: 50%;
-    background: radial-gradient(circle at 30% 30%, #fff 0%, var(--gold-500) 60%);
-    box-shadow: 0 0 0 2px rgba(229, 179, 1, .35);
-}
-
-.c-pill {
-    margin-top: 10px;
-    display: inline-grid;
-    grid-auto-flow: column;
-    gap: 8px;
-    align-items: center;
-    background: linear-gradient(180deg, rgba(229, 179, 1, .18), rgba(229, 179, 1, .36));
-    border: 1px solid rgba(229, 179, 1, .45);
-    color: var(--green-900);
-    border-radius: 999px;
-    padding: 6px 10px;
-    font-weight: 800;
-    font-size: 12px;
-}
-
-.c-pill .g-dot {
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-    background: var(--green-900);
-}
-
-.c-rows {
-    display: grid;
-    gap: 6px;
-    margin-bottom: 10px;
-}
-
-.c-row {
-    display: flex;
-    gap: 8px;
-    align-items: center;
-    color: var(--text);
-    text-decoration: none;
-    font-weight: 700;
-}
-
-.c-row:hover {
-    text-decoration: underline;
-}
-
-.map-card {
-    border-radius: 12px;
-    overflow: hidden;
-    border: 1px solid rgba(31, 61, 43, .10);
-    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .35), 0 10px 24px rgba(0, 0, 0, .08);
-}
-
-.map-card img,
-.map-card iframe {
-    width: 100%;
-    height: 220px;
-    display: block;
-    object-fit: cover;
-    border: none;
-}
-
-.contact-cta {
-    display: flex;
-    gap: 10px;
-    justify-content: center;
-    position: sticky;
-    bottom: 14px;
-    margin-top: 16px;
-}
+/* Card variants are defined in components/_card.scss */

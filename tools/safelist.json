@@ -1,0 +1,57 @@
+﻿{
+  "exact": [
+    "container",
+    "section-title",
+    "sr-only",
+
+    "hero",
+    "theme-cream",
+    "animated-gradient",
+    "hero-grid",
+    "left",
+    "right",
+    "hero-visual",
+    "glass-wrap",
+    "cta-row",
+    "hero-subcopy",
+    "hero-footnote",
+    "hero-stats",
+    "stat",
+    "stat-value",
+    "stat-label",
+    "badge-stack",
+    "hero-badge",
+    "dog-stage",
+    "dog-frame",
+    "floating-image",
+
+    "hero__content",
+    "hero__title",
+    "hero__subtitle"
+  ],
+  "prefixes": [
+    "u-",
+    "l-grid",
+    "u-col-",
+    "section--",
+    "page",
+    "site-header__",
+    "site-footer__",
+    "motion-okay",
+    "js",
+
+    "hero-",
+    "hero__",
+    "hero--",
+    "c-hero",
+    "c-",
+
+    "theme-",
+
+    "badge-",
+    "stat-",
+    "cta-",
+    "dog-",
+    "floating-"
+  ]
+}

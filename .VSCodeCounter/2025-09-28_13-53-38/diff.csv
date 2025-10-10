@@ -1,0 +1,35 @@
+"filename", "language", "PHP", "Markdown", "TypeScript JSX", "SCSS", "PostCSS", "HTML", "comment", "blank", "total"
+"c:\Users\nhtur\Local Sites\petcare\app\public\wp-content\themes\petcare-wp-theme\assets\css\islands_patch.css", "PostCSS", 0, 0, 0, 0, -390, 0, -40, -71, -501
+"c:\Users\nhtur\Local Sites\petcare\app\public\wp-content\themes\petcare-wp-theme\assets\css\main.css", "PostCSS", 0, 0, 0, 0, 4039, 0, 302, 392, 4733
+"c:\Users\nhtur\Local Sites\petcare\app\public\wp-content\themes\petcare-wp-theme\assets\css\test.css", "PostCSS", 0, 0, 0, 0, -47, 0, -1, -5, -53
+"c:\Users\nhtur\Local Sites\petcare\app\public\wp-content\themes\petcare-wp-theme\assets\scss\base\_reset.scss", "SCSS", 0, 0, 0, -3, 0, 0, -3, 0, -6
+"c:\Users\nhtur\Local Sites\petcare\app\public\wp-content\themes\petcare-wp-theme\assets\scss\base\_typography.scss", "SCSS", 0, 0, 0, -1, 0, 0, 0, 0, -1
+"c:\Users\nhtur\Local Sites\petcare\app\public\wp-content\themes\petcare-wp-theme\assets\scss\components\_bento-grid.scss", "SCSS", 0, 0, 0, -9, 0, 0, 0, -1, -10
+"c:\Users\nhtur\Local Sites\petcare\app\public\wp-content\themes\petcare-wp-theme\assets\scss\components\_buttons-3d.scss", "SCSS", 0, 0, 0, -2, 0, 0, 0, 1, -1
+"c:\Users\nhtur\Local Sites\petcare\app\public\wp-content\themes\petcare-wp-theme\assets\scss\components\_caretakers-block.scss", "SCSS", 0, 0, 0, -31, 0, 0, -14, -13, -58
+"c:\Users\nhtur\Local Sites\petcare\app\public\wp-content\themes\petcare-wp-theme\assets\scss\components\_caretakers.scss", "SCSS", 0, 0, 0, -10, 0, 0, 0, 0, -10
+"c:\Users\nhtur\Local Sites\petcare\app\public\wp-content\themes\petcare-wp-theme\assets\scss\components\_float-cta.scss", "SCSS", 0, 0, 0, 89, 0, 0, 15, 18, 122
+"c:\Users\nhtur\Local Sites\petcare\app\public\wp-content\themes\petcare-wp-theme\assets\scss\components\_hero-aurora.scss", "SCSS", 0, 0, 0, -4, 0, 0, -1, 1, -4
+"c:\Users\nhtur\Local Sites\petcare\app\public\wp-content\themes\petcare-wp-theme\assets\scss\components\_hero-services.scss", "SCSS", 0, 0, 0, -44, 0, 0, -3, -5, -52
+"c:\Users\nhtur\Local Sites\petcare\app\public\wp-content\themes\petcare-wp-theme\assets\scss\components\_hero.scss", "SCSS", 0, 0, 0, -74, 0, 0, 4, -12, -82
+"c:\Users\nhtur\Local Sites\petcare\app\public\wp-content\themes\petcare-wp-theme\assets\scss\components\_legacy-aliases.scss", "SCSS", 0, 0, 0, -6, 0, 0, 0, 0, -6
+"c:\Users\nhtur\Local Sites\petcare\app\public\wp-content\themes\petcare-wp-theme\assets\scss\components\_missing-stubs.scss", "SCSS", 0, 0, 0, -12, 0, 0, -7, -6, -25
+"c:\Users\nhtur\Local Sites\petcare\app\public\wp-content\themes\petcare-wp-theme\assets\scss\components\_services.scss", "SCSS", 0, 0, 0, -10, 0, 0, 0, -1, -11
+"c:\Users\nhtur\Local Sites\petcare\app\public\wp-content\themes\petcare-wp-theme\assets\scss\components\_utilities.scss", "SCSS", 0, 0, 0, -6, 0, 0, 0, 0, -6
+"c:\Users\nhtur\Local Sites\petcare\app\public\wp-content\themes\petcare-wp-theme\assets\scss\components\_vendor-buttons.scss", "SCSS", 0, 0, 0, -192, 0, 0, -7, -20, -219
+"c:\Users\nhtur\Local Sites\petcare\app\public\wp-content\themes\petcare-wp-theme\assets\scss\layout\_footer.scss", "SCSS", 0, 0, 0, -3, 0, 0, 0, 0, -3
+"c:\Users\nhtur\Local Sites\petcare\app\public\wp-content\themes\petcare-wp-theme\assets\scss\layout\_header.scss", "SCSS", 0, 0, 0, 3, 0, 0, -2, 4, 5
+"c:\Users\nhtur\Local Sites\petcare\app\public\wp-content\themes\petcare-wp-theme\assets\scss\main.scss", "SCSS", 0, 0, 0, -5, 0, 0, 0, 0, -5
+"c:\Users\nhtur\Local Sites\petcare\app\public\wp-content\themes\petcare-wp-theme\assets\scss\pages\_our-services.scss", "SCSS", 0, 0, 0, -18, 0, 0, -2, -1, -21
+"c:\Users\nhtur\Local Sites\petcare\app\public\wp-content\themes\petcare-wp-theme\assets\scss\sections\_hero.scss", "SCSS", 0, 0, 0, -60, 0, 0, -1, -9, -70
+"c:\Users\nhtur\Local Sites\petcare\app\public\wp-content\themes\petcare-wp-theme\assets\scss\sections\_process.scss", "SCSS", 0, 0, 0, -8, 0, 0, 0, 0, -8
+"c:\Users\nhtur\Local Sites\petcare\app\public\wp-content\themes\petcare-wp-theme\assets\scss\utils\_animations.scss", "SCSS", 0, 0, 0, -8, 0, 0, 0, 1, -7
+"c:\Users\nhtur\Local Sites\petcare\app\public\wp-content\themes\petcare-wp-theme\docs\MyNOTES.MD", "Markdown", 0, 9, 0, 0, 0, 0, 0, 1, 10
+"c:\Users\nhtur\Local Sites\petcare\app\public\wp-content\themes\petcare-wp-theme\front-page.php", "PHP", -1, 0, 0, 0, 0, 0, 0, 4, 3
+"c:\Users\nhtur\Local Sites\petcare\app\public\wp-content\themes\petcare-wp-theme\functions.php", "PHP", 0, 0, 0, 0, 0, 0, 0, 2, 2
+"c:\Users\nhtur\Local Sites\petcare\app\public\wp-content\themes\petcare-wp-theme\hero-demo-balanced.html", "HTML", 0, 0, 0, 0, 0, -45, 0, -8, -53
+"c:\Users\nhtur\Local Sites\petcare\app\public\wp-content\themes\petcare-wp-theme\hero-demo-bold.html", "HTML", 0, 0, 0, 0, 0, -45, 0, -8, -53
+"c:\Users\nhtur\Local Sites\petcare\app\public\wp-content\themes\petcare-wp-theme\hero-demo-vivid.html", "HTML", 0, 0, 0, 0, 0, -45, 0, -8, -53
+"c:\Users\nhtur\Local Sites\petcare\app\public\wp-content\themes\petcare-wp-theme\hero-demo.html", "HTML", 0, 0, 0, 0, 0, -21, 0, -4, -25
+"c:\Users\nhtur\Local Sites\petcare\app\public\wp-content\themes\petcare-wp-theme\react-islands\src\islands\FloatCta.tsx", "TypeScript JSX", 0, 0, 2, 0, 0, 0, 0, 0, 2
+"Total", "-", -1, 9, 2, -414, 3602, -156, 240, 252, 3534

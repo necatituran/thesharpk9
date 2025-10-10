@@ -1,50 +1,55 @@
+﻿/* ~~ UNUSED START: .c-why-pills ~~ */
 /* =============================================== */
-/*                OUR SERVICES — Why Pills         */
+/*           COMPONENT / WHY PILLS LIST            */
 /* =============================================== */
+.c-why-pills,
 .why-pills {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 20px;
-    justify-content: center;
-    list-style: none;
-    padding: 0;
-    margin: 0 auto;
-    max-width: 1100px;
-}
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  justify-content: center;
+  list-style: none;
+  padding: 0;
+  margin: 0 auto;
+  max-width: 1100px;
 
-.why-pill {
-    background: white;
+  &__item,
+  .why-pill {
+    background: #fff;
     border-radius: 999px;
     border: 1px solid rgba(31, 61, 43, 0.1);
     padding: 20px 30px;
     text-align: center;
     transition: all 0.3s ease;
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+
+    &:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+    }
+
+    img {
+      width: 60px;
+      height: 60px;
+      object-fit: contain;
+      margin-bottom: 15px;
+    }
+
+    span {
+      display: block;
+      font-weight: 700;
+      color: var(--green-900);
+      margin-bottom: 10px;
+      font-size: 1.1rem;
+    }
+
+    p {
+      color: var(--text);
+      font-size: 0.85rem;
+      margin: 0;
+      opacity: 0.9;
+    }
+  }
 }
 
-.why-pill:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
-}
-
-.why-pill img {
-    width: 60px;
-    height: 60px;
-    object-fit: contain;
-    margin-bottom: 15px;
-}
-
-.why-pill span {
-    display: block;
-    font-weight: 700;
-    color: var(--green-900);
-    margin-bottom: 10px;
-    font-size: 1.1rem;
-}
-
-.why-pill p {
-    color: var(--text);
-    font-size: 0.85rem;
-    margin: 0;
-    opacity: 0.9;
-}
+/* ~~ UNUSED END: .c-why-pills ~~ */

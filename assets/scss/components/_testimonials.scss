@@ -1,0 +1,49 @@
+﻿/* =============================================== */
+/*            COMPONENT / TESTIMONIALS GRID        */
+/* =============================================== */
+.c-testimonials,
+.home-testimonials {
+  display: grid;
+  gap: 24px;
+
+  &__rating-row,
+  .rating-row {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  &__grid,
+  .t-grid {
+    display: grid;
+    gap: 18px;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  }
+
+  &__card,
+  .t-card {
+    display: none;
+    background: #fff;
+    border-radius: 18px;
+    padding: 24px;
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.08);
+
+    &.is-active,
+    &.carousel-active {
+      display: block;
+      animation: fadeIn 0.5s ease-in-out;
+    }
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}

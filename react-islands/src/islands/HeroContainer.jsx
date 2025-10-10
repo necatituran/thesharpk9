@@ -3,7 +3,6 @@
   import RotatingText from "./RotatingText";
   import AnimatedButton from "./AnimatedButton";
   import FloatingImage from "./FloatingImage";
-  import AnimatedGradientBackground from "./AnimatedGradientBackground";
 
   const useCountUp = (target = 0, duration = 1200) => {
     const [value, setValue] = useState(0);

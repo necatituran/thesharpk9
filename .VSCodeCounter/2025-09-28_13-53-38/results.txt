@@ -1,0 +1,213 @@
+Date : 2025-09-28 13:53:38
+Directory : c:\Users\nhtur\Local Sites\petcare\app\public\wp-content\themes\petcare-wp-theme
+Total : 142 files,  21695 codes, 801 comments, 2190 blanks, all 24686 lines
+
+Languages
++----------------+------------+------------+------------+------------+------------+
+| language       | files      | code       | comment    | blank      | total      |
++----------------+------------+------------+------------+------------+------------+
+| JSON           |          7 |      6,227 |          0 |         13 |      6,240 |
+| PostCSS        |          2 |      4,128 |        311 |        394 |      4,833 |
+| SCSS           |         56 |      3,997 |        348 |        676 |      5,021 |
+| Markdown       |         26 |      3,113 |          0 |        712 |      3,825 |
+| PHP            |         14 |      1,913 |         17 |        106 |      2,036 |
+| JavaScript JSX |         17 |      1,008 |         36 |        160 |      1,204 |
+| JavaScript     |          8 |        716 |         73 |         50 |        839 |
+| TypeScript JSX |         10 |        489 |         12 |         78 |        579 |
+| XML            |          2 |        104 |          4 |          1 |        109 |
++----------------+------------+------------+------------+------------+------------+
+
+Directories
++-------------------------------------------------------------------------------------------------------------------------------------------+------------+------------+------------+------------+------------+
+| path                                                                                                                                      | files      | code       | comment    | blank      | total      |
++-------------------------------------------------------------------------------------------------------------------------------------------+------------+------------+------------+------------+------------+
+| .                                                                                                                                         |        142 |     21,695 |        801 |      2,190 |     24,686 |
+| . (Files)                                                                                                                                 |         25 |      5,637 |         27 |        541 |      6,205 |
+| .qoder                                                                                                                                    |          1 |          8 |          0 |          2 |         10 |
+| .qoder\rules                                                                                                                              |          1 |          8 |          0 |          2 |         10 |
+| assets                                                                                                                                    |         62 |      8,671 |        656 |      1,073 |     10,400 |
+| assets (Files)                                                                                                                            |          2 |        530 |          0 |          3 |        533 |
+| assets\css                                                                                                                                |          1 |      4,040 |        303 |        393 |      4,736 |
+| assets\images                                                                                                                             |          2 |        104 |          4 |          1 |        109 |
+| assets\images (Files)                                                                                                                     |          1 |         95 |          1 |          1 |         97 |
+| assets\images\patterns                                                                                                                    |          1 |          9 |          3 |          0 |         12 |
+| assets\js                                                                                                                                 |          1 |          0 |          1 |          0 |          1 |
+| assets\scss                                                                                                                               |         56 |      3,997 |        348 |        676 |      5,021 |
+| assets\scss (Files)                                                                                                                       |          1 |         47 |         10 |         10 |         67 |
+| assets\scss\abstracts                                                                                                                     |          1 |         37 |         10 |          6 |         53 |
+| assets\scss\base                                                                                                                          |          2 |         60 |         29 |         19 |        108 |
+| assets\scss\components                                                                                                                    |         38 |      3,205 |        191 |        526 |      3,922 |
+| assets\scss\layout                                                                                                                        |          4 |        424 |         67 |         72 |        563 |
+| assets\scss\pages                                                                                                                         |          2 |         29 |          8 |          6 |         43 |
+| assets\scss\sections                                                                                                                      |          4 |         39 |          9 |         10 |         58 |
+| assets\scss\utils                                                                                                                         |          4 |        156 |         24 |         27 |        207 |
+| docs                                                                                                                                      |         10 |        901 |          0 |        201 |      1,102 |
+| docs (Files)                                                                                                                              |          9 |        882 |          0 |        182 |      1,064 |
+| docs\ADR                                                                                                                                  |          1 |         19 |          0 |         19 |         38 |
+| memory                                                                                                                                    |          2 |         37 |          0 |         22 |         59 |
+| react-islands                                                                                                                             |         30 |      5,580 |         49 |        245 |      5,874 |
+| react-islands (Files)                                                                                                                     |          3 |      4,083 |          1 |          7 |      4,091 |
+| react-islands\counters                                                                                                                    |          1 |         53 |          0 |         11 |         64 |
+| react-islands\coverage                                                                                                                    |          1 |         27 |          2 |          6 |         35 |
+| react-islands\faq                                                                                                                         |          1 |         37 |          1 |          9 |         47 |
+| react-islands\hero                                                                                                                        |          1 |         60 |          0 |          3 |         63 |
+| react-islands\iconburst                                                                                                                   |          1 |         42 |          1 |         10 |         53 |
+| react-islands\services                                                                                                                    |          1 |         62 |          0 |          6 |         68 |
+| react-islands\src                                                                                                                         |         19 |      1,086 |         42 |        167 |      1,295 |
+| react-islands\src (Files)                                                                                                                 |          1 |        119 |         17 |         21 |        157 |
+| react-islands\src\islands                                                                                                                 |         18 |        967 |         25 |        146 |      1,138 |
+| react-islands\stepper                                                                                                                     |          1 |         85 |          2 |         14 |        101 |
+| react-islands\testimonials                                                                                                                |          1 |         45 |          0 |         12 |         57 |
+| rules                                                                                                                                     |          6 |        165 |          0 |         51 |        216 |
+| specs                                                                                                                                     |          1 |         11 |          0 |          8 |         19 |
+| tools                                                                                                                                     |          5 |        685 |         69 |         47 |        801 |
++-------------------------------------------------------------------------------------------------------------------------------------------+------------+------------+------------+------------+------------+
+
+Files
++-------------------------------------------------------------------------------------------------------------------------------------------+----------------+------------+------------+------------+------------+
+| filename                                                                                                                                  | language       | code       | comment    | blank      | total      |
++-------------------------------------------------------------------------------------------------------------------------------------------+----------------+------------+------------+------------+------------+
+| c:\Users\nhtur\Local Sites\petcare\app\public\wp-content\themes\petcare-wp-theme\.qoder\rules\agent_safety.md                             | Markdown       |          8 |          0 |          2 |         10 |
+| c:\Users\nhtur\Local Sites\petcare\app\public\wp-content\themes\petcare-wp-theme\CSS_CLASSES_ANALYSIS.md                                  | Markdown       |        446 |          0 |        113 |        559 |
+| c:\Users\nhtur\Local Sites\petcare\app\public\wp-content\themes\petcare-wp-theme\REACT_COMPONENTS.md                                      | Markdown       |         95 |          0 |         55 |        150 |
+| c:\Users\nhtur\Local Sites\petcare\app\public\wp-content\themes\petcare-wp-theme\REACT_ISLANDS_DOCUMENTATION.md                           | Markdown       |        261 |          0 |        111 |        372 |
+| c:\Users\nhtur\Local Sites\petcare\app\public\wp-content\themes\petcare-wp-theme\README.md                                                | Markdown       |         37 |          0 |         26 |         63 |
+| c:\Users\nhtur\Local Sites\petcare\app\public\wp-content\themes\petcare-wp-theme\archive.php                                              | PHP            |         25 |          0 |          0 |         25 |
+| c:\Users\nhtur\Local Sites\petcare\app\public\wp-content\themes\petcare-wp-theme\assets\css\main.css                                      | PostCSS        |      4,040 |        303 |        393 |      4,736 |
+| c:\Users\nhtur\Local Sites\petcare\app\public\wp-content\themes\petcare-wp-theme\assets\images\insurance.svg                              | XML            |         95 |          1 |          1 |         97 |
+| c:\Users\nhtur\Local Sites\petcare\app\public\wp-content\themes\petcare-wp-theme\assets\images\patterns\paw-tile.svg                      | XML            |          9 |          3 |          0 |         12 |
+| c:\Users\nhtur\Local Sites\petcare\app\public\wp-content\themes\petcare-wp-theme\assets\js\k9.js                                          | JavaScript     |          0 |          1 |          0 |          1 |
+| c:\Users\nhtur\Local Sites\petcare\app\public\wp-content\themes\petcare-wp-theme\assets\package-lock.json                                 | JSON           |        519 |          0 |          1 |        520 |
+| c:\Users\nhtur\Local Sites\petcare\app\public\wp-content\themes\petcare-wp-theme\assets\package.json                                      | JSON           |         11 |          0 |          2 |         13 |
+| c:\Users\nhtur\Local Sites\petcare\app\public\wp-content\themes\petcare-wp-theme\assets\scss\abstracts\_variables.scss                    | SCSS           |         37 |         10 |          6 |         53 |
+| c:\Users\nhtur\Local Sites\petcare\app\public\wp-content\themes\petcare-wp-theme\assets\scss\base\_reset.scss                             | SCSS           |         23 |         10 |          8 |         41 |
+| c:\Users\nhtur\Local Sites\petcare\app\public\wp-content\themes\petcare-wp-theme\assets\scss\base\_typography.scss                        | SCSS           |         37 |         19 |         11 |         67 |
+| c:\Users\nhtur\Local Sites\petcare\app\public\wp-content\themes\petcare-wp-theme\assets\scss\components\_animated-gradient.scss           | SCSS           |         39 |          2 |          7 |         48 |
+| c:\Users\nhtur\Local Sites\petcare\app\public\wp-content\themes\petcare-wp-theme\assets\scss\components\_aurora-bg.scss                   | SCSS           |         75 |          0 |         11 |         86 |
+| c:\Users\nhtur\Local Sites\petcare\app\public\wp-content\themes\petcare-wp-theme\assets\scss\components\_bento-grid.scss                  | SCSS           |        223 |          7 |         37 |        267 |
+| c:\Users\nhtur\Local Sites\petcare\app\public\wp-content\themes\petcare-wp-theme\assets\scss\components\_bg-paws.scss                     | SCSS           |         26 |          1 |          4 |         31 |
+| c:\Users\nhtur\Local Sites\petcare\app\public\wp-content\themes\petcare-wp-theme\assets\scss\components\_buttons-3d.scss                  | SCSS           |         70 |         12 |         16 |         98 |
+| c:\Users\nhtur\Local Sites\petcare\app\public\wp-content\themes\petcare-wp-theme\assets\scss\components\_buttons.scss                     | SCSS           |         47 |          0 |          6 |         53 |
+| c:\Users\nhtur\Local Sites\petcare\app\public\wp-content\themes\petcare-wp-theme\assets\scss\components\_card.scss                        | SCSS           |        131 |          3 |         20 |        154 |
+| c:\Users\nhtur\Local Sites\petcare\app\public\wp-content\themes\petcare-wp-theme\assets\scss\components\_cards.scss                       | SCSS           |        387 |         21 |         64 |        472 |
+| c:\Users\nhtur\Local Sites\petcare\app\public\wp-content\themes\petcare-wp-theme\assets\scss\components\_caretakers.scss                  | SCSS           |        154 |          4 |         28 |        186 |
+| c:\Users\nhtur\Local Sites\petcare\app\public\wp-content\themes\petcare-wp-theme\assets\scss\components\_contact.scss                     | SCSS           |         25 |          4 |          5 |         34 |
+| c:\Users\nhtur\Local Sites\petcare\app\public\wp-content\themes\petcare-wp-theme\assets\scss\components\_coverage.scss                    | SCSS           |         71 |          3 |         10 |         84 |
+| c:\Users\nhtur\Local Sites\petcare\app\public\wp-content\themes\petcare-wp-theme\assets\scss\components\_cta-final.scss                   | SCSS           |         40 |          3 |          8 |         51 |
+| c:\Users\nhtur\Local Sites\petcare\app\public\wp-content\themes\petcare-wp-theme\assets\scss\components\_eyebrow-badge.scss               | SCSS           |         71 |          0 |          7 |         78 |
+| c:\Users\nhtur\Local Sites\petcare\app\public\wp-content\themes\petcare-wp-theme\assets\scss\components\_faq.scss                         | SCSS           |         34 |          3 |          6 |         43 |
+| c:\Users\nhtur\Local Sites\petcare\app\public\wp-content\themes\petcare-wp-theme\assets\scss\components\_float-cta.scss                   | SCSS           |        133 |         15 |         20 |        168 |
+| c:\Users\nhtur\Local Sites\petcare\app\public\wp-content\themes\petcare-wp-theme\assets\scss\components\_floating-image.scss              | SCSS           |         32 |          4 |          6 |         42 |
+| c:\Users\nhtur\Local Sites\petcare\app\public\wp-content\themes\petcare-wp-theme\assets\scss\components\_forms.scss                       | SCSS           |         66 |          1 |          9 |         76 |
+| c:\Users\nhtur\Local Sites\petcare\app\public\wp-content\themes\petcare-wp-theme\assets\scss\components\_hero-aurora.scss                 | SCSS           |         73 |          5 |         11 |         89 |
+| c:\Users\nhtur\Local Sites\petcare\app\public\wp-content\themes\petcare-wp-theme\assets\scss\components\_hero-layout.scss                 | SCSS           |         91 |          0 |         18 |        109 |
+| c:\Users\nhtur\Local Sites\petcare\app\public\wp-content\themes\petcare-wp-theme\assets\scss\components\_hero.scss                        | SCSS           |         97 |          7 |         12 |        116 |
+| c:\Users\nhtur\Local Sites\petcare\app\public\wp-content\themes\petcare-wp-theme\assets\scss\components\_hiring.scss                      | SCSS           |         50 |          8 |          7 |         65 |
+| c:\Users\nhtur\Local Sites\petcare\app\public\wp-content\themes\petcare-wp-theme\assets\scss\components\_legacy-aliases.scss              | SCSS           |         12 |         14 |         15 |         41 |
+| c:\Users\nhtur\Local Sites\petcare\app\public\wp-content\themes\petcare-wp-theme\assets\scss\components\_legacy.scss                      | SCSS           |        297 |          8 |         43 |        348 |
+| c:\Users\nhtur\Local Sites\petcare\app\public\wp-content\themes\petcare-wp-theme\assets\scss\components\_otsd.scss                        | SCSS           |         22 |          5 |          5 |         32 |
+| c:\Users\nhtur\Local Sites\petcare\app\public\wp-content\themes\petcare-wp-theme\assets\scss\components\_rotating-text.scss               | SCSS           |         41 |          0 |          5 |         46 |
+| c:\Users\nhtur\Local Sites\petcare\app\public\wp-content\themes\petcare-wp-theme\assets\scss\components\_services.scss                    | SCSS           |         69 |          4 |         15 |         88 |
+| c:\Users\nhtur\Local Sites\petcare\app\public\wp-content\themes\petcare-wp-theme\assets\scss\components\_shuffle-gallery.scss             | SCSS           |         77 |          4 |          9 |         90 |
+| c:\Users\nhtur\Local Sites\petcare\app\public\wp-content\themes\petcare-wp-theme\assets\scss\components\_social.scss                      | SCSS           |         82 |          3 |         14 |         99 |
+| c:\Users\nhtur\Local Sites\petcare\app\public\wp-content\themes\petcare-wp-theme\assets\scss\components\_stepper-h.scss                   | SCSS           |         44 |          3 |          6 |         53 |
+| c:\Users\nhtur\Local Sites\petcare\app\public\wp-content\themes\petcare-wp-theme\assets\scss\components\_stepper.scss                     | SCSS           |        106 |          3 |         16 |        125 |
+| c:\Users\nhtur\Local Sites\petcare\app\public\wp-content\themes\petcare-wp-theme\assets\scss\components\_subhero.scss                     | SCSS           |         51 |          3 |          8 |         62 |
+| c:\Users\nhtur\Local Sites\petcare\app\public\wp-content\themes\petcare-wp-theme\assets\scss\components\_team-block.scss                  | SCSS           |         87 |          6 |         13 |        106 |
+| c:\Users\nhtur\Local Sites\petcare\app\public\wp-content\themes\petcare-wp-theme\assets\scss\components\_team.scss                        | SCSS           |        115 |          5 |         16 |        136 |
+| c:\Users\nhtur\Local Sites\petcare\app\public\wp-content\themes\petcare-wp-theme\assets\scss\components\_testimonials.scss                | SCSS           |         40 |          3 |          7 |         50 |
+| c:\Users\nhtur\Local Sites\petcare\app\public\wp-content\themes\petcare-wp-theme\assets\scss\components\_utilities.scss                   | SCSS           |         63 |         12 |         14 |         89 |
+| c:\Users\nhtur\Local Sites\petcare\app\public\wp-content\themes\petcare-wp-theme\assets\scss\components\_value-props.scss                 | SCSS           |         58 |          5 |          9 |         72 |
+| c:\Users\nhtur\Local Sites\petcare\app\public\wp-content\themes\petcare-wp-theme\assets\scss\components\_why-it-works.scss                | SCSS           |         62 |          5 |         12 |         79 |
+| c:\Users\nhtur\Local Sites\petcare\app\public\wp-content\themes\petcare-wp-theme\assets\scss\components\_why-pills.scss                   | SCSS           |         44 |          5 |          7 |         56 |
+| c:\Users\nhtur\Local Sites\petcare\app\public\wp-content\themes\petcare-wp-theme\assets\scss\layout\_footer.scss                          | SCSS           |        101 |         16 |         17 |        134 |
+| c:\Users\nhtur\Local Sites\petcare\app\public\wp-content\themes\petcare-wp-theme\assets\scss\layout\_grid.scss                            | SCSS           |         59 |          8 |         10 |         77 |
+| c:\Users\nhtur\Local Sites\petcare\app\public\wp-content\themes\petcare-wp-theme\assets\scss\layout\_header.scss                          | SCSS           |        162 |         12 |         25 |        199 |
+| c:\Users\nhtur\Local Sites\petcare\app\public\wp-content\themes\petcare-wp-theme\assets\scss\layout\_responsive.scss                      | SCSS           |        102 |         31 |         20 |        153 |
+| c:\Users\nhtur\Local Sites\petcare\app\public\wp-content\themes\petcare-wp-theme\assets\scss\main.scss                                    | SCSS           |         47 |         10 |         10 |         67 |
+| c:\Users\nhtur\Local Sites\petcare\app\public\wp-content\themes\petcare-wp-theme\assets\scss\pages\_caretakers-page.scss                  | SCSS           |          3 |          0 |          0 |          3 |
+| c:\Users\nhtur\Local Sites\petcare\app\public\wp-content\themes\petcare-wp-theme\assets\scss\pages\_sections.scss                         | SCSS           |         26 |          8 |          6 |         40 |
+| c:\Users\nhtur\Local Sites\petcare\app\public\wp-content\themes\petcare-wp-theme\assets\scss\sections\_faq.scss                           | SCSS           |          0 |          3 |          1 |          4 |
+| c:\Users\nhtur\Local Sites\petcare\app\public\wp-content\themes\petcare-wp-theme\assets\scss\sections\_process.scss                       | SCSS           |         13 |          1 |          4 |         18 |
+| c:\Users\nhtur\Local Sites\petcare\app\public\wp-content\themes\petcare-wp-theme\assets\scss\sections\_testimonials.scss                  | SCSS           |         17 |          2 |          3 |         22 |
+| c:\Users\nhtur\Local Sites\petcare\app\public\wp-content\themes\petcare-wp-theme\assets\scss\sections\_why.scss                           | SCSS           |          9 |          3 |          2 |         14 |
+| c:\Users\nhtur\Local Sites\petcare\app\public\wp-content\themes\petcare-wp-theme\assets\scss\utils\_animations.scss                       | SCSS           |         48 |          9 |         12 |         69 |
+| c:\Users\nhtur\Local Sites\petcare\app\public\wp-content\themes\petcare-wp-theme\assets\scss\utils\_fixed-elements.scss                   | SCSS           |         19 |          3 |          1 |         23 |
+| c:\Users\nhtur\Local Sites\petcare\app\public\wp-content\themes\petcare-wp-theme\assets\scss\utils\_helpers.scss                          | SCSS           |         46 |          4 |          6 |         56 |
+| c:\Users\nhtur\Local Sites\petcare\app\public\wp-content\themes\petcare-wp-theme\assets\scss\utils\_waves.scss                            | SCSS           |         43 |          8 |          8 |         59 |
+| c:\Users\nhtur\Local Sites\petcare\app\public\wp-content\themes\petcare-wp-theme\build-react-islands.js                                   | JavaScript     |         11 |          1 |          3 |         15 |
+| c:\Users\nhtur\Local Sites\petcare\app\public\wp-content\themes\petcare-wp-theme\class-rename-changes.md                                  | Markdown       |         85 |          0 |          3 |         88 |
+| c:\Users\nhtur\Local Sites\petcare\app\public\wp-content\themes\petcare-wp-theme\css-usage-report.md                                      | Markdown       |      1,067 |          0 |        120 |      1,187 |
+| c:\Users\nhtur\Local Sites\petcare\app\public\wp-content\themes\petcare-wp-theme\docs\ADR\ADR-0001-template.md                            | Markdown       |         19 |          0 |         19 |         38 |
+| c:\Users\nhtur\Local Sites\petcare\app\public\wp-content\themes\petcare-wp-theme\docs\DECISIONS.md                                        | Markdown       |         66 |          0 |         43 |        109 |
+| c:\Users\nhtur\Local Sites\petcare\app\public\wp-content\themes\petcare-wp-theme\docs\FOOTER_FIX_NOTES.md                                 | Markdown       |         21 |          0 |          8 |         29 |
+| c:\Users\nhtur\Local Sites\petcare\app\public\wp-content\themes\petcare-wp-theme\docs\FOOTER_FIX_REPORT.md                                | Markdown       |         43 |          0 |         25 |         68 |
+| c:\Users\nhtur\Local Sites\petcare\app\public\wp-content\themes\petcare-wp-theme\docs\FRONT_DIAGNOSE_REPORT.md                            | Markdown       |         49 |          0 |         15 |         64 |
+| c:\Users\nhtur\Local Sites\petcare\app\public\wp-content\themes\petcare-wp-theme\docs\MyNOTES.MD                                          | Markdown       |          9 |          0 |          1 |         10 |
+| c:\Users\nhtur\Local Sites\petcare\app\public\wp-content\themes\petcare-wp-theme\docs\PLAN.md                                             | Markdown       |         61 |          0 |         19 |         80 |
+| c:\Users\nhtur\Local Sites\petcare\app\public\wp-content\themes\petcare-wp-theme\docs\PROJECT_CHEATSHEET.md                               | Markdown       |         58 |          0 |         28 |         86 |
+| c:\Users\nhtur\Local Sites\petcare\app\public\wp-content\themes\petcare-wp-theme\docs\STYLE_OWNERSHIP_MAP.md                              | Markdown       |        516 |          0 |         17 |        533 |
+| c:\Users\nhtur\Local Sites\petcare\app\public\wp-content\themes\petcare-wp-theme\docs\TECH_SPEC.md                                        | Markdown       |         59 |          0 |         26 |         85 |
+| c:\Users\nhtur\Local Sites\petcare\app\public\wp-content\themes\petcare-wp-theme\footer.php                                               | PHP            |         54 |          0 |          3 |         57 |
+| c:\Users\nhtur\Local Sites\petcare\app\public\wp-content\themes\petcare-wp-theme\front-page.php                                           | PHP            |        675 |          0 |         31 |        706 |
+| c:\Users\nhtur\Local Sites\petcare\app\public\wp-content\themes\petcare-wp-theme\functions.php                                            | PHP            |        119 |          9 |         20 |        148 |
+| c:\Users\nhtur\Local Sites\petcare\app\public\wp-content\themes\petcare-wp-theme\header.php                                               | PHP            |        108 |          0 |         11 |        119 |
+| c:\Users\nhtur\Local Sites\petcare\app\public\wp-content\themes\petcare-wp-theme\index.php                                                | PHP            |         10 |          1 |          1 |         12 |
+| c:\Users\nhtur\Local Sites\petcare\app\public\wp-content\themes\petcare-wp-theme\main.js                                                  | JavaScript     |          1 |          1 |          1 |          3 |
+| c:\Users\nhtur\Local Sites\petcare\app\public\wp-content\themes\petcare-wp-theme\memory\progress.md                                       | Markdown       |         23 |          0 |         17 |         40 |
+| c:\Users\nhtur\Local Sites\petcare\app\public\wp-content\themes\petcare-wp-theme\memory\projectContext.md                                 | Markdown       |         14 |          0 |          5 |         19 |
+| c:\Users\nhtur\Local Sites\petcare\app\public\wp-content\themes\petcare-wp-theme\package-lock.json                                        | JSON           |      1,528 |          0 |          1 |      1,529 |
+| c:\Users\nhtur\Local Sites\petcare\app\public\wp-content\themes\petcare-wp-theme\package.json                                             | JSON           |        105 |          0 |          1 |        106 |
+| c:\Users\nhtur\Local Sites\petcare\app\public\wp-content\themes\petcare-wp-theme\page-about-us.php                                        | PHP            |         13 |          0 |          0 |         13 |
+| c:\Users\nhtur\Local Sites\petcare\app\public\wp-content\themes\petcare-wp-theme\page-caretakers.php                                      | PHP            |        125 |          4 |         14 |        143 |
+| c:\Users\nhtur\Local Sites\petcare\app\public\wp-content\themes\petcare-wp-theme\page-hero-demo.php                                       | PHP            |          9 |          3 |          2 |         14 |
+| c:\Users\nhtur\Local Sites\petcare\app\public\wp-content\themes\petcare-wp-theme\page-our-services.php                                    | PHP            |        366 |          0 |         11 |        377 |
+| c:\Users\nhtur\Local Sites\petcare\app\public\wp-content\themes\petcare-wp-theme\page-trainers.php                                        | PHP            |         13 |          0 |          0 |         13 |
+| c:\Users\nhtur\Local Sites\petcare\app\public\wp-content\themes\petcare-wp-theme\page.php                                                 | PHP            |         12 |          0 |          0 |         12 |
+| c:\Users\nhtur\Local Sites\petcare\app\public\wp-content\themes\petcare-wp-theme\react-islands\counters\Counters.tsx                      | TypeScript JSX |         53 |          0 |         11 |         64 |
+| c:\Users\nhtur\Local Sites\petcare\app\public\wp-content\themes\petcare-wp-theme\react-islands\coverage\CoverageMap.tsx                   | TypeScript JSX |         27 |          2 |          6 |         35 |
+| c:\Users\nhtur\Local Sites\petcare\app\public\wp-content\themes\petcare-wp-theme\react-islands\faq\FAQAccordion.tsx                       | TypeScript JSX |         37 |          1 |          9 |         47 |
+| c:\Users\nhtur\Local Sites\petcare\app\public\wp-content\themes\petcare-wp-theme\react-islands\hero\HeroAurora.tsx                        | TypeScript JSX |         60 |          0 |          3 |         63 |
+| c:\Users\nhtur\Local Sites\petcare\app\public\wp-content\themes\petcare-wp-theme\react-islands\iconburst\IconBurst.tsx                    | TypeScript JSX |         42 |          1 |         10 |         53 |
+| c:\Users\nhtur\Local Sites\petcare\app\public\wp-content\themes\petcare-wp-theme\react-islands\package-lock.json                          | JSON           |      3,985 |          0 |          1 |      3,986 |
+| c:\Users\nhtur\Local Sites\petcare\app\public\wp-content\themes\petcare-wp-theme\react-islands\package.json                               | JSON           |         27 |          0 |          1 |         28 |
+| c:\Users\nhtur\Local Sites\petcare\app\public\wp-content\themes\petcare-wp-theme\react-islands\services\ServicesGrid.tsx                  | TypeScript JSX |         62 |          0 |          6 |         68 |
+| c:\Users\nhtur\Local Sites\petcare\app\public\wp-content\themes\petcare-wp-theme\react-islands\src\islands\AnimatedButton.jsx             | JavaScript JSX |         17 |          0 |          4 |         21 |
+| c:\Users\nhtur\Local Sites\petcare\app\public\wp-content\themes\petcare-wp-theme\react-islands\src\islands\AnimatedGradientBackground.jsx | JavaScript JSX |         22 |          0 |          2 |         24 |
+| c:\Users\nhtur\Local Sites\petcare\app\public\wp-content\themes\petcare-wp-theme\react-islands\src\islands\Counters.jsx                   | JavaScript JSX |         76 |          2 |         14 |         92 |
+| c:\Users\nhtur\Local Sites\petcare\app\public\wp-content\themes\petcare-wp-theme\react-islands\src\islands\CoverageMap.jsx                | JavaScript JSX |         66 |          1 |          6 |         73 |
+| c:\Users\nhtur\Local Sites\petcare\app\public\wp-content\themes\petcare-wp-theme\react-islands\src\islands\FAQAccordion.jsx               | JavaScript JSX |         11 |          1 |          1 |         13 |
+| c:\Users\nhtur\Local Sites\petcare\app\public\wp-content\themes\petcare-wp-theme\react-islands\src\islands\FloatCta.tsx                   | TypeScript JSX |         27 |          1 |          3 |         31 |
+| c:\Users\nhtur\Local Sites\petcare\app\public\wp-content\themes\petcare-wp-theme\react-islands\src\islands\FloatingImage.jsx              | JavaScript JSX |         35 |          0 |          4 |         39 |
+| c:\Users\nhtur\Local Sites\petcare\app\public\wp-content\themes\petcare-wp-theme\react-islands\src\islands\HealthBadge.jsx                | JavaScript JSX |         13 |          0 |          1 |         14 |
+| c:\Users\nhtur\Local Sites\petcare\app\public\wp-content\themes\petcare-wp-theme\react-islands\src\islands\HeroContainer.jsx              | JavaScript JSX |        133 |          0 |         16 |        149 |
+| c:\Users\nhtur\Local Sites\petcare\app\public\wp-content\themes\petcare-wp-theme\react-islands\src\islands\IconBurst.jsx                  | JavaScript JSX |         74 |          0 |         17 |         91 |
+| c:\Users\nhtur\Local Sites\petcare\app\public\wp-content\themes\petcare-wp-theme\react-islands\src\islands\RevealOnScroll.jsx             | JavaScript JSX |         44 |          0 |         11 |         55 |
+| c:\Users\nhtur\Local Sites\petcare\app\public\wp-content\themes\petcare-wp-theme\react-islands\src\islands\RotatingText.jsx               | JavaScript JSX |         49 |          0 |         10 |         59 |
+| c:\Users\nhtur\Local Sites\petcare\app\public\wp-content\themes\petcare-wp-theme\react-islands\src\islands\ServiceBentoGrid.jsx           | JavaScript JSX |        174 |          0 |         22 |        196 |
+| c:\Users\nhtur\Local Sites\petcare\app\public\wp-content\themes\petcare-wp-theme\react-islands\src\islands\ServiceHoverVideo.jsx          | JavaScript JSX |         70 |          0 |         14 |         84 |
+| c:\Users\nhtur\Local Sites\petcare\app\public\wp-content\themes\petcare-wp-theme\react-islands\src\islands\StepperActive.jsx              | JavaScript JSX |         62 |         15 |         15 |         92 |
+| c:\Users\nhtur\Local Sites\petcare\app\public\wp-content\themes\petcare-wp-theme\react-islands\src\islands\TestimonialCarousel.jsx        | JavaScript JSX |         19 |          0 |          1 |         20 |
+| c:\Users\nhtur\Local Sites\petcare\app\public\wp-content\themes\petcare-wp-theme\react-islands\src\islands\VideoHoverCard.jsx             | JavaScript JSX |         24 |          0 |          1 |         25 |
+| c:\Users\nhtur\Local Sites\petcare\app\public\wp-content\themes\petcare-wp-theme\react-islands\src\islands\boot-float-cta.tsx             | TypeScript JSX |         51 |          5 |          4 |         60 |
+| c:\Users\nhtur\Local Sites\petcare\app\public\wp-content\themes\petcare-wp-theme\react-islands\src\main.jsx                               | JavaScript JSX |        119 |         17 |         21 |        157 |
+| c:\Users\nhtur\Local Sites\petcare\app\public\wp-content\themes\petcare-wp-theme\react-islands\stepper\StepperActive.tsx                  | TypeScript JSX |         85 |          2 |         14 |        101 |
+| c:\Users\nhtur\Local Sites\petcare\app\public\wp-content\themes\petcare-wp-theme\react-islands\testimonials\TestimonialCarousel.tsx       | TypeScript JSX |         45 |          0 |         12 |         57 |
+| c:\Users\nhtur\Local Sites\petcare\app\public\wp-content\themes\petcare-wp-theme\react-islands\vite.config.js                             | JavaScript     |         71 |          1 |          5 |         77 |
+| c:\Users\nhtur\Local Sites\petcare\app\public\wp-content\themes\petcare-wp-theme\rules\agent_safety.md                                    | Markdown       |          4 |          0 |          2 |          6 |
+| c:\Users\nhtur\Local Sites\petcare\app\public\wp-content\themes\petcare-wp-theme\rules\coding_rules.md                                    | Markdown       |         26 |          0 |          7 |         33 |
+| c:\Users\nhtur\Local Sites\petcare\app\public\wp-content\themes\petcare-wp-theme\rules\crud_rules.md                                      | Markdown       |         39 |          0 |         13 |         52 |
+| c:\Users\nhtur\Local Sites\petcare\app\public\wp-content\themes\petcare-wp-theme\rules\doc_rules.md                                       | Markdown       |         59 |          0 |         19 |         78 |
+| c:\Users\nhtur\Local Sites\petcare\app\public\wp-content\themes\petcare-wp-theme\rules\ignore_patterns.md                                 | Markdown       |         28 |          0 |          7 |         35 |
+| c:\Users\nhtur\Local Sites\petcare\app\public\wp-content\themes\petcare-wp-theme\rules\rate_limits.md                                     | Markdown       |          9 |          0 |          3 |         12 |
+| c:\Users\nhtur\Local Sites\petcare\app\public\wp-content\themes\petcare-wp-theme\single.php                                               | PHP            |         25 |          0 |          0 |         25 |
+| c:\Users\nhtur\Local Sites\petcare\app\public\wp-content\themes\petcare-wp-theme\specs\TASKS.md                                           | Markdown       |         11 |          0 |          8 |         19 |
+| c:\Users\nhtur\Local Sites\petcare\app\public\wp-content\themes\petcare-wp-theme\style.css                                                | PostCSS        |         88 |          8 |          1 |         97 |
+| c:\Users\nhtur\Local Sites\petcare\app\public\wp-content\themes\petcare-wp-theme\temp.php                                                 | PHP            |        359 |          0 |         13 |        372 |
+| c:\Users\nhtur\Local Sites\petcare\app\public\wp-content\themes\petcare-wp-theme\tools\apply-class-renames.js                             | JavaScript     |        121 |          1 |         12 |        134 |
+| c:\Users\nhtur\Local Sites\petcare\app\public\wp-content\themes\petcare-wp-theme\tools\apply-prune-plan.js                                | JavaScript     |        253 |          4 |          4 |        261 |
+| c:\Users\nhtur\Local Sites\petcare\app\public\wp-content\themes\petcare-wp-theme\tools\make-prune-plan.js                                 | JavaScript     |        116 |         64 |         10 |        190 |
+| c:\Users\nhtur\Local Sites\petcare\app\public\wp-content\themes\petcare-wp-theme\tools\safelist.json                                      | JSON           |         52 |          0 |          6 |         58 |
+| c:\Users\nhtur\Local Sites\petcare\app\public\wp-content\themes\petcare-wp-theme\tools\scan-css-usage.js                                  | JavaScript     |        143 |          0 |         15 |        158 |
+| Total                                                                                                                                     |                |     21,695 |        801 |      2,190 |     24,686 |
++-------------------------------------------------------------------------------------------------------------------------------------------+----------------+------------+------------+------------+------------+

@@ -1,4 +1,4 @@
-﻿#!/usr/bin/env node
+#!/usr/bin/env node
 const fs = require('fs');
 const path = require('path');
 const fg = require('fast-glob');
@@ -19,9 +19,13 @@ async function extractClassesFromScss(file){
   const src = read(file);
   const root = postcss().process(src,{syntax:scss,from:file}).root;
   const out = [];
+  const seen = new Set();
   const push = (name,node)=>{
     if(!name || !name.startsWith('.')) return;
-    out.push({name:name.slice(1), file, line: node.source?.start?.line ?? null});
+    const key = name.slice(1);
+    if(seen.has(key)) return;
+    seen.add(key);
+    out.push({ name: key, file, line: node.source?.start?.line ?? null });
   };
   const transform = selectorParser(sel=>{
     sel.walkClasses(c=>push('.'+c.value,c));
@@ -48,20 +52,23 @@ function parseLegacyExtends(aliasesFilePath){
 
 function buildUsageIndex(contentFiles, classNames, aliasReverse){
   const usage=new Map(); classNames.forEach(c=>usage.set(c,{count:0,files:new Set()}));
-  const buildRegs=(cls)=>[
-    new RegExp(`class(Name)?\\s*=\\s*["'\`](?:[^"'\\`]*\\s)?${cls}(?=\\s|["'\\`])`,'g'),
-    new RegExp(`\\b${cls}\\b`,'g')
-  ];
+  const attrRegex = /(class(?:Name)?\s*=\s*)(["'`])([^"'`]*?)\2/g;
   for(const file of contentFiles){
     let text; try{ text=read(file);}catch{ continue;}
+    attrRegex.lastIndex = 0;
+    const present=new Set();
+    let match;
+    while((match=attrRegex.exec(text))){
+      match[3].split(/\\s+/).filter(Boolean).forEach(tok=>present.add(tok));
+    }
+    if(!present.size) continue;
     for(const cls of classNames){
       const aliases=uniq([cls, ...(aliasReverse.get(cls)||[])]);
-      let matched=false;
-      for(const cand of aliases){
-        const regs=buildRegs(cand);
-        if(regs.some(r=>r.test(text))){ matched=true; break; }
+      if(aliases.some(cand=>present.has(cand))){
+        const entry=usage.get(cls);
+        entry.count++;
+        entry.files.add(file);
       }
-      if(matched){ const e=usage.get(cls); e.count++; e.files.add(file); }
     }
   }
   const out={};
@@ -105,8 +112,16 @@ function renderReportMD({scssIndex,usageIndex,aliasForward,aliasReverse}){
   md+=`## SCSS Dosyalarına Göre Sınıflar\n`;
   for(const [file,items] of Object.entries(scssIndex).sort()){
     md+=`\n### \`${path.relative(PROJECT_ROOT,file)}\`\n\n`;
-    md+=`| Class | Line | Kullanım | Dosyalar |\n|:--|--:|--:|:--|\n`;
-    for(const it of items.sort((a,b)=>a.name.localeCompare(b.name))){
+    md+=`| Class | Line | Kullan�m | Dosyalar |\n|:--|--:|--:|:--|\n`;
+    const seenClasses = new Set();
+    const sorted = items
+      .sort((a,b)=>a.name.localeCompare(b.name) || (a.line||0)-(b.line||0))
+      .filter(it=>{
+        if(seenClasses.has(it.name)) return false;
+        seenClasses.add(it.name);
+        return true;
+      });
+    for(const it of sorted){
       const u=usageIndex[it.name]||{count:0,files:[]};
       const files=u.files.map(f=>`\`${path.relative(PROJECT_ROOT,f)}\``).join('<br>');
       md+=`| \`${it.name}\` | ${it.line??''} | ${u.count} | ${files} |\n`;

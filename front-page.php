@@ -1,8 +1,8 @@
 <?php get_header(); ?>
 <main class="page page--front">
     <!-- Hero Section -->
-    <section class="hero" id="hero">
-        <div class="hero-video">
+    <section class="c-hero" id="hero">
+        <div class="c-hero__video">
             <video autoplay muted loop playsinline preload="none"
                 poster="<?php echo get_template_directory_uri(); ?>/assets/images/hero-services-poster.jpg">
                 <source src="<?php echo get_template_directory_uri(); ?>/assets/videos/petcare_hero_video.mp4"
@@ -10,15 +10,17 @@
                 Your browser does not support the video tag.
             </video>
         </div>
-        <div class="hero-overlay"></div>
-        <div class="hero-content container">
-            <h1 class="hero-title headline-gradient">
+
+        <div class="c-hero__overlay"></div>
+
+        <div class="c-hero__content container">
+            <h1 class="c-hero__title c-hero__headline-gradient">
                 Pet Care Like <span class="accent">No Other</span>
             </h1>
-            <p class="hero-subtitle">
+            <p class="c-hero__subtitle">
                 Private, safe, trainer-led care for happy, healthy pets.
             </p>
-            <div class="hero-ctas">
+            <div class="c-hero__ctas">
                 <a href="tel:2404154103" class="btn animated-button btn--gold">
                     Call (240) 415-4103
                 </a>
@@ -27,6 +29,7 @@
                 </a>
             </div>
         </div>
+
         <!-- wave: hero bottom -->
         <div class="wave wave--bottom" aria-hidden="true">
             <svg viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true">
@@ -34,6 +37,7 @@
             </svg>
         </div>
     </section>
+
 
     <!-- Services Section -->
     <section id="services" class="services section">
@@ -346,7 +350,7 @@
         </div>
     </section>
 
-    <section id="faq" class="faq section">
+    <section id="faq" class="c-faq section">
         <div class="container">
             <h2 class="section-title">Frequently Asked Questions</h2>
 
@@ -392,7 +396,7 @@
 
     <!-- Testimonials Section -->
 
-    <section class="home-testimonials" id="testimonials">
+    <section class="c-testimonials" id="testimonials">
         <!-- wave: testimonials top -->
         <div class="wave wave--top wave--flip" aria-hidden="true">
             <svg viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true">
@@ -401,7 +405,7 @@
         </div>
         <div class="container">
             <h2 class="section-title">What Pet Parents Say</h2>
-            <div class="rating-row" aria-label="Average rating 4.9 out of 5 on Google">
+            <div class="c-testimonials__rating-row" aria-label="Average rating 4.9 out of 5 on Google">
                 <div class="rating-badge">
                     <span class="g-star" aria-hidden="true">&#9733;</span>
                     <strong>4.9</strong>
@@ -415,10 +419,10 @@
                 </div>
                 <span class="muted">from 250+ locals</span>
             </div>
-            <div class="testimonial-marquee t-grid">
+            <div class="testimonial-marquee c-testimonials__grid">
                 <div class="testimonial-marquee__track">
                     <div class="testimonial-marquee__group">
-                        <article class="t-card">
+                        <article class="c-testimonials__card">
                             <header class="t-head">
                                 <img class="t-avatar"
                                     src="<?php echo get_template_directory_uri(); ?>/assets/images/avatars/1.jpeg"
@@ -441,7 +445,7 @@
                                 <span>Rockville, MD</span>
                             </footer>
                         </article>
-                        <article class="t-card">
+                        <article class="c-testimonials__card">
                             <header class="t-head">
                                 <img class="t-avatar"
                                     src="<?php echo get_template_directory_uri(); ?>/assets/images/avatars/2.jpeg"
@@ -464,7 +468,7 @@
                                 <span>Bethesda, MD</span>
                             </footer>
                         </article>
-                        <article class="t-card">
+                        <article class="c-testimonials__card">
                             <header class="t-head">
                                 <img class="t-avatar"
                                     src="<?php echo get_template_directory_uri(); ?>/assets/images/avatars/3.jpeg"
@@ -489,7 +493,7 @@
                         </article>
                     </div>
                     <div class="testimonial-marquee__group" aria-hidden="true">
-                        <article class="t-card">
+                        <article class="c-testimonials__card">
                             <header class="t-head">
                                 <img class="t-avatar"
                                     src="<?php echo get_template_directory_uri(); ?>/assets/images/avatars/1.jpeg"
@@ -512,7 +516,7 @@
                                 <span>Rockville, MD</span>
                             </footer>
                         </article>
-                        <article class="t-card">
+                        <article class="c-testimonials__card">
                             <header class="t-head">
                                 <img class="t-avatar"
                                     src="<?php echo get_template_directory_uri(); ?>/assets/images/avatars/2.jpeg"
@@ -535,7 +539,7 @@
                                 <span>Bethesda, MD</span>
                             </footer>
                         </article>
-                        <article class="t-card">
+                        <article class="c-testimonials__card">
                             <header class="t-head">
                                 <img class="t-avatar"
                                     src="<?php echo get_template_directory_uri(); ?>/assets/images/avatars/3.jpeg"
@@ -572,12 +576,12 @@
 
 
     <!-- Social Section -->
-    <section id="social" class="social section" aria-label="Social Animals">
+    <section id="social" class="c-social section" aria-label="Social Animals">
         <div class="container">
             <h2 class="section-title">Social Animals Gather Here</h2>
             <p class="section-subtitle">Meet some of our beloved companions.</p>
-            <div class="social-grid">
-                <figure class="s-card">
+            <div class="c-social__grid">
+                <figure class="c-social__card">
                     <div class="video-wrapper">
                         <video class="s-video" autoplay muted loop playsinline preload="none"
                             poster="<?php echo get_template_directory_uri(); ?>/assets/images/doggy_1.jpg">
@@ -587,7 +591,7 @@
                     </div>
                     <figcaption><strong>Zara</strong><span>Reactivity → calm focus (8 weeks)</span></figcaption>
                 </figure>
-                <figure class="s-card">
+                <figure class="c-social__card">
                     <div class="video-wrapper">
                         <video class="s-video" autoplay muted loop playsinline preload="none"
                             poster="<?php echo get_template_directory_uri(); ?>/assets/images/cat_bg.png">
@@ -597,7 +601,7 @@
                     </div>
                     <figcaption><strong>Lily</strong><span>Loose-leash & recall progress</span></figcaption>
                 </figure>
-                <figure class="s-card">
+                <figure class="c-social__card">
                     <div class="video-wrapper">
                         <video class="s-video" autoplay muted loop playsinline preload="none"
                             poster="<?php echo get_template_directory_uri(); ?>/assets/images/chickens_1.jpg">
@@ -613,11 +617,11 @@
     </section>
 
     <!-- Contact Section -->
-    <section id="contact" class="contact section" aria-label="Contact Us">
+    <section id="contact" class="c-contact section" aria-label="Contact Us">
         <div class="container">
             <h2 class="section-title">Contact Us</h2>
             <p class="section-subtitle">Ready to get started? Book a free consultation today.</p>
-            <div class="contact-grid">
+            <div class="c-contact__grid">
                 <article class="c-card c-benefits">
                     <h3 class="c-title">During your consult, we'll discuss:</h3>
                     <ul class="c-list">
@@ -669,7 +673,7 @@
     </section>
 
     <!-- Final CTA -->
-    <section class="section section--cta-final cta-final" id="final-cta">
+    <section class="section c-cta-final cta-final" id="final-cta">
         <div class="container">
             <div class="cta-final__row">
                 <div class="cta-final__copy">
@@ -698,6 +702,5 @@
         </div>
     </section>
 
-    <div id="float-cta-island" data-island="float-cta" data-phone="2404154103" data-wa="12404154103"></div>
 </main>
 <?php get_footer(); ?>

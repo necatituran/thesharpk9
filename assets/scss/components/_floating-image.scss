@@ -1,3 +1,4 @@
+﻿/* ~~ UNUSED START: .u-img3d ~~ */
 :root { --oval: clamp(360px, 44vw, 720px); }
 
 .dog-stage{ position:relative; width:100%; display:flex; justify-content:center; }
@@ -37,3 +38,4 @@
 /* Cleanup: disable any old pseudo-elements that might draw extra shapes */
 .dog-stage::before, .dog-stage::after,
 .dog-frame::before, .dog-frame::after { content:none !important; }
+/* ~~ UNUSED END: .u-img3d ~~ */
