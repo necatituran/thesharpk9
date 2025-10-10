@@ -39,95 +39,136 @@
     </section>
 
 
-    <!-- Services Section -->
-    <section id="services" class="services section">
+    <!-- Services Section - 3D Claymorphism Cards -->
+    <section id="services" class="services section" style="padding: 4rem 0; background: var(--surface-base);">
         <div class="container">
-            <h2 class="section-title">Tailored Care for Every Pet</h2>
-            <div class="services__grid">
-                <!-- Service Card 1 -->
-                <article class="services__card">
-                    <div class="services__media">
-                        <video class="services__video" autoplay muted loop playsinline preload="none"
+            <div style="text-align: center; margin-bottom: 3rem;">
+                <h2 class="section-title text-3xl font-bold">Tailored Care for Every Pet</h2>
+                <p class="text-xl text-secondary" style="margin-top: 1rem;">
+                    Professional pet care services with our signature anti-neglect approach
+                </p>
+            </div>
+
+            <div class="service-cards service-cards--4">
+
+                <!-- Service Card 1: OTSD Support -->
+                <a href="#otsd" class="service-card service-card--primary service-card--has-video">
+                    <span class="service-card__badge service-card__badge--featured">Featured</span>
+
+                    <div class="service-card__video-wrapper">
+                        <video class="service-card__video" autoplay muted loop playsinline preload="none"
                             poster="<?php echo get_template_directory_uri(); ?>/assets/images/otsd_1.webp">
                             <source src="<?php echo get_template_directory_uri(); ?>/assets/videos/sensory_dog.mp4"
                                 type="video/mp4">
                             Your browser does not support the video tag.
                         </video>
                     </div>
-                    <div class="services__body">
-                        <h3 class="services__card-title">Owner-Trained Service Dog Support</h3>
-                        <p class="services__desc">
+
+                    <div class="service-card__content">
+                        <h3 class="service-card__title">Owner-Trained Service Dog Support</h3>
+                        <p class="service-card__description">
                             Expert guidance for training your own service dog with ADA/EEOC/FAA/FHA compliance support.
                         </p>
+                        <ul class="service-card__features">
+                            <li class="service-card__feature">Handler training programs</li>
+                            <li class="service-card__feature">Public access test prep</li>
+                            <li class="service-card__feature">ADA compliance guidance</li>
+                        </ul>
                     </div>
-                    <a class="services__cta" href="#otsd">
-                        <span>Learn More</span>
-                        <i aria-hidden="true">→</i>
-                    </a>
-                </article>
-                <!-- Service Card 2 -->
-                <article class="services__card">
-                    <div class="services__media">
-                        <video class="services__video" autoplay muted loop playsinline preload="none"
+
+                    <div class="service-card__learn-more">
+                        Learn More
+                    </div>
+                </a>
+
+                <!-- Service Card 2: Dog Training -->
+                <a href="#contact" class="service-card service-card--secondary service-card--has-video">
+                    <span class="service-card__badge service-card__badge--popular">Popular</span>
+
+                    <div class="service-card__video-wrapper">
+                        <video class="service-card__video" autoplay muted loop playsinline preload="none"
                             poster="<?php echo get_template_directory_uri(); ?>/assets/images/otsd_2.webp">
                             <source src="<?php echo get_template_directory_uri(); ?>/assets/videos/bts_dog.mp4"
                                 type="video/mp4">
                             Your browser does not support the video tag.
                         </video>
                     </div>
-                    <div class="services__body">
-                        <h3 class="services__card-title">Professional Dog Training</h3>
-                        <p class="services__desc">
-                            Customized programs for all breeds and ages, from basic obedience to advanced skills.
+
+                    <div class="service-card__content">
+                        <h3 class="service-card__title">Professional Dog Training</h3>
+                        <p class="service-card__description">
+                            Customized training programs for all breeds and ages, from basic obedience to advanced skills.
                         </p>
+                        <ul class="service-card__features">
+                            <li class="service-card__feature">Puppy socialization</li>
+                            <li class="service-card__feature">Obedience training</li>
+                            <li class="service-card__feature">Behavioral solutions</li>
+                        </ul>
                     </div>
-                    <a class="services__cta" href="#contact">
-                        <span>Learn More</span>
-                        <i aria-hidden="true">→</i>
-                    </a>
-                </article>
-                <!-- Service Card 3 -->
-                <article class="services__card">
-                    <div class="services__media">
-                        <video class="services__video" autoplay muted loop playsinline preload="none"
+
+                    <div class="service-card__learn-more">
+                        Learn More
+                    </div>
+                </a>
+
+                <!-- Service Card 3: Livestock Care -->
+                <a href="#contact" class="service-card service-card--accent service-card--has-video">
+
+                    <div class="service-card__video-wrapper">
+                        <video class="service-card__video" autoplay muted loop playsinline preload="none"
                             poster="<?php echo get_template_directory_uri(); ?>/assets/images/livestock_care.jpg">
                             <source src="<?php echo get_template_directory_uri(); ?>/assets/videos/desent.mp4"
                                 type="video/mp4">
                             Your browser does not support the video tag.
                         </video>
                     </div>
-                    <div class="services__body">
-                        <h3 class="services__card-title">Mobile Pet-Sitting & Livestock Care</h3>
-                        <p class="services__desc">
-                            Reliable in-home pet care services and comprehensive livestock management.
+
+                    <div class="service-card__content">
+                        <h3 class="service-card__title">Livestock & Farm Care</h3>
+                        <p class="service-card__description">
+                            Comprehensive care for horses, poultry, and all farm animals with experienced handling.
                         </p>
+                        <ul class="service-card__features">
+                            <li class="service-card__feature">Horse care & riding</li>
+                            <li class="service-card__feature">Poultry management</li>
+                            <li class="service-card__feature">Farm animal care</li>
+                        </ul>
                     </div>
-                    <a class="services__cta" href="#contact">
-                        <span>Learn More</span>
-                        <i aria-hidden="true">→</i>
-                    </a>
-                </article>
-                <!-- Service Card 4 -->
-                <article class="services__card">
-                    <div class="services__media">
-                        <video class="services__video" autoplay muted loop playsinline preload="none"
+
+                    <div class="service-card__learn-more">
+                        Learn More
+                    </div>
+                </a>
+
+                <!-- Service Card 4: Pet Sitting -->
+                <a href="#contact" class="service-card service-card--primary service-card--has-video">
+
+                    <div class="service-card__video-wrapper">
+                        <video class="service-card__video" autoplay muted loop playsinline preload="none"
                             poster="<?php echo get_template_directory_uri(); ?>/assets/images/dog_2.jpg">
                             <source src="<?php echo get_template_directory_uri(); ?>/assets/videos/social_dog.mp4"
                                 type="video/mp4">
                             Your browser does not support the video tag.
                         </video>
                     </div>
-                    <div class="services__body">
-                        <h3 class="services__card-title">Reliable, Top-Quality Care</h3>
-                        <p class="services__desc">
-                            Consistent, trustworthy care with attention to detail for special needs pets.
+
+                    <div class="service-card__content">
+                        <h3 class="service-card__title">Premium Pet Sitting</h3>
+                        <p class="service-card__description">
+                            Reliable, top-quality in-home care with attention to detail for all your pet's needs.
                         </p>
+                        <ul class="service-card__features">
+                            <li class="service-card__feature">Daily or overnight visits</li>
+                            <li class="service-card__feature">Photo & video updates</li>
+                            <li class="service-card__feature">Special needs support</li>
+                        </ul>
                     </div>
-                    <a class="services__cta" href="#contact">
-                        <span>Learn More</span>
-                        <i aria-hidden="true">→</i>
-                    </a>
-                </article>
+
+                    <div class="service-card__learn-more">
+                        Learn More
+                    </div>
+                </a>
+
             </div>
         </div>
     </section>

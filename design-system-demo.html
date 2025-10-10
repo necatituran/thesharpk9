@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Design System Demo - Petcare WP Theme</title>
+    <link rel="stylesheet" href="./assets/css/main.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- Hero Section -->
+    <section style="
+        min-height: 60vh;
+        display: flex;
+        align-items: center;
+        background: linear-gradient(135deg, rgba(124, 152, 133, 0.05) 0%, rgba(228, 168, 83, 0.05) 50%, rgba(124, 152, 133, 0.05) 100%);
+        background-size: 200% 200%;
+        animation: aurora-shift 8s ease infinite;
+        padding: 4rem 0;
+    ">
+        <div class="container">
+            <div style="
+                background: rgba(255, 255, 255, 0.7);
+                backdrop-filter: blur(16px);
+                -webkit-backdrop-filter: blur(16px);
+                border: 1px solid rgba(255, 255, 255, 0.3);
+                border-radius: 1.5rem;
+                padding: 3rem;
+                max-width: 600px;
+            ">
+                <span style="
+                    display: inline-block;
+                    background: var(--secondary);
+                    color: var(--clay-dark);
+                    padding: 0.5rem 1rem;
+                    border-radius: 9999px;
+                    font-size: 0.875rem;
+                    font-weight: 600;
+                    margin-bottom: 1rem;
+                ">✨ Design System Demo</span>
+
+                <h1 class="text-4xl font-bold" style="margin-bottom: 1rem;">
+                    Welcome to the New Design System
+                </h1>
+
+                <p class="text-xl" style="margin-bottom: 2rem; color: var(--text-secondary);">
+                    A professional claymorphism design system with warm earth tones and fluid interactions.
+                </p>
+
+                <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
+                    <button class="btn btn--cta btn--pulse btn--lg">
+                        <i class="fas fa-rocket"></i>
+                        Get Started
+                    </button>
+                    <button class="btn btn--ghost btn--lg">
+                        Explore Components
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Typography Section -->
+    <section style="padding: 4rem 0; background: var(--surface-raised);">
+        <div class="container">
+            <h2 class="text-3xl font-bold" style="margin-bottom: 2rem;">Typography Scale</h2>
+
+            <div style="display: grid; gap: 1rem;">
+                <div>
+                    <span class="text-xs text-muted">text-4xl</span>
+                    <h1 class="text-4xl font-bold">Heading 1 - Extra Large</h1>
+                </div>
+                <div>
+                    <span class="text-xs text-muted">text-3xl</span>
+                    <h2 class="text-3xl font-bold">Heading 2 - Large</h2>
+                </div>
+                <div>
+                    <span class="text-xs text-muted">text-2xl</span>
+                    <h3 class="text-2xl font-bold">Heading 3 - Medium</h3>
+                </div>
+                <div>
+                    <span class="text-xs text-muted">text-xl</span>
+                    <h4 class="text-xl font-semibold">Heading 4 - Regular</h4>
+                </div>
+                <div>
+                    <span class="text-xs text-muted">lead</span>
+                    <p class="lead">Lead paragraph with larger text for introductions and subtitles. Perfect for drawing attention.</p>
+                </div>
+                <div>
+                    <span class="text-xs text-muted">text-base</span>
+                    <p class="text-base">Regular paragraph text with optimal reading line-height. This is the most common text size used throughout the site.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Buttons Section -->
+    <section style="padding: 4rem 0; background: var(--surface-base);">
+        <div class="container">
+            <h2 class="text-3xl font-bold" style="margin-bottom: 2rem;">Button Variants</h2>
+
+            <div style="margin-bottom: 3rem;">
+                <h3 class="text-xl font-semibold" style="margin-bottom: 1rem;">Styles</h3>
+                <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
+                    <button class="btn btn--primary">Primary</button>
+                    <button class="btn btn--secondary">Secondary</button>
+                    <button class="btn btn--ghost">Ghost</button>
+                    <button class="btn btn--outline">Outline</button>
+                    <button class="btn btn--text">Text</button>
+                    <button class="btn btn--success">Success</button>
+                    <button class="btn btn--warning">Warning</button>
+                    <button class="btn btn--error">Error</button>
+                </div>
+            </div>
+
+            <div style="margin-bottom: 3rem;">
+                <h3 class="text-xl font-semibold" style="margin-bottom: 1rem;">Sizes</h3>
+                <div style="display: flex; gap: 1rem; flex-wrap: wrap; align-items: center;">
+                    <button class="btn btn--primary btn--xs">Extra Small</button>
+                    <button class="btn btn--primary btn--sm">Small</button>
+                    <button class="btn btn--primary">Default</button>
+                    <button class="btn btn--primary btn--lg">Large</button>
+                    <button class="btn btn--primary btn--xl">Extra Large</button>
+                </div>
+            </div>
+
+            <div style="margin-bottom: 3rem;">
+                <h3 class="text-xl font-semibold" style="margin-bottom: 1rem;">With Icons</h3>
+                <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
+                    <button class="btn btn--primary">
+                        <i class="fas fa-rocket"></i>
+                        <span>Launch</span>
+                    </button>
+                    <button class="btn btn--icon btn--primary">
+                        <i class="fas fa-heart"></i>
+                    </button>
+                    <button class="btn btn--icon btn--icon-round btn--secondary">
+                        <i class="fas fa-star"></i>
+                    </button>
+                    <button class="btn btn--cta btn--pulse">
+                        Get Started Now
+                    </button>
+                </div>
+            </div>
+
+            <div>
+                <h3 class="text-xl font-semibold" style="margin-bottom: 1rem;">Button Groups</h3>
+                <div class="btn-group btn-group--attached">
+                    <button class="btn btn--outline">Day</button>
+                    <button class="btn btn--outline">Week</button>
+                    <button class="btn btn--outline">Month</button>
+                    <button class="btn btn--outline">Year</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Colors Section -->
+    <section style="padding: 4rem 0; background: var(--surface-raised);">
+        <div class="container">
+            <h2 class="text-3xl font-bold" style="margin-bottom: 2rem;">Color Palette</h2>
+
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 2rem;">
+                <div style="
+                    background: var(--primary);
+                    height: 150px;
+                    border-radius: var(--radius-lg);
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    flex-direction: column;
+                    color: white;
+                    box-shadow: var(--elevation-medium);
+                ">
+                    <strong>Primary</strong>
+                    <small style="opacity: 0.8; margin-top: 0.5rem;">#7C9885</small>
+                </div>
+
+                <div style="
+                    background: var(--secondary);
+                    height: 150px;
+                    border-radius: var(--radius-lg);
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    flex-direction: column;
+                    color: var(--clay-dark);
+                    box-shadow: var(--elevation-medium);
+                ">
+                    <strong>Secondary</strong>
+                    <small style="opacity: 0.8; margin-top: 0.5rem;">#E4A853</small>
+                </div>
+
+                <div style="
+                    background: var(--success);
+                    height: 150px;
+                    border-radius: var(--radius-lg);
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    flex-direction: column;
+                    color: white;
+                    box-shadow: var(--elevation-medium);
+                ">
+                    <strong>Success</strong>
+                    <small style="opacity: 0.8; margin-top: 0.5rem;">#6B9F7F</small>
+                </div>
+
+                <div style="
+                    background: var(--warning);
+                    height: 150px;
+                    border-radius: var(--radius-lg);
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    flex-direction: column;
+                    color: var(--clay-dark);
+                    box-shadow: var(--elevation-medium);
+                ">
+                    <strong>Warning</strong>
+                    <small style="opacity: 0.8; margin-top: 0.5rem;">#E4A853</small>
+                </div>
+
+                <div style="
+                    background: var(--error);
+                    height: 150px;
+                    border-radius: var(--radius-lg);
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    flex-direction: column;
+                    color: white;
+                    box-shadow: var(--elevation-medium);
+                ">
+                    <strong>Error</strong>
+                    <small style="opacity: 0.8; margin-top: 0.5rem;">#D66853</small>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Elevation Section -->
+    <section style="padding: 4rem 0; background: var(--surface-base);">
+        <div class="container">
+            <h2 class="text-3xl font-bold" style="margin-bottom: 2rem;">Elevation System</h2>
+
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 2rem;">
+                <div style="
+                    background: var(--surface-raised);
+                    padding: 2rem;
+                    border-radius: var(--radius-lg);
+                    box-shadow: var(--elevation-low);
+                ">
+                    <strong>Low Elevation</strong>
+                    <p style="margin-top: 0.5rem; font-size: 0.875rem; color: var(--text-muted);">
+                        Subtle depth for minimal elevation
+                    </p>
+                </div>
+
+                <div style="
+                    background: var(--surface-raised);
+                    padding: 2rem;
+                    border-radius: var(--radius-lg);
+                    box-shadow: var(--elevation-medium);
+                ">
+                    <strong>Medium Elevation</strong>
+                    <p style="margin-top: 0.5rem; font-size: 0.875rem; color: var(--text-muted);">
+                        Standard cards and interactive elements
+                    </p>
+                </div>
+
+                <div style="
+                    background: var(--surface-raised);
+                    padding: 2rem;
+                    border-radius: var(--radius-lg);
+                    box-shadow: var(--elevation-high);
+                ">
+                    <strong>High Elevation</strong>
+                    <p style="margin-top: 0.5rem; font-size: 0.875rem; color: var(--text-muted);">
+                        Prominent elements and hover states
+                    </p>
+                </div>
+
+                <div style="
+                    background: var(--surface-raised);
+                    padding: 2rem;
+                    border-radius: var(--radius-lg);
+                    box-shadow: var(--elevation-modal);
+                ">
+                    <strong>Modal Elevation</strong>
+                    <p style="margin-top: 0.5rem; font-size: 0.875rem; color: var(--text-muted);">
+                        Maximum elevation for modals
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Cards Section -->
+    <section style="padding: 4rem 0; background: var(--surface-raised);">
+        <div class="container">
+            <h2 class="text-3xl font-bold" style="margin-bottom: 2rem;">Interactive Cards</h2>
+
+            <div class="grid grid--3">
+                <div style="
+                    background: var(--surface-raised);
+                    border-radius: var(--radius-lg);
+                    box-shadow: var(--elevation-medium);
+                    padding: 2rem;
+                    transition: all var(--transition-base);
+                    cursor: pointer;
+                "
+                onmouseover="this.style.transform='translateY(-4px)'; this.style.boxShadow='var(--elevation-high)';"
+                onmouseout="this.style.transform=''; this.style.boxShadow='var(--elevation-medium)';">
+                    <div style="font-size: 3rem; margin-bottom: 1rem;">🐕</div>
+                    <h3 class="text-xl font-bold" style="margin-bottom: 0.5rem;">Pet Sitting</h3>
+                    <p class="text-sm text-muted">Professional in-home pet care with our anti-neglect approach</p>
+                </div>
+
+                <div style="
+                    background: var(--surface-raised);
+                    border-radius: var(--radius-lg);
+                    box-shadow: var(--elevation-medium);
+                    padding: 2rem;
+                    transition: all var(--transition-base);
+                    cursor: pointer;
+                "
+                onmouseover="this.style.transform='translateY(-4px)'; this.style.boxShadow='var(--elevation-high)';"
+                onmouseout="this.style.transform=''; this.style.boxShadow='var(--elevation-medium)';">
+                    <div style="font-size: 3rem; margin-bottom: 1rem;">🎓</div>
+                    <h3 class="text-xl font-bold" style="margin-bottom: 0.5rem;">Dog Training</h3>
+                    <p class="text-sm text-muted">Expert training programs from puppy basics to advanced skills</p>
+                </div>
+
+                <div style="
+                    background: var(--surface-raised);
+                    border-radius: var(--radius-lg);
+                    box-shadow: var(--elevation-medium);
+                    padding: 2rem;
+                    transition: all var(--transition-base);
+                    cursor: pointer;
+                "
+                onmouseover="this.style.transform='translateY(-4px)'; this.style.boxShadow='var(--elevation-high)';"
+                onmouseout="this.style.transform=''; this.style.boxShadow='var(--elevation-medium)';">
+                    <div style="font-size: 3rem; margin-bottom: 1rem;">🦮</div>
+                    <h3 class="text-xl font-bold" style="margin-bottom: 0.5rem;">OTSD Support</h3>
+                    <p class="text-sm text-muted">Specialized support for owner-trained service dogs</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Glass Morphism Section -->
+    <section style="
+        padding: 4rem 0;
+        background: linear-gradient(135deg, var(--primary-light), var(--secondary-light));
+        position: relative;
+    ">
+        <div class="container">
+            <div style="
+                background: rgba(255, 255, 255, 0.7);
+                backdrop-filter: blur(16px);
+                -webkit-backdrop-filter: blur(16px);
+                border: 1px solid rgba(255, 255, 255, 0.3);
+                border-radius: 1.5rem;
+                padding: 3rem;
+                max-width: 800px;
+                margin: 0 auto;
+            ">
+                <h2 class="text-3xl font-bold" style="margin-bottom: 1rem;">Glass Morphism</h2>
+                <p class="text-lg" style="margin-bottom: 2rem;">
+                    This card demonstrates the glass morphism effect with backdrop blur and semi-transparent background.
+                    Perfect for overlay elements and premium UI components.
+                </p>
+                <button class="btn btn--primary btn--lg">
+                    Explore More
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer CTA -->
+    <section style="padding: 4rem 0; background: var(--clay-dark); color: var(--clay-white);">
+        <div class="container" style="text-align: center;">
+            <h2 class="text-3xl font-bold" style="margin-bottom: 1rem; color: var(--clay-white);">
+                Ready to Get Started?
+            </h2>
+            <p class="text-xl" style="margin-bottom: 2rem; color: var(--clay-sand);">
+                Experience the new design system in action
+            </p>
+            <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
+                <a href="/" class="btn btn--cta btn--lg">
+                    View Live Site
+                </a>
+                <a href="./DESIGN_SYSTEM_QUICK_REFERENCE.md" class="btn btn--outline btn--lg" style="border-color: var(--clay-white); color: var(--clay-white);">
+                    Documentation
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // Log design tokens for debugging
+        console.log('🎨 Design System Loaded');
+        console.log('Primary Color:', getComputedStyle(document.documentElement).getPropertyValue('--primary'));
+        console.log('Secondary Color:', getComputedStyle(document.documentElement).getPropertyValue('--secondary'));
+        console.log('Design System Ready! ✅');
+    </script>
+
+    <style>
+        @keyframes aurora-shift {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+    </style>
+
+</body>
+</html>

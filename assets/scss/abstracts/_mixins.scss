@@ -1,0 +1,463 @@
+// =============================================================================
+// CLAYMORPHISM MIXINS - Reusable Clay Effects
+// =============================================================================
+
+// =============================================================================
+// CLAY SURFACE BASE
+// =============================================================================
+@mixin clay-surface {
+    background: var(--surface-raised);
+    border-radius: var(--radius-md);
+    transition: all var(--transition-base);
+}
+
+// =============================================================================
+// CLAY ELEVATION LEVELS
+// =============================================================================
+@mixin clay-elevation($level: 'medium') {
+    @if $level == 'low' {
+        box-shadow: var(--elevation-low);
+    } @else if $level == 'medium' {
+        box-shadow: var(--elevation-medium);
+    } @else if $level == 'high' {
+        box-shadow: var(--elevation-high);
+    } @else if $level == 'modal' {
+        box-shadow: var(--elevation-modal);
+    } @else if $level == 'inset' {
+        box-shadow: var(--elevation-inset);
+    }
+}
+
+// =============================================================================
+// GLASS MORPHISM OVERLAY
+// =============================================================================
+@mixin clay-glass($blur: 'medium') {
+    background: var(--surface-glass);
+    backdrop-filter: var(--clay-blur-#{$blur});
+    -webkit-backdrop-filter: var(--clay-blur-#{$blur});
+    border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+// =============================================================================
+// INTERACTIVE STATES (Hover, Active, Focus)
+// =============================================================================
+@mixin clay-interactive {
+    cursor: pointer;
+    transition: transform var(--transition-base),
+                box-shadow var(--transition-base);
+
+    &:hover {
+        transform: translateY(-2px);
+        box-shadow: var(--elevation-high);
+    }
+
+    &:active {
+        transform: translateY(1px);
+        box-shadow: var(--elevation-low);
+    }
+
+    &:focus-visible {
+        outline: 3px solid var(--primary-light);
+        outline-offset: 2px;
+    }
+
+    &:disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+        transform: none;
+        box-shadow: var(--elevation-low);
+    }
+}
+
+// =============================================================================
+// BUTTON VARIANTS
+// =============================================================================
+@mixin btn-clay-elevated {
+    @include clay-surface;
+    @include clay-elevation('medium');
+    @include clay-interactive;
+
+    padding: var(--space-3) var(--space-6);
+    border-radius: var(--radius-lg);
+    font-weight: var(--font-semibold);
+    border: none;
+    min-height: 44px; // WCAG touch target
+}
+
+@mixin btn-primary {
+    @include btn-clay-elevated;
+    background: var(--clay-gradient-primary);
+    color: var(--text-inverse);
+}
+
+@mixin btn-secondary {
+    @include btn-clay-elevated;
+    background: var(--clay-gradient-secondary);
+    color: var(--text-primary);
+}
+
+@mixin btn-ghost {
+    @include clay-surface;
+    padding: var(--space-3) var(--space-6);
+    border: 2px solid var(--primary);
+    background: transparent;
+    color: var(--primary);
+    border-radius: var(--radius-lg);
+    font-weight: var(--font-semibold);
+    transition: all var(--transition-base);
+    min-height: 44px;
+
+    &:hover {
+        background: var(--primary-50);
+        transform: translateY(-2px);
+    }
+
+    &:active {
+        transform: translateY(0);
+    }
+}
+
+// =============================================================================
+// CARD VARIANTS
+// =============================================================================
+@mixin card-clay {
+    @include clay-surface;
+    @include clay-elevation('medium');
+    padding: var(--space-6);
+
+    &:hover {
+        @include clay-elevation('high');
+        transform: translateY(-4px);
+    }
+}
+
+@mixin card-glass {
+    @include clay-glass('medium');
+    @include clay-elevation('low');
+    padding: var(--space-6);
+    border-radius: var(--radius-lg);
+}
+
+@mixin card-flat {
+    background: var(--surface-raised);
+    border: 1px solid var(--clay-sand);
+    border-radius: var(--radius-md);
+    padding: var(--space-6);
+    transition: all var(--transition-base);
+
+    &:hover {
+        border-color: var(--primary-light);
+        @include clay-elevation('low');
+    }
+}
+
+// =============================================================================
+// FORM ELEMENTS
+// =============================================================================
+@mixin input-clay {
+    @include clay-elevation('inset');
+    background: var(--surface-base);
+    border: 2px solid transparent;
+    border-radius: var(--radius-md);
+    padding: var(--space-3) var(--space-4);
+    font-size: var(--text-base);
+    color: var(--text-primary);
+    transition: all var(--transition-base);
+    min-height: 44px;
+
+    &::placeholder {
+        color: var(--text-muted);
+    }
+
+    &:focus {
+        outline: none;
+        border-color: var(--primary);
+        background: var(--surface-raised);
+        box-shadow: var(--elevation-low);
+    }
+
+    &:disabled {
+        opacity: 0.6;
+        cursor: not-allowed;
+        background: var(--clay-sand);
+    }
+
+    &.error {
+        border-color: var(--error);
+    }
+
+    &.success {
+        border-color: var(--success);
+    }
+}
+
+// =============================================================================
+// GRADIENT BACKGROUNDS
+// =============================================================================
+@mixin gradient-warm {
+    background: var(--clay-gradient-warm);
+}
+
+@mixin gradient-primary {
+    background: var(--clay-gradient-primary);
+}
+
+@mixin gradient-secondary {
+    background: var(--clay-gradient-secondary);
+}
+
+@mixin gradient-aurora {
+    background: var(--clay-gradient-aurora);
+    background-size: 200% 200%;
+    animation: aurora-shift 8s ease infinite;
+}
+
+@keyframes aurora-shift {
+    0%, 100% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+}
+
+// =============================================================================
+// RESPONSIVE TYPOGRAPHY
+// =============================================================================
+@mixin text-display {
+    font-family: var(--font-display);
+    font-weight: var(--font-bold);
+    line-height: var(--leading-tight);
+    letter-spacing: -0.02em;
+}
+
+@mixin text-body {
+    font-family: var(--font-body);
+    font-weight: var(--font-normal);
+    line-height: var(--leading-normal);
+}
+
+@mixin text-small {
+    font-size: var(--text-sm);
+    line-height: var(--leading-snug);
+}
+
+// =============================================================================
+// LAYOUT UTILITIES
+// =============================================================================
+@mixin container {
+    width: 100%;
+    max-width: min(100% - (var(--container-padding) * 2), var(--container-max));
+    margin-inline: auto;
+    padding-inline: var(--container-padding);
+
+    @media (min-width: 640px) {
+        padding-inline: var(--container-padding-md);
+    }
+
+    @media (min-width: 1024px) {
+        padding-inline: var(--container-padding-lg);
+    }
+}
+
+@mixin flex-center {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+@mixin flex-between {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+@mixin grid-auto($min-width: 250px) {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax($min-width, 1fr));
+    gap: var(--gap-md);
+}
+
+// =============================================================================
+// VISUAL EFFECTS
+// =============================================================================
+@mixin blur-overlay {
+    position: relative;
+    overflow: hidden;
+
+    &::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        backdrop-filter: var(--clay-blur-soft);
+        -webkit-backdrop-filter: var(--clay-blur-soft);
+        z-index: -1;
+    }
+}
+
+@mixin shimmer-effect {
+    position: relative;
+    overflow: hidden;
+
+    &::after {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(
+            90deg,
+            transparent,
+            rgba(255, 255, 255, 0.3),
+            transparent
+        );
+        animation: shimmer 2s infinite;
+    }
+}
+
+@keyframes shimmer {
+    0% { left: -100%; }
+    100% { left: 100%; }
+}
+
+// =============================================================================
+// ACCESSIBILITY UTILITIES
+// =============================================================================
+@mixin sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border-width: 0;
+}
+
+@mixin focus-ring {
+    &:focus-visible {
+        outline: 3px solid var(--primary-light);
+        outline-offset: 2px;
+    }
+}
+
+@mixin skip-link {
+    @include sr-only;
+
+    &:focus {
+        position: fixed;
+        top: var(--space-4);
+        left: var(--space-4);
+        z-index: var(--z-tooltip);
+        width: auto;
+        height: auto;
+        padding: var(--space-3) var(--space-6);
+        background: var(--primary);
+        color: var(--text-inverse);
+        border-radius: var(--radius-md);
+        clip: auto;
+        white-space: normal;
+    }
+}
+
+// =============================================================================
+// RESPONSIVE BREAKPOINTS
+// =============================================================================
+@mixin breakpoint($size) {
+    @if $size == 'xs' {
+        @media (min-width: 375px) { @content; }
+    } @else if $size == 'sm' {
+        @media (min-width: 640px) { @content; }
+    } @else if $size == 'md' {
+        @media (min-width: 768px) { @content; }
+    } @else if $size == 'lg' {
+        @media (min-width: 1024px) { @content; }
+    } @else if $size == 'xl' {
+        @media (min-width: 1280px) { @content; }
+    } @else if $size == '2xl' {
+        @media (min-width: 1440px) { @content; }
+    }
+}
+
+// =============================================================================
+// ANIMATION PRESETS
+// =============================================================================
+@mixin fade-in {
+    animation: fadeIn var(--motion-slow) var(--ease-out);
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@mixin slide-in-left {
+    animation: slideInLeft var(--motion-slow) var(--ease-out);
+}
+
+@keyframes slideInLeft {
+    from {
+        opacity: 0;
+        transform: translateX(-50px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@mixin scale-in {
+    animation: scaleIn var(--motion-base) var(--ease-bounce);
+}
+
+@keyframes scaleIn {
+    from {
+        opacity: 0;
+        transform: scale(0.9);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+// =============================================================================
+// UTILITY: TRUNCATE TEXT
+// =============================================================================
+@mixin truncate($lines: 1) {
+    @if $lines == 1 {
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    } @else {
+        display: -webkit-box;
+        -webkit-line-clamp: $lines;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+    }
+}
+
+// =============================================================================
+// UTILITY: ASPECT RATIO
+// =============================================================================
+@mixin aspect-ratio($width, $height) {
+    aspect-ratio: #{$width} / #{$height};
+
+    @supports not (aspect-ratio: 1) {
+        &::before {
+            content: '';
+            float: left;
+            padding-top: calc(#{$height} / #{$width} * 100%);
+        }
+
+        &::after {
+            content: '';
+            display: block;
+            clear: both;
+        }
+    }
+}

@@ -1,53 +1,295 @@
+// =============================================================================
+// DESIGN TOKENS - Agency-Grade Claymorphism System
+// =============================================================================
+
 :root {
-    /* Renk Paleti */
-    --green-900: #1F3D2B;
-    --green-800: #234E41;
-    --gold-500: #E5B301;
-    --cream: #F6F2E7;
+    // =========================================================================
+    // BASE PALETTE - Warm Earth Tones with Vibrant Accents
+    // =========================================================================
+
+    // Clay Base Colors
+    --clay-white: #FEFEFE;
+    --clay-cream: #FAF7F2;
+    --clay-sand: #E8DFD3;
+    --clay-earth: #C4B5A0;
+    --clay-brown: #8B7355;
+    --clay-dark: #3A352E;
+
+    // =========================================================================
+    // SEMANTIC COLOR ROLES
+    // =========================================================================
+
+    // Primary - Sage Green (Trust/Growth)
+    --primary: #7C9885;
+    --primary-light: #A3BFB0;
+    --primary-dark: #5A7862;
+    --primary-50: rgba(124, 152, 133, 0.05);
+    --primary-100: rgba(124, 152, 133, 0.1);
+
+    // Secondary - Warm Gold (Energy/Premium)
+    --secondary: #E4A853;
+    --secondary-light: #F0C878;
+    --secondary-dark: #C48A2F;
+    --secondary-50: rgba(228, 168, 83, 0.05);
+    --secondary-100: rgba(228, 168, 83, 0.1);
+
+    // Surface Colors
+    --surface-base: var(--clay-cream);
+    --surface-raised: var(--clay-white);
+    --surface-sunken: var(--clay-sand);
+    --surface-overlay: rgba(250, 247, 242, 0.85);
+    --surface-glass: rgba(255, 255, 255, 0.7);
+
+    // Text Colors
+    --text-primary: var(--clay-dark);
+    --text-secondary: var(--clay-brown);
+    --text-muted: var(--clay-earth);
+    --text-inverse: var(--clay-white);
+
+    // State Colors
+    --success: #6B9F7F;
+    --success-light: #8FBF9F;
+    --warning: #E4A853;
+    --warning-light: #F0C878;
+    --error: #D66853;
+    --error-light: #E5937A;
+    --info: #6B8CAE;
+    --info-light: #8FA9C4;
+
+    // =========================================================================
+    // ELEVATION SYSTEM - Layered Clay Shadows
+    // =========================================================================
+
+    // Subtle Elevation (Low)
+    --elevation-low:
+        inset 0 2px 4px rgba(58, 53, 46, 0.06),
+        0 4px 6px rgba(58, 53, 46, 0.08);
+
+    // Standard Elevation (Medium)
+    --elevation-medium:
+        inset 0 2px 8px rgba(58, 53, 46, 0.08),
+        0 8px 16px rgba(58, 53, 46, 0.12),
+        0 2px 4px rgba(58, 53, 46, 0.06);
+
+    // Prominent Elevation (High)
+    --elevation-high:
+        inset 0 4px 12px rgba(58, 53, 46, 0.1),
+        0 16px 32px rgba(58, 53, 46, 0.15),
+        0 4px 8px rgba(58, 53, 46, 0.08);
+
+    // Extra High Elevation (Modals)
+    --elevation-modal:
+        inset 0 4px 16px rgba(58, 53, 46, 0.12),
+        0 24px 48px rgba(58, 53, 46, 0.2),
+        0 8px 16px rgba(58, 53, 46, 0.1);
+
+    // Inset/Sunken (Inputs)
+    --elevation-inset:
+        inset 0 2px 8px rgba(58, 53, 46, 0.12),
+        inset 0 -1px 2px rgba(255, 255, 255, 0.5);
+
+    // =========================================================================
+    // CLAY-SPECIFIC EFFECTS
+    // =========================================================================
+
+    // Blur Levels (for Glassmorphism)
+    --clay-blur-soft: blur(8px);
+    --clay-blur-medium: blur(16px);
+    --clay-blur-heavy: blur(24px);
+
+    // Gradients
+    --clay-gradient-warm: linear-gradient(135deg, var(--clay-cream) 0%, var(--clay-sand) 100%);
+    --clay-gradient-cool: linear-gradient(135deg, #F5F7FA 0%, #E9EEF3 100%);
+    --clay-gradient-primary: linear-gradient(135deg, var(--primary-light) 0%, var(--primary) 100%);
+    --clay-gradient-secondary: linear-gradient(135deg, var(--secondary-light) 0%, var(--secondary) 100%);
+    --clay-gradient-aurora: linear-gradient(135deg,
+        var(--primary-50) 0%,
+        var(--secondary-50) 50%,
+        var(--primary-50) 100%);
+
+    // =========================================================================
+    // TYPOGRAPHY SCALE - Fluid & Responsive
+    // =========================================================================
+
+    // Font Families
+    --font-display: 'Bricolage Grotesque', 'Poppins', system-ui, sans-serif;
+    --font-body: system-ui, -apple-system, 'Inter', sans-serif;
+    --font-mono: 'JetBrains Mono', 'Courier New', monospace;
+
+    // Font Sizes (Fluid with clamp)
+    --text-xs: clamp(0.75rem, 0.7rem + 0.25vw, 0.875rem);      // 12-14px
+    --text-sm: clamp(0.875rem, 0.8rem + 0.375vw, 1rem);        // 14-16px
+    --text-base: clamp(1rem, 0.9rem + 0.5vw, 1.125rem);        // 16-18px
+    --text-lg: clamp(1.125rem, 1rem + 0.625vw, 1.25rem);       // 18-20px
+    --text-xl: clamp(1.25rem, 1.1rem + 0.75vw, 1.5rem);        // 20-24px
+    --text-2xl: clamp(1.5rem, 1.25rem + 1.25vw, 2rem);         // 24-32px
+    --text-3xl: clamp(2rem, 1.5rem + 2.5vw, 3rem);             // 32-48px
+    --text-4xl: clamp(2.5rem, 1.75rem + 3.75vw, 4rem);         // 40-64px
+
+    // Line Heights
+    --leading-tight: 1.2;
+    --leading-snug: 1.375;
+    --leading-normal: 1.6;
+    --leading-relaxed: 1.75;
+
+    // Font Weights
+    --font-light: 300;
+    --font-normal: 400;
+    --font-medium: 500;
+    --font-semibold: 600;
+    --font-bold: 700;
+
+    // =========================================================================
+    // SPACING SCALE - 4/8px Base System
+    // =========================================================================
+
+    --space-px: 1px;
+    --space-0: 0;
+    --space-1: 0.25rem;   // 4px
+    --space-2: 0.5rem;    // 8px
+    --space-3: 0.75rem;   // 12px
+    --space-4: 1rem;      // 16px
+    --space-5: 1.25rem;   // 20px
+    --space-6: 1.5rem;    // 24px
+    --space-8: 2rem;      // 32px
+    --space-10: 2.5rem;   // 40px
+    --space-12: 3rem;     // 48px
+    --space-16: 4rem;     // 64px
+    --space-20: 5rem;     // 80px
+    --space-24: 6rem;     // 96px
+    --space-32: 8rem;     // 128px
+
+    // =========================================================================
+    // BORDER RADIUS - Soft Clay Curves
+    // =========================================================================
+
+    --radius-sm: 0.375rem;  // 6px - subtle rounding
+    --radius-md: 0.75rem;   // 12px - standard cards
+    --radius-lg: 1rem;      // 16px - buttons, prominent elements
+    --radius-xl: 1.5rem;    // 24px - hero elements
+    --radius-2xl: 2rem;     // 32px - pills, badges
+    --radius-full: 9999px;  // circles, pills
+
+    // =========================================================================
+    // MOTION & TRANSITIONS
+    // =========================================================================
+
+    // Durations
+    --motion-instant: 100ms;
+    --motion-fast: 200ms;
+    --motion-base: 300ms;
+    --motion-slow: 500ms;
+    --motion-slower: 800ms;
+
+    // Easing Functions
+    --ease-in: cubic-bezier(0.4, 0, 1, 1);
+    --ease-out: cubic-bezier(0, 0, 0.2, 1);
+    --ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
+    --ease-bounce: cubic-bezier(0.68, -0.55, 0.265, 1.55);
+
+    // Combined Transition Presets
+    --transition-base: var(--motion-base) var(--ease-out);
+    --transition-fast: var(--motion-fast) var(--ease-out);
+    --transition-slow: var(--motion-slow) var(--ease-in-out);
+
+    // =========================================================================
+    // LAYOUT & GRID
+    // =========================================================================
+
+    // Breakpoints
+    --screen-xs: 375px;
+    --screen-sm: 640px;
+    --screen-md: 768px;
+    --screen-lg: 1024px;
+    --screen-xl: 1280px;
+    --screen-2xl: 1440px;
+
+    // Container
+    --container-max: 1440px;
+    --container-padding: var(--space-4);
+    --container-padding-md: var(--space-6);
+    --container-padding-lg: var(--space-8);
+
+    // Grid Gaps
+    --gap-xs: var(--space-2);
+    --gap-sm: var(--space-4);
+    --gap-md: var(--space-6);
+    --gap-lg: var(--space-8);
+    --gap-xl: var(--space-12);
+
+    // =========================================================================
+    // Z-INDEX SCALE
+    // =========================================================================
+
+    --z-base: 0;
+    --z-dropdown: 100;
+    --z-sticky: 200;
+    --z-fixed: 300;
+    --z-modal-backdrop: 400;
+    --z-modal: 500;
+    --z-popover: 600;
+    --z-tooltip: 700;
+
+    // =========================================================================
+    // LEGACY COMPATIBILITY (for gradual migration)
+    // =========================================================================
+
+    // Old variable mappings
+    --pc-bg: var(--surface-base);
+    --pc-surface: var(--surface-raised);
+    --pc-surface-2: var(--clay-cream);
+    --pc-text: var(--text-primary);
+    --pc-muted: var(--text-muted);
+    --pc-primary: var(--primary);
+    --pc-accent: var(--secondary);
+    --pc-success: var(--success);
+    --pc-radius: var(--radius-md);
+    --pc-radius-lg: var(--radius-xl);
+    --pc-shadow: var(--elevation-medium);
+    --pc-container: var(--container-max);
+    --pc-gap: var(--gap-md);
+    --pc-h1: var(--text-4xl);
+    --pc-h2: var(--text-3xl);
+    --pc-h3: var(--text-2xl);
+
+    // Old color variables
+    --green-900: var(--primary-dark);
+    --green-800: var(--primary);
+    --green-100: var(--primary-50);
+    --gold-500: var(--secondary);
+    --cream: var(--clay-cream);
+    --cream-50: var(--clay-white);
     --cream-100: #fffdf7;
     --cream-200: #fff7e6;
     --cream-300: #ffe9c2;
-    --accent-500: #FF8A00;
-    --text: #2C2C2C;
-    --white: #FFFFFF;
+    --accent-500: var(--secondary-dark);
+    --text: var(--text-primary);
+    --white: var(--clay-white);
 
-    /* Design Tokens */
-    --pc-bg: #F3EFD9;
-    --pc-surface: #FFFFFF;
-    --pc-surface-2: #FEFAEC;
-    --pc-text: #1E1E1E;
-    --pc-muted: #6E6E6E;
-    --pc-primary: #1F3D2B;
-    --pc-accent: #E5B800;
-    --pc-success: #16A34A;
+    --transition: var(--transition-base);
+    --shadow: var(--elevation-medium);
+    --below-hero-bg: var(--surface-base);
+}
 
-    --pc-radius: 16px;
-    --pc-radius-lg: 22px;
-    --pc-shadow: 0 10px 30px rgba(0, 0, 0, .08);
+// =============================================================================
+// REDUCED MOTION PREFERENCE
+// =============================================================================
 
-    --pc-container: 1120px;
-    --pc-gap: clamp(12px, 1.6vw, 24px);
+@media (prefers-reduced-motion: reduce) {
+    :root {
+        --motion-instant: 0ms;
+        --motion-fast: 0ms;
+        --motion-base: 1ms;
+        --motion-slow: 1ms;
+        --motion-slower: 1ms;
+    }
 
-    --pc-h1: clamp(28px, 3.5vw, 44px);
-    --pc-h2: clamp(22px, 2.4vw, 32px);
-    --pc-h3: clamp(18px, 1.8vw, 24px);
-
-    /* === EKLENEN/DÜZELTİLEN DEĞİŞKENLER === */
-    --transition: all 0.3s ease;
-    /* Tanımsız --transition değişkeni eklendi */
-    --shadow: var(--pc-shadow);
-    /* --shadow için --pc-shadow'a referans verildi */
-    --cream-100: #fdf6ed;
-    /* Fallback değerinden yeni değişken oluşturuldu */
-    --cream-300: #f5e7d2;
-    /* Fallback değerinden yeni değişken oluşturuldu */
-    --green-100: #eaf6ea;
-    /* Fallback değerinden yeni değişken oluşturuldu */
-    --below-hero-bg: var(--cream);
-
-    /* Footer tokens used by layout/_footer.scss */
-    --cream-50: #faf7f1;
-    /* ensure gold/green keys referenced in footer exist */
-    --gold-500: #E5B301;
-    --green-900: #1F3D2B;
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
 }

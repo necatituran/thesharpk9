@@ -1,53 +1,432 @@
-﻿.btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  border-radius: 999px;
-  padding: .7rem 1rem;
-  font-weight: 700;
-  line-height: 1;
-  text-decoration: none;
-  transition: var(--transition);
-  cursor: pointer;
-  border: none;
-  text-align: center;
-  box-shadow: 0 10px 24px rgba(0, 0, 0, .12);
-  gap: 0.5rem;
+// =============================================================================
+// BUTTONS - Claymorphism Button System
+// =============================================================================
 
-  &:focus {
-    outline: 2px solid rgba(255, 255, 255, 0.45);
-    outline-offset: 3px;
-  }
+// =============================================================================
+// BASE BUTTON
+// =============================================================================
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-2);
+    padding: var(--space-3) var(--space-6);
+    font-family: var(--font-body);
+    font-size: var(--text-base);
+    font-weight: var(--font-semibold);
+    line-height: 1;
+    text-align: center;
+    text-decoration: none;
+    white-space: nowrap;
+    border: none;
+    border-radius: var(--radius-lg);
+    cursor: pointer;
+    transition: all var(--transition-base);
+    min-height: 44px; // WCAG touch target
+    user-select: none;
+
+    // Focus State
+    &:focus-visible {
+        outline: 3px solid var(--primary-light);
+        outline-offset: 2px;
+    }
+
+    // Disabled State
+    &:disabled,
+    &.disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+        pointer-events: none;
+    }
+
+    // Loading State
+    &.loading {
+        position: relative;
+        color: transparent;
+        pointer-events: none;
+
+        &::after {
+            content: '';
+            position: absolute;
+            width: 16px;
+            height: 16px;
+            top: 50%;
+            left: 50%;
+            margin-left: -8px;
+            margin-top: -8px;
+            border: 2px solid currentColor;
+            border-radius: 50%;
+            border-top-color: transparent;
+            animation: spin 0.6s linear infinite;
+        }
+    }
 }
 
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+// =============================================================================
+// PRIMARY BUTTON (Elevated Clay with Primary Gradient)
+// =============================================================================
 .btn--primary {
-  background: linear-gradient(135deg, var(--gold-500), var(--gold-500), var(--gold-500));
-  background-size: 200% 200%;
-  color: var(--green-900);
-  box-shadow: 0 8px 25px rgba(229, 179, 1, 0.4);
-  border: 2px solid var(--gold-500);
+    background: var(--clay-gradient-primary);
+    color: var(--text-inverse);
+    box-shadow: var(--elevation-medium);
 
-  &:hover {
-    background: linear-gradient(135deg, var(--gold-500), var(--gold-500), var(--gold-500));
-    background-size: 200% 200%;
-    animation: gradientShift 2s ease infinite;
-    transform: translateY(-3px);
-    box-shadow: 0 12px 30px rgba(229, 179, 1, 0.6);
-  }
+    &:hover:not(:disabled) {
+        transform: translateY(-2px);
+        box-shadow: var(--elevation-high);
+    }
 
-  &:active {
-    transform: translateY(-1px);
-    box-shadow: 0 8px 20px rgba(229, 179, 1, 0.4);
-  }
+    &:active:not(:disabled) {
+        transform: translateY(1px);
+        box-shadow: var(--elevation-low);
+    }
 }
 
-.btn--ghost {
-  background: transparent;
-  color: #fff;
-  border: 1px solid rgba(255, 255, 255, .55);
+// =============================================================================
+// SECONDARY BUTTON (Elevated Clay with Secondary Gradient)
+// =============================================================================
+.btn--secondary {
+    background: var(--clay-gradient-secondary);
+    color: var(--text-primary);
+    box-shadow: var(--elevation-medium);
 
-  &:hover {
-    background: rgba(255, 255, 255, .18);
-    transform: translateY(-1px);
-  }
+    &:hover:not(:disabled) {
+        transform: translateY(-2px);
+        box-shadow: var(--elevation-high);
+    }
+
+    &:active:not(:disabled) {
+        transform: translateY(1px);
+        box-shadow: var(--elevation-low);
+    }
+}
+
+// =============================================================================
+// GHOST BUTTON (Transparent with Border)
+// =============================================================================
+.btn--ghost {
+    background: transparent;
+    border: 2px solid var(--primary);
+    color: var(--primary);
+
+    &:hover:not(:disabled) {
+        background: var(--primary-50);
+        transform: translateY(-2px);
+    }
+
+    &:active:not(:disabled) {
+        transform: translateY(0);
+    }
+}
+
+// =============================================================================
+// OUTLINE BUTTON (Clay Surface with Border)
+// =============================================================================
+.btn--outline {
+    background: var(--surface-raised);
+    border-radius: var(--radius-md);
+    box-shadow: var(--elevation-low);
+    border: 2px solid var(--primary);
+    color: var(--primary);
+
+    &:hover:not(:disabled) {
+        background: var(--primary-50);
+        transform: translateY(-2px);
+        box-shadow: var(--elevation-medium);
+    }
+
+    &:active:not(:disabled) {
+        transform: translateY(0);
+    }
+}
+
+// =============================================================================
+// TEXT BUTTON (Minimal)
+// =============================================================================
+.btn--text {
+    background: transparent;
+    color: var(--primary);
+    padding: var(--space-2) var(--space-4);
+    min-height: auto;
+
+    &:hover:not(:disabled) {
+        background: var(--primary-50);
+        color: var(--primary-dark);
+    }
+
+    &:active:not(:disabled) {
+        background: var(--primary-100);
+    }
+}
+
+// =============================================================================
+// LINK BUTTON (Styled like a link)
+// =============================================================================
+.btn--link {
+    background: transparent;
+    color: var(--primary);
+    padding: 0;
+    min-height: auto;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+
+    &:hover:not(:disabled) {
+        color: var(--primary-dark);
+        text-decoration-thickness: 2px;
+    }
+}
+
+// =============================================================================
+// SUCCESS BUTTON
+// =============================================================================
+.btn--success {
+    background: linear-gradient(135deg, var(--success-light), var(--success));
+    color: var(--text-inverse);
+    box-shadow: var(--elevation-medium);
+
+    &:hover:not(:disabled) {
+        transform: translateY(-2px);
+        box-shadow: var(--elevation-high);
+    }
+}
+
+// =============================================================================
+// WARNING BUTTON
+// =============================================================================
+.btn--warning {
+    background: linear-gradient(135deg, var(--warning-light), var(--warning));
+    color: var(--text-primary);
+    box-shadow: var(--elevation-medium);
+
+    &:hover:not(:disabled) {
+        transform: translateY(-2px);
+        box-shadow: var(--elevation-high);
+    }
+}
+
+// =============================================================================
+// ERROR/DANGER BUTTON
+// =============================================================================
+.btn--error,
+.btn--danger {
+    background: linear-gradient(135deg, var(--error-light), var(--error));
+    color: var(--text-inverse);
+    box-shadow: var(--elevation-medium);
+
+    &:hover:not(:disabled) {
+        transform: translateY(-2px);
+        box-shadow: var(--elevation-high);
+    }
+}
+
+// =============================================================================
+// SIZE VARIANTS
+// =============================================================================
+.btn--xs {
+    padding: var(--space-2) var(--space-4);
+    font-size: var(--text-xs);
+    min-height: 32px;
+}
+
+.btn--sm {
+    padding: var(--space-2) var(--space-5);
+    font-size: var(--text-sm);
+    min-height: 36px;
+}
+
+.btn--lg {
+    padding: var(--space-4) var(--space-8);
+    font-size: var(--text-lg);
+    min-height: 52px;
+}
+
+.btn--xl {
+    padding: var(--space-5) var(--space-10);
+    font-size: var(--text-xl);
+    min-height: 60px;
+}
+
+// =============================================================================
+// SHAPE VARIANTS
+// =============================================================================
+.btn--pill {
+    border-radius: var(--radius-full);
+}
+
+.btn--square {
+    border-radius: 0;
+}
+
+.btn--rounded {
+    border-radius: var(--radius-sm);
+}
+
+// =============================================================================
+// BLOCK BUTTON (Full Width)
+// =============================================================================
+.btn--block {
+    display: flex;
+    width: 100%;
+}
+
+// =============================================================================
+// ICON BUTTON (Square)
+// =============================================================================
+.btn--icon {
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border-radius: var(--radius-md);
+
+    &.btn--icon-sm {
+        width: 36px;
+        height: 36px;
+    }
+
+    &.btn--icon-lg {
+        width: 52px;
+        height: 52px;
+    }
+
+    &.btn--icon-round {
+        border-radius: var(--radius-full);
+    }
+}
+
+// =============================================================================
+// BUTTON GROUP
+// =============================================================================
+.btn-group {
+    display: inline-flex;
+    gap: var(--space-2);
+
+    &--attached {
+        gap: 0;
+
+        .btn {
+            border-radius: 0;
+
+            &:first-child {
+                border-top-left-radius: var(--radius-lg);
+                border-bottom-left-radius: var(--radius-lg);
+            }
+
+            &:last-child {
+                border-top-right-radius: var(--radius-lg);
+                border-bottom-right-radius: var(--radius-lg);
+            }
+        }
+    }
+
+    &--vertical {
+        flex-direction: column;
+
+        &.btn-group--attached .btn {
+            &:first-child {
+                border-radius: 0;
+                border-top-left-radius: var(--radius-lg);
+                border-top-right-radius: var(--radius-lg);
+                border-bottom-left-radius: 0;
+            }
+
+            &:last-child {
+                border-radius: 0;
+                border-bottom-left-radius: var(--radius-lg);
+                border-bottom-right-radius: var(--radius-lg);
+                border-top-right-radius: 0;
+            }
+        }
+    }
+}
+
+// =============================================================================
+// FLOATING ACTION BUTTON (FAB)
+// =============================================================================
+.fab {
+    position: fixed;
+    bottom: var(--space-8);
+    right: var(--space-8);
+    width: 56px;
+    height: 56px;
+    padding: 0;
+    border-radius: var(--radius-full);
+    background: var(--clay-gradient-primary);
+    color: var(--text-inverse);
+    box-shadow: var(--elevation-high);
+    z-index: var(--z-fixed);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: none;
+    cursor: pointer;
+    transition: all var(--transition-base);
+
+    &:hover:not(:disabled) {
+        transform: translateY(-4px) scale(1.05);
+        box-shadow: var(--elevation-modal);
+    }
+
+    &:active:not(:disabled) {
+        transform: translateY(-2px) scale(1);
+    }
+}
+
+// =============================================================================
+// CTA BUTTON WITH ANIMATION
+// =============================================================================
+.btn--cta {
+    background: var(--clay-gradient-primary);
+    color: var(--text-inverse);
+    box-shadow: var(--elevation-medium);
+    position: relative;
+    overflow: hidden;
+
+    &::before {
+        content: '';
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        width: 0;
+        height: 0;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.3);
+        transform: translate(-50%, -50%);
+        transition: width 0.6s, height 0.6s;
+    }
+
+    &:hover::before {
+        width: 300px;
+        height: 300px;
+    }
+
+    // Pulse animation
+    &.btn--pulse {
+        animation: pulse-ring 2s ease-out infinite;
+    }
+}
+
+@keyframes pulse-ring {
+    0% {
+        box-shadow: 0 0 0 0 var(--primary-light);
+    }
+    70% {
+        box-shadow: 0 0 0 10px rgba(124, 152, 133, 0);
+    }
+    100% {
+        box-shadow: 0 0 0 0 rgba(124, 152, 133, 0);
+    }
+}
+
+// =============================================================================
+// LEGACY COMPATIBILITY - Preserve old button styles that may be in use
+// =============================================================================
+
+// Old .btn defaults to primary now
+.button,
+.wp-block-button__link {
+    @extend .btn;
+    @extend .btn--primary;
 }

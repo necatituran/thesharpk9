@@ -1,5 +1,6 @@
 ﻿/* abstracts */
 @use 'abstracts/variables' as *;
+@use 'abstracts/mixins' as *;
 
 /* base */
 @use 'base/reset' as *;
@@ -21,6 +22,7 @@
 @use 'components/buttons' as *;
 @use 'components/buttons-3d' as *;
 @use 'components/cards' as *;
+@use 'components/service-cards' as *;
 @use 'components/forms' as *;
 @use 'components/utilities' as *;
 

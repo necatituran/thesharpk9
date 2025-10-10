@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>3D Claymorphism Service Cards - Demo</title>
+    <link rel="stylesheet" href="./assets/css/main.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        body {
+            padding: 2rem 0;
+        }
+        .demo-section {
+            margin-bottom: 6rem;
+        }
+        .demo-title {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Hero Section -->
+    <section style="
+        padding: 4rem 0;
+        background: linear-gradient(135deg, rgba(124, 152, 133, 0.05) 0%, rgba(228, 168, 83, 0.05) 100%);
+    ">
+        <div class="container">
+            <div style="text-align: center; max-width: 800px; margin: 0 auto;">
+                <h1 class="text-4xl font-bold" style="margin-bottom: 1rem;">
+                    3D Claymorphism Service Cards
+                </h1>
+                <p class="text-xl text-secondary" style="margin-bottom: 2rem;">
+                    Beautiful, interactive service cards with depth, elevation, and smooth animations.
+                    Hover over the cards to see the 3D effect in action.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Service Cards - 4 Column Layout -->
+    <section class="demo-section" style="padding: 4rem 0;">
+        <div class="container">
+            <h2 class="demo-title text-3xl font-bold">Our Services</h2>
+
+            <div class="service-cards service-cards--4">
+
+                <!-- Pet Sitting Card -->
+                <a href="#" class="service-card service-card--primary">
+                    <span class="service-card__badge service-card__badge--popular">Popular</span>
+                    <div class="service-card__content">
+                        <div class="service-card__icon">
+                            🐕
+                        </div>
+                        <h3 class="service-card__title">Pet Sitting</h3>
+                        <p class="service-card__description">
+                            Professional in-home pet care with our signature anti-neglect approach. Your pets stay comfortable in their own environment.
+                        </p>
+                        <ul class="service-card__features">
+                            <li class="service-card__feature">Daily visits or overnight</li>
+                            <li class="service-card__feature">Photo updates</li>
+                            <li class="service-card__feature">Medication administration</li>
+                        </ul>
+                    </div>
+                    <div class="service-card__learn-more">
+                        Learn More
+                    </div>
+                </a>
+
+                <!-- Dog Training Card -->
+                <a href="#" class="service-card service-card--secondary">
+                    <span class="service-card__badge service-card__badge--featured">Featured</span>
+                    <div class="service-card__content">
+                        <div class="service-card__icon">
+                            🎓
+                        </div>
+                        <h3 class="service-card__title">Dog Training</h3>
+                        <p class="service-card__description">
+                            Expert training programs from puppy basics to advanced skills. We specialize in positive reinforcement methods.
+                        </p>
+                        <ul class="service-card__features">
+                            <li class="service-card__feature">Puppy socialization</li>
+                            <li class="service-card__feature">Obedience training</li>
+                            <li class="service-card__feature">Behavioral solutions</li>
+                        </ul>
+                    </div>
+                    <div class="service-card__learn-more">
+                        Learn More
+                    </div>
+                </a>
+
+                <!-- Livestock Care Card -->
+                <a href="#" class="service-card service-card--accent">
+                    <div class="service-card__content">
+                        <div class="service-card__icon">
+                            🐎
+                        </div>
+                        <h3 class="service-card__title">Livestock Care</h3>
+                        <p class="service-card__description">
+                            Comprehensive care for horses, poultry, and farm animals. Experienced with all types of livestock management.
+                        </p>
+                        <ul class="service-card__features">
+                            <li class="service-card__feature">Horse care & riding</li>
+                            <li class="service-card__feature">Poultry management</li>
+                            <li class="service-card__feature">General farm care</li>
+                        </ul>
+                    </div>
+                    <div class="service-card__learn-more">
+                        Learn More
+                    </div>
+                </a>
+
+                <!-- OTSD Support Card -->
+                <a href="#" class="service-card service-card--primary">
+                    <span class="service-card__badge service-card__badge--new">New</span>
+                    <div class="service-card__content">
+                        <div class="service-card__icon">
+                            🦮
+                        </div>
+                        <h3 class="service-card__title">OTSD Support</h3>
+                        <p class="service-card__description">
+                            Specialized support for owner-trained service dogs. ADA compliance training and public access preparation.
+                        </p>
+                        <ul class="service-card__features">
+                            <li class="service-card__feature">Handler training</li>
+                            <li class="service-card__feature">Public access test prep</li>
+                            <li class="service-card__feature">Hospital support</li>
+                        </ul>
+                    </div>
+                    <div class="service-card__learn-more">
+                        Learn More
+                    </div>
+                </a>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- 3 Column Layout -->
+    <section class="demo-section" style="padding: 4rem 0; background: var(--surface-base);">
+        <div class="container">
+            <h2 class="demo-title text-3xl font-bold">Three Column Layout</h2>
+
+            <div class="service-cards service-cards--3">
+
+                <a href="#" class="service-card service-card--primary">
+                    <div class="service-card__content">
+                        <div class="service-card__icon">
+                            🏠
+                        </div>
+                        <h3 class="service-card__title">Home Visits</h3>
+                        <p class="service-card__description">
+                            Regular check-ins for your pets while you're away. Feeding, playtime, and lots of love.
+                        </p>
+                    </div>
+                    <div class="service-card__learn-more">
+                        Learn More
+                    </div>
+                </a>
+
+                <a href="#" class="service-card service-card--secondary">
+                    <div class="service-card__content">
+                        <div class="service-card__icon">
+                            🌙
+                        </div>
+                        <h3 class="service-card__title">Overnight Care</h3>
+                        <p class="service-card__description">
+                            24/7 supervision in your home. Your pets maintain their routine with constant companionship.
+                        </p>
+                    </div>
+                    <div class="service-card__learn-more">
+                        Learn More
+                    </div>
+                </a>
+
+                <a href="#" class="service-card service-card--accent">
+                    <div class="service-card__content">
+                        <div class="service-card__icon">
+                            💊
+                        </div>
+                        <h3 class="service-card__title">Medical Care</h3>
+                        <p class="service-card__description">
+                            Medication administration, wound care, and special needs support for senior or ill pets.
+                        </p>
+                    </div>
+                    <div class="service-card__learn-more">
+                        Learn More
+                    </div>
+                </a>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Compact Variant -->
+    <section class="demo-section" style="padding: 4rem 0;">
+        <div class="container">
+            <h2 class="demo-title text-3xl font-bold">Compact Cards (4 Column)</h2>
+
+            <div class="service-cards service-cards--4">
+
+                <a href="#" class="service-card service-card--compact service-card--primary">
+                    <div class="service-card__content">
+                        <div class="service-card__icon">🐈</div>
+                        <h3 class="service-card__title">Cat Care</h3>
+                        <p class="service-card__description">
+                            Specialized feline care and attention.
+                        </p>
+                    </div>
+                    <div class="service-card__learn-more">Learn More</div>
+                </a>
+
+                <a href="#" class="service-card service-card--compact service-card--secondary">
+                    <div class="service-card__content">
+                        <div class="service-card__icon">🐰</div>
+                        <h3 class="service-card__title">Small Pets</h3>
+                        <p class="service-card__description">
+                            Care for rabbits, guinea pigs, and more.
+                        </p>
+                    </div>
+                    <div class="service-card__learn-more">Learn More</div>
+                </a>
+
+                <a href="#" class="service-card service-card--compact service-card--accent">
+                    <div class="service-card__content">
+                        <div class="service-card__icon">🦎</div>
+                        <h3 class="service-card__title">Exotic Pets</h3>
+                        <p class="service-card__description">
+                            Reptiles, birds, and unique companions.
+                        </p>
+                    </div>
+                    <div class="service-card__learn-more">Learn More</div>
+                </a>
+
+                <a href="#" class="service-card service-card--compact service-card--primary">
+                    <div class="service-card__content">
+                        <div class="service-card__icon">🐕‍🦺</div>
+                        <h3 class="service-card__title">Special Needs</h3>
+                        <p class="service-card__description">
+                            Expert care for pets with special requirements.
+                        </p>
+                    </div>
+                    <div class="service-card__learn-more">Learn More</div>
+                </a>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Card -->
+    <section class="demo-section" style="padding: 4rem 0; background: var(--surface-base);">
+        <div class="container">
+            <h2 class="demo-title text-3xl font-bold">Featured Service (Spans 2 Columns)</h2>
+
+            <div class="service-cards service-cards--3">
+
+                <a href="#" class="service-card service-card--featured service-card--primary">
+                    <span class="service-card__badge service-card__badge--featured">Most Popular</span>
+                    <div class="service-card__content">
+                        <div class="service-card__icon">
+                            ⭐
+                        </div>
+                        <h3 class="service-card__title">Complete Pet Care Package</h3>
+                        <p class="service-card__description">
+                            Our most comprehensive service package includes daily visits, training sessions, grooming coordination, and 24/7 emergency support. Perfect for busy pet parents who want the absolute best for their furry family members.
+                        </p>
+                        <ul class="service-card__features">
+                            <li class="service-card__feature">Daily home visits (2x per day)</li>
+                            <li class="service-card__feature">Weekly training reinforcement</li>
+                            <li class="service-card__feature">Photo & video updates</li>
+                            <li class="service-card__feature">Medication management</li>
+                            <li class="service-card__feature">24/7 emergency line</li>
+                            <li class="service-card__feature">Grooming appointment coordination</li>
+                        </ul>
+                    </div>
+                    <div class="service-card__learn-more">
+                        Get Started Today
+                    </div>
+                </a>
+
+                <a href="#" class="service-card service-card--secondary">
+                    <div class="service-card__content">
+                        <div class="service-card__icon">
+                            🎁
+                        </div>
+                        <h3 class="service-card__title">Gift Certificates</h3>
+                        <p class="service-card__description">
+                            Give the gift of professional pet care. Perfect for new pet owners or busy friends.
+                        </p>
+                    </div>
+                    <div class="service-card__learn-more">Buy Gift Card</div>
+                </a>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Two Column Layout -->
+    <section class="demo-section" style="padding: 4rem 0;">
+        <div class="container">
+            <h2 class="demo-title text-3xl font-bold">Two Column Layout</h2>
+
+            <div class="service-cards service-cards--2">
+
+                <a href="#" class="service-card service-card--primary">
+                    <div class="service-card__content">
+                        <div class="service-card__icon">
+                            📅
+                        </div>
+                        <h3 class="service-card__title">Schedule a Consultation</h3>
+                        <p class="service-card__description">
+                            Meet with our team to discuss your pet's specific needs. We'll create a custom care plan tailored to your requirements and schedule.
+                        </p>
+                        <ul class="service-card__features">
+                            <li class="service-card__feature">Free 30-minute consultation</li>
+                            <li class="service-card__feature">Meet & greet with caretakers</li>
+                            <li class="service-card__feature">Custom care plan creation</li>
+                            <li class="service-card__feature">Home visit included</li>
+                        </ul>
+                    </div>
+                    <div class="service-card__learn-more">
+                        Book Consultation
+                    </div>
+                </a>
+
+                <a href="#" class="service-card service-card--secondary">
+                    <div class="service-card__content">
+                        <div class="service-card__icon">
+                            📞
+                        </div>
+                        <h3 class="service-card__title">Emergency Services</h3>
+                        <p class="service-card__description">
+                            Need immediate pet care? We offer same-day and emergency services for unexpected situations. Available 24/7 for established clients.
+                        </p>
+                        <ul class="service-card__features">
+                            <li class="service-card__feature">24/7 availability</li>
+                            <li class="service-card__feature">Same-day service possible</li>
+                            <li class="service-card__feature">Emergency vet transport</li>
+                            <li class="service-card__feature">Crisis care support</li>
+                        </ul>
+                    </div>
+                    <div class="service-card__learn-more">
+                        Call Now: 240-415-4103
+                    </div>
+                </a>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Interactive Demo -->
+    <section style="padding: 4rem 0; background: var(--clay-dark); color: var(--clay-white);">
+        <div class="container" style="text-align: center;">
+            <h2 class="text-3xl font-bold" style="margin-bottom: 1rem; color: var(--clay-white);">
+                See It In Action
+            </h2>
+            <p class="text-xl" style="margin-bottom: 2rem; color: var(--clay-sand);">
+                Hover over any card to see the 3D claymorphism effect with depth and elevation
+            </p>
+            <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
+                <a href="/" class="btn btn--cta btn--lg">
+                    View Live Site
+                </a>
+                <a href="./design-system-demo.html" class="btn btn--ghost btn--lg" style="border-color: var(--clay-white); color: var(--clay-white);">
+                    Full Design System
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        console.log('🎨 3D Claymorphism Service Cards Demo');
+        console.log('✨ Hover over cards to see the 3D effect!');
+        console.log('📱 Try it on mobile for touch interactions');
+
+        // Log card count
+        const cards = document.querySelectorAll('.service-card');
+        console.log(`📊 ${cards.length} service cards loaded`);
+
+        // Log if CSS loaded correctly
+        const testCard = cards[0];
+        if (testCard) {
+            const styles = window.getComputedStyle(testCard);
+            console.log('✅ Card styles:', {
+                boxShadow: styles.boxShadow ? 'Loaded' : 'Missing',
+                borderRadius: styles.borderRadius,
+                transition: styles.transition
+            });
+        }
+    </script>
+
+</body>
+</html>
