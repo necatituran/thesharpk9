@@ -16,6 +16,7 @@
 @use 'layout/grid' as *;
 @use 'layout/responsive' as *;
 @use 'layout/header' as *;
+@use 'layout/header-spacer' as *;
 @use 'layout/footer' as *;
 
 /* core components */
@@ -63,6 +64,11 @@
 
 /* legacy alias (EN SON, override için) */
 @use 'components/legacy-aliases' as *;
+
+/* sections (dedicated page sections) */
+@use 'sections/bento-grid' as *;
+@use 'sections/process' as *;
+@use 'sections/process-alternatives' as *;
 
 /* pages (sayfa-özel ufak ayarlar) */
 @use 'pages/caretakers-page' as *;

@@ -1,0 +1,459 @@
+// =============================================================================
+// SECTIONS / PROCESS ALTERNATIVES - Two Different Design Options
+// =============================================================================
+
+// =============================================================================
+// OPTION A: NUMBERED TIMELINE - Linear Progress Design
+// =============================================================================
+
+.process-timeline {
+    padding: var(--space-16) 0;
+    background: var(--surface-base);
+    position: relative;
+    overflow: hidden;
+
+    // Subtle background gradient
+    &::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: radial-gradient(
+            ellipse at 50% 50%,
+            var(--primary-50) 0%,
+            transparent 60%
+        );
+        opacity: 0.4;
+        pointer-events: none;
+    }
+
+    .container {
+        position: relative;
+        z-index: 1;
+    }
+}
+
+.timeline {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: var(--space-8);
+    margin-top: var(--space-12);
+    max-width: 1000px;
+    margin-left: auto;
+    margin-right: auto;
+
+    @media (max-width: 768px) {
+        grid-template-columns: 1fr;
+        gap: var(--space-6);
+    }
+}
+
+// Timeline connecting line (SVG)
+.timeline__line {
+    position: absolute;
+    top: 40px;
+    left: 10%;
+    right: 10%;
+    height: 4px;
+    z-index: 0;
+
+    @media (max-width: 768px) {
+        display: none;
+    }
+}
+
+.timeline__line-bg {
+    stroke: var(--clay-sand);
+    stroke-width: 4;
+}
+
+.timeline__line-progress {
+    stroke: var(--primary);
+    stroke-width: 4;
+    stroke-dasharray: 1200;
+    stroke-dashoffset: 1200;
+    animation: lineDrawIn 2s ease-out forwards;
+    animation-delay: 0.5s;
+}
+
+@keyframes lineDrawIn {
+    to {
+        stroke-dashoffset: 0;
+    }
+}
+
+// Timeline step
+.timeline__step {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    opacity: 0;
+    transform: translateY(30px);
+    animation: stepFadeIn 0.6s ease-out forwards;
+
+    &[data-step="1"] { animation-delay: 0.2s; }
+    &[data-step="2"] { animation-delay: 0.4s; }
+    &[data-step="3"] { animation-delay: 0.6s; }
+    &[data-step="4"] { animation-delay: 0.8s; }
+}
+
+@keyframes stepFadeIn {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.timeline__number {
+    width: 80px;
+    height: 80px;
+    border-radius: var(--radius-full);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font-display);
+    font-size: var(--text-2xl);
+    font-weight: var(--font-bold);
+    color: var(--clay-white);
+    margin-bottom: var(--space-4);
+    position: relative;
+
+    // Claymorphic gradient background
+    background: linear-gradient(135deg,
+        var(--primary-light) 0%,
+        var(--primary) 100%
+    );
+
+    // 3D clay effect
+    box-shadow:
+        inset 0 3px 8px rgba(255, 255, 255, 0.5),
+        inset 0 -2px 4px rgba(58, 53, 46, 0.15),
+        0 6px 12px rgba(58, 53, 46, 0.15),
+        0 10px 20px rgba(58, 53, 46, 0.1);
+
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+
+    span {
+        position: relative;
+        z-index: 2;
+    }
+
+    // Shine effect
+    &::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        border-radius: var(--radius-full);
+        background: linear-gradient(
+            to bottom,
+            rgba(255, 255, 255, 0.4) 0%,
+            transparent 60%
+        );
+        pointer-events: none;
+    }
+}
+
+.timeline__content {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+}
+
+.timeline__title {
+    font-family: var(--font-display);
+    font-size: var(--text-xl);
+    font-weight: var(--font-bold);
+    color: var(--text-primary);
+    line-height: var(--leading-tight);
+}
+
+.timeline__description {
+    font-size: var(--text-sm);
+    color: var(--text-secondary);
+    line-height: var(--leading-normal);
+    max-width: 200px;
+    margin: 0 auto;
+}
+
+// Hover effect
+.timeline__step:hover .timeline__number {
+    transform: translateY(-8px) scale(1.1);
+    box-shadow:
+        inset 0 4px 10px rgba(255, 255, 255, 0.6),
+        inset 0 -2px 4px rgba(58, 53, 46, 0.1),
+        0 8px 16px rgba(58, 53, 46, 0.18),
+        0 12px 24px rgba(58, 53, 46, 0.15);
+}
+
+// =============================================================================
+// OPTION B: INTERACTIVE STEP CARDS - Flip/Expand Design
+// =============================================================================
+
+.process-cards {
+    padding: var(--space-16) 0;
+    background: linear-gradient(
+        to bottom,
+        var(--surface-base) 0%,
+        var(--clay-cream) 100%
+    );
+    position: relative;
+}
+
+.step-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: var(--space-6);
+    margin-top: var(--space-12);
+    max-width: 1200px;
+    margin-left: auto;
+    margin-right: auto;
+
+    @media (max-width: 768px) {
+        grid-template-columns: 1fr;
+        gap: var(--space-4);
+    }
+}
+
+.step-card {
+    position: relative;
+    min-height: 320px;
+    border-radius: var(--radius-xl);
+    cursor: pointer;
+    perspective: 1000px;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+
+    // Animation entrance
+    opacity: 0;
+    transform: translateY(40px);
+    animation: cardSlideUp 0.6s ease-out forwards;
+
+    &:nth-child(1) { animation-delay: 0.1s; }
+    &:nth-child(2) { animation-delay: 0.2s; }
+    &:nth-child(3) { animation-delay: 0.3s; }
+    &:nth-child(4) { animation-delay: 0.4s; }
+
+    // Focus state for accessibility
+    &:focus-visible {
+        outline: 3px solid var(--primary);
+        outline-offset: 4px;
+    }
+}
+
+@keyframes cardSlideUp {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+// Front side (default view)
+.step-card__front {
+    position: absolute;
+    inset: 0;
+    padding: var(--space-6);
+    border-radius: var(--radius-xl);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    gap: var(--space-4);
+
+    // Claymorphic styling
+    background: linear-gradient(135deg,
+        rgba(255, 255, 255, 0.95) 0%,
+        rgba(250, 247, 242, 0.9) 100%
+    );
+
+    box-shadow:
+        inset 0 4px 12px rgba(255, 255, 255, 0.8),
+        inset 0 -4px 8px rgba(58, 53, 46, 0.08),
+        0 8px 16px rgba(58, 53, 46, 0.12),
+        0 16px 32px rgba(58, 53, 46, 0.08);
+
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    backface-visibility: hidden;
+}
+
+.step-card__number {
+    width: 100px;
+    height: 100px;
+    border-radius: var(--radius-full);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font-display);
+    font-size: var(--text-4xl);
+    font-weight: var(--font-bold);
+    color: var(--clay-white);
+
+    // Gradient background matching primary
+    background: linear-gradient(135deg,
+        var(--secondary-light) 0%,
+        var(--secondary) 100%
+    );
+
+    // 3D effect
+    box-shadow:
+        inset 0 3px 8px rgba(255, 255, 255, 0.6),
+        inset 0 -2px 4px rgba(228, 168, 83, 0.3),
+        0 8px 16px rgba(58, 53, 46, 0.15),
+        0 12px 24px rgba(228, 168, 83, 0.2);
+
+    // Glossy highlight
+    &::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        border-radius: var(--radius-full);
+        background: linear-gradient(
+            to bottom,
+            rgba(255, 255, 255, 0.5) 0%,
+            transparent 60%
+        );
+        pointer-events: none;
+    }
+}
+
+.step-card__title {
+    font-family: var(--font-display);
+    font-size: var(--text-2xl);
+    font-weight: var(--font-bold);
+    color: var(--text-primary);
+    line-height: var(--leading-tight);
+}
+
+.step-card__hint {
+    font-size: var(--text-sm);
+    color: var(--text-muted);
+    font-style: italic;
+}
+
+// Back side (expanded view)
+.step-card__back {
+    position: absolute;
+    inset: 0;
+    padding: var(--space-6);
+    border-radius: var(--radius-xl);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    opacity: 0;
+    visibility: hidden;
+    transform: scale(0.95);
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+
+    // Glassmorphic overlay
+    background: linear-gradient(135deg,
+        rgba(124, 152, 133, 0.95) 0%,
+        rgba(163, 191, 176, 0.9) 100%
+    );
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+
+    box-shadow:
+        inset 0 4px 12px rgba(255, 255, 255, 0.3),
+        0 12px 24px rgba(58, 53, 46, 0.2),
+        0 24px 48px rgba(58, 53, 46, 0.15);
+
+    color: var(--clay-white);
+}
+
+.step-card__subtitle {
+    font-family: var(--font-display);
+    font-size: var(--text-xl);
+    font-weight: var(--font-bold);
+    color: var(--clay-white);
+    margin-bottom: var(--space-2);
+}
+
+.step-card__details {
+    font-size: var(--text-sm);
+    line-height: var(--leading-relaxed);
+    color: rgba(255, 255, 255, 0.95);
+}
+
+.step-card__features {
+    list-style: none;
+    padding: 0;
+    margin: var(--space-3) 0 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+
+    li {
+        display: flex;
+        align-items: center;
+        gap: var(--space-2);
+        font-size: var(--text-sm);
+        color: rgba(255, 255, 255, 0.95);
+
+        &::before {
+            content: '✓';
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 20px;
+            height: 20px;
+            border-radius: var(--radius-full);
+            background: rgba(255, 255, 255, 0.3);
+            color: var(--clay-white);
+            font-size: 0.75rem;
+            font-weight: var(--font-bold);
+            flex-shrink: 0;
+        }
+    }
+}
+
+// Expanded state (on hover/click)
+.step-card:hover,
+.step-card:focus,
+.step-card[aria-expanded="true"] {
+    .step-card__front {
+        opacity: 0;
+        visibility: hidden;
+        transform: scale(1.05);
+    }
+
+    .step-card__back {
+        opacity: 1;
+        visibility: visible;
+        transform: scale(1);
+    }
+}
+
+// Hover effect for front
+.step-card:hover .step-card__front {
+    box-shadow:
+        inset 0 6px 16px rgba(255, 255, 255, 0.9),
+        inset 0 -4px 10px rgba(58, 53, 46, 0.06),
+        0 12px 24px rgba(58, 53, 46, 0.15),
+        0 24px 48px rgba(58, 53, 46, 0.12);
+}
+
+// =============================================================================
+// REDUCED MOTION
+// =============================================================================
+
+@media (prefers-reduced-motion: reduce) {
+    .timeline__line-progress,
+    .timeline__step,
+    .step-card,
+    .step-card__front,
+    .step-card__back {
+        animation: none;
+        transition: none;
+    }
+
+    .timeline__step,
+    .step-card {
+        opacity: 1;
+        transform: none;
+    }
+}

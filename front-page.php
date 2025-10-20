@@ -38,6 +38,192 @@
         </div>
     </section>
 
+    <!-- Bento Grid Features Section - Premium Claymorphic 3D -->
+    <section class="bento-features section" id="bento-features" aria-label="Premium Features">
+        <div class="container">
+            <div class="bento-features__header">
+                <h2 class="bento-features__title">Why Pet Parents Choose Us</h2>
+                <p class="bento-features__subtitle">
+                    Four pillars of exceptional pet care that set us apart
+                </p>
+            </div>
+
+            <div class="bento-grid">
+
+                <!-- Card 1: Anti-Neglect Approach (SPOTLIGHT - Large) -->
+                <article class="bento-card bento-card--spotlight bento-card--animate bento-card--delay-1"
+                    tabindex="0"
+                    role="button"
+                    aria-label="Anti-Neglect Approach - Reserved for responsible pet owners">
+
+                    <span class="bento-card__badge">Our Promise</span>
+
+                    <div class="bento-card__content">
+                        <div class="bento-card__icon-wrapper">
+                            <span class="bento-card__icon" aria-hidden="true">🛡️</span>
+                        </div>
+
+                        <h3 class="bento-card__title">Anti-Neglect Approach</h3>
+
+                        <p class="bento-card__description">
+                            We exclusively serve responsible, loving pet owners who are committed to their pet's well-being.
+                            Our selective approach ensures your furry family member receives the exceptional care they deserve
+                            from caretakers who share your values.
+                        </p>
+
+                        <ul class="bento-card__features">
+                            <li class="bento-card__feature-item">Rigorous caretaker screening process</li>
+                            <li class="bento-card__feature-item">Pet welfare always comes first</li>
+                            <li class="bento-card__feature-item">Transparent communication & updates</li>
+                            <li class="bento-card__feature-item">Emergency protocols & 24/7 support</li>
+                        </ul>
+
+                        <a href="tel:2404154103" class="bento-card__cta">
+                            Call (240) 415-4103
+                            <i class="fas fa-phone" aria-hidden="true"></i>
+                        </a>
+                    </div>
+
+                    <!-- Glassmorphic Overlay (visible on hover) -->
+                    <div class="bento-card__overlay">
+                        <h4 class="bento-card__overlay-title">Quality Over Quantity</h4>
+                        <p class="bento-card__overlay-text">
+                            We carefully select our clients to maintain the highest standards of care.
+                            This means better availability, personalized attention, and peace of mind for you.
+                        </p>
+                    </div>
+                </article>
+
+                <!-- Card 2: Quick & Easy (Medium) -->
+                <article class="bento-card bento-card--quick bento-card--animate bento-card--delay-2"
+                    tabindex="0"
+                    role="button"
+                    aria-label="Quick and Easy - 30-minute call gets you 10% off">
+
+                    <!-- Animated Clock -->
+                    <div class="bento-clock" aria-hidden="true">
+                        <div class="bento-clock__face">
+                            <div class="bento-clock__hand bento-clock__hand--hour"></div>
+                            <div class="bento-clock__hand bento-clock__hand--minute"></div>
+                        </div>
+                    </div>
+
+                    <div class="bento-card__content">
+                        <div class="bento-card__icon-wrapper">
+                            <span class="bento-card__icon" aria-hidden="true">⚡</span>
+                        </div>
+
+                        <h3 class="bento-card__title">Quick & Easy</h3>
+
+                        <p class="bento-card__description">
+                            Just 30 minutes on your first call and you'll receive an instant 10% discount.
+                            We value your time and make onboarding seamless.
+                        </p>
+
+                        <div class="bento-counter" data-count-up="10" aria-label="10 percent discount">
+                            <span class="counter-value">10</span>%
+                        </div>
+                        <p style="font-size: var(--text-sm); color: var(--text-secondary); margin-top: -var(--space-2);">
+                            Off Your First Month
+                        </p>
+
+                        <ul class="bento-card__features">
+                            <li class="bento-card__feature-item">30-minute consultation call</li>
+                            <li class="bento-card__feature-item">Instant 10% discount applied</li>
+                            <li class="bento-card__feature-item">Flexible scheduling options</li>
+                        </ul>
+                    </div>
+
+                    <!-- Glassmorphic Overlay -->
+                    <div class="bento-card__overlay">
+                        <h4 class="bento-card__overlay-title">Fast Track to Care</h4>
+                        <p class="bento-card__overlay-text">
+                            Book your free 30-minute consultation today and get started with premium pet care
+                            while saving 10% on your first month.
+                        </p>
+                    </div>
+                </article>
+
+                <!-- Card 3: High-Maintenance Friendly (Medium) -->
+                <article class="bento-card bento-card--high-maintenance bento-card--animate bento-card--delay-3"
+                    tabindex="0"
+                    role="button"
+                    aria-label="High-Maintenance Friendly - Specialized care for special needs pets">
+
+                    <div class="bento-card__content">
+                        <div class="bento-card__icon-wrapper">
+                            <span class="bento-card__icon" aria-hidden="true">💚</span>
+                        </div>
+
+                        <h3 class="bento-card__title">High-Maintenance Friendly</h3>
+
+                        <p class="bento-card__description">
+                            Got a high-energy pup, elderly pet, or special needs companion? We thrive on detailed
+                            care instructions and love the challenge of meeting unique requirements.
+                        </p>
+
+                        <ul class="bento-card__features">
+                            <li class="bento-card__feature-item">Detailed care plan execution</li>
+                            <li class="bento-card__feature-item">Medication administration</li>
+                            <li class="bento-card__feature-item">Special diet management</li>
+                            <li class="bento-card__feature-item">Mobility assistance & therapy</li>
+                        </ul>
+                    </div>
+
+                    <!-- Glassmorphic Overlay -->
+                    <div class="bento-card__overlay">
+                        <h4 class="bento-card__overlay-title">We Love Complex Care</h4>
+                        <p class="bento-card__overlay-text">
+                            High-energy dogs need enrichment. Senior pets need patience. Special needs pets need expertise.
+                            We bring all three, plus detailed photo/video updates.
+                        </p>
+                    </div>
+                </article>
+
+                <!-- Card 4: Owner-Trained Service Dogs (Medium) -->
+                <article class="bento-card bento-card--otsd bento-card--animate bento-card--delay-4"
+                    tabindex="0"
+                    role="button"
+                    aria-label="Owner-Trained Service Dog Support">
+
+                    <div class="bento-card__content">
+                        <div class="bento-card__icon-wrapper">
+                            <span class="bento-card__icon" aria-hidden="true">🐕‍🦺</span>
+                        </div>
+
+                        <h3 class="bento-card__title">Owner-Trained Service Dog Support</h3>
+
+                        <p class="bento-card__description">
+                            Expert guidance for training your own service dog with full ADA, EEOC, FAA, and FHA compliance.
+                            We also support hospital stays and emergency care situations.
+                        </p>
+
+                        <ul class="bento-card__features">
+                            <li class="bento-card__feature-item">Handler training programs</li>
+                            <li class="bento-card__feature-item">Public access test preparation</li>
+                            <li class="bento-card__feature-item">ADA compliance guidance</li>
+                            <li class="bento-card__feature-item">Hospital & emergency support</li>
+                        </ul>
+
+                        <a href="#contact" class="bento-card__cta">
+                            Get Started
+                            <i class="fas fa-arrow-right" aria-hidden="true"></i>
+                        </a>
+                    </div>
+
+                    <!-- Glassmorphic Overlay -->
+                    <div class="bento-card__overlay">
+                        <h4 class="bento-card__overlay-title">Professional OTSD Training</h4>
+                        <p class="bento-card__overlay-text">
+                            From basic task training to advanced public access skills, we guide you through
+                            every step of creating a reliable, confident service dog team.
+                        </p>
+                    </div>
+                </article>
+
+            </div>
+        </div>
+    </section>
 
     <!-- Services Section - 3D Claymorphism Cards -->
     <section id="services" class="services section" style="padding: 4rem 0; background: var(--surface-base);">
@@ -55,6 +241,10 @@
                 <a href="#otsd" class="service-card service-card--primary service-card--has-video">
                     <span class="service-card__badge service-card__badge--featured">Featured</span>
 
+                    <div class="service-card__top">
+                        <h3 class="service-card__title">Owner-Trained Service Dog Support</h3>
+                    </div>
+
                     <div class="service-card__video-wrapper">
                         <video class="service-card__video" autoplay muted loop playsinline preload="none"
                             poster="<?php echo get_template_directory_uri(); ?>/assets/images/otsd_1.webp">
@@ -64,8 +254,7 @@
                         </video>
                     </div>
 
-                    <div class="service-card__content">
-                        <h3 class="service-card__title">Owner-Trained Service Dog Support</h3>
+                    <div class="service-card__bottom">
                         <p class="service-card__description">
                             Expert guidance for training your own service dog with ADA/EEOC/FAA/FHA compliance support.
                         </p>
@@ -85,6 +274,10 @@
                 <a href="#contact" class="service-card service-card--secondary service-card--has-video">
                     <span class="service-card__badge service-card__badge--popular">Popular</span>
 
+                    <div class="service-card__top">
+                        <h3 class="service-card__title">Professional Dog Training</h3>
+                    </div>
+
                     <div class="service-card__video-wrapper">
                         <video class="service-card__video" autoplay muted loop playsinline preload="none"
                             poster="<?php echo get_template_directory_uri(); ?>/assets/images/otsd_2.webp">
@@ -94,8 +287,7 @@
                         </video>
                     </div>
 
-                    <div class="service-card__content">
-                        <h3 class="service-card__title">Professional Dog Training</h3>
+                    <div class="service-card__bottom">
                         <p class="service-card__description">
                             Customized training programs for all breeds and ages, from basic obedience to advanced skills.
                         </p>
@@ -114,6 +306,10 @@
                 <!-- Service Card 3: Livestock Care -->
                 <a href="#contact" class="service-card service-card--accent service-card--has-video">
 
+                    <div class="service-card__top">
+                        <h3 class="service-card__title">Livestock & Farm Care</h3>
+                    </div>
+
                     <div class="service-card__video-wrapper">
                         <video class="service-card__video" autoplay muted loop playsinline preload="none"
                             poster="<?php echo get_template_directory_uri(); ?>/assets/images/livestock_care.jpg">
@@ -123,8 +319,7 @@
                         </video>
                     </div>
 
-                    <div class="service-card__content">
-                        <h3 class="service-card__title">Livestock & Farm Care</h3>
+                    <div class="service-card__bottom">
                         <p class="service-card__description">
                             Comprehensive care for horses, poultry, and all farm animals with experienced handling.
                         </p>
@@ -143,6 +338,10 @@
                 <!-- Service Card 4: Pet Sitting -->
                 <a href="#contact" class="service-card service-card--primary service-card--has-video">
 
+                    <div class="service-card__top">
+                        <h3 class="service-card__title">Premium Pet Sitting</h3>
+                    </div>
+
                     <div class="service-card__video-wrapper">
                         <video class="service-card__video" autoplay muted loop playsinline preload="none"
                             poster="<?php echo get_template_directory_uri(); ?>/assets/images/dog_2.jpg">
@@ -152,8 +351,7 @@
                         </video>
                     </div>
 
-                    <div class="service-card__content">
-                        <h3 class="service-card__title">Premium Pet Sitting</h3>
+                    <div class="service-card__bottom">
                         <p class="service-card__description">
                             Reliable, top-quality in-home care with attention to detail for all your pet's needs.
                         </p>
@@ -323,44 +521,197 @@
                 <div class="process__steps" data-steps="4">
                     <article class="process__step" data-step="1" data-for="#services">
                         <div class="process__icon">
-                            <div class="process__icon-circle" aria-hidden="true">📞</div>
+                            <div class="process__icon-circle" aria-hidden="true">🐾</div>
                             <div class="process__num">1</div>
                         </div>
-                        <h3 class="process__title">Contact</h3>
-                        <p class="process__desc">Tell us about your pet's needs and routine.</p>
+                        <h3 class="process__title">Share Your Needs</h3>
+                        <p class="process__desc">Tell us about your pet's personality, routine, and care requirements.</p>
                     </article>
 
                     <article class="process__step" data-step="2" data-for="#caretakers">
                         <div class="process__icon">
-                            <div class="process__icon-circle" aria-hidden="true">💡</div>
+                            <div class="process__icon-circle" aria-hidden="true">🤝</div>
                             <div class="process__num">2</div>
                         </div>
-                        <h3 class="process__title">Free Consult</h3>
-                        <p class="process__desc">Trainer reviews goals and sets milestones.</p>
+                        <h3 class="process__title">Meet & Greet</h3>
+                        <p class="process__desc">Free consultation to discuss goals and match with perfect caretaker.</p>
                     </article>
 
                     <article class="process__step" data-step="3" data-for="#why">
                         <div class="process__icon">
-                            <div class="process__icon-circle" aria-hidden="true">📅</div>
+                            <div class="process__icon-circle" aria-hidden="true">📋</div>
                             <div class="process__num">3</div>
                         </div>
-                        <h3 class="process__title">Get on the Books</h3>
-                        <p class="process__desc">Pick dates; we prep a tailored plan.</p>
+                        <h3 class="process__title">Tailored Plan</h3>
+                        <p class="process__desc">Custom care schedule designed around your pet's unique needs.</p>
                     </article>
 
                     <article class="process__step" data-step="4" data-for="#contact">
                         <div class="process__icon">
-                            <div class="process__icon-circle" aria-hidden="true">📊</div>
+                            <div class="process__icon-circle" aria-hidden="true">⭐</div>
                             <div class="process__num">4</div>
                         </div>
-                        <h3 class="process__title">Review & Re-book</h3>
-                        <p class="process__desc">Track progress, adjust, keep momentum.</p>
+                        <h3 class="process__title">Happy Pets</h3>
+                        <p class="process__desc">Regular updates, ongoing support, and peace of mind for you.</p>
                     </article>
                 </div>
             </div>
         </div>
     </section>
 
+    <!-- OPTION A: Numbered Timeline - How to Get Started -->
+    <section id="process-timeline" class="process-timeline section" aria-label="How to Get Started">
+        <div class="container">
+            <h2 class="section-title">How to Get Started</h2>
+            <p class="section-subtitle">Four simple steps to premium pet care</p>
+
+            <div class="timeline">
+                <!-- Timeline Line -->
+                <svg class="timeline__line" viewBox="0 0 1200 4" preserveAspectRatio="none" aria-hidden="true">
+                    <line x1="0" y1="2" x2="1200" y2="2" class="timeline__line-bg" />
+                    <line x1="0" y1="2" x2="0" y2="2" class="timeline__line-progress" />
+                </svg>
+
+                <!-- Step 1 -->
+                <article class="timeline__step" data-step="1">
+                    <div class="timeline__number">
+                        <span>1</span>
+                    </div>
+                    <div class="timeline__content">
+                        <h3 class="timeline__title">Contact Us</h3>
+                        <p class="timeline__description">Call or book online for a free consultation</p>
+                    </div>
+                </article>
+
+                <!-- Step 2 -->
+                <article class="timeline__step" data-step="2">
+                    <div class="timeline__number">
+                        <span>2</span>
+                    </div>
+                    <div class="timeline__content">
+                        <h3 class="timeline__title">Meet the Team</h3>
+                        <p class="timeline__description">Connect with your perfect caretaker match</p>
+                    </div>
+                </article>
+
+                <!-- Step 3 -->
+                <article class="timeline__step" data-step="3">
+                    <div class="timeline__number">
+                        <span>3</span>
+                    </div>
+                    <div class="timeline__content">
+                        <h3 class="timeline__title">Book Service</h3>
+                        <p class="timeline__description">Schedule your first visit and get 10% off</p>
+                    </div>
+                </article>
+
+                <!-- Step 4 -->
+                <article class="timeline__step" data-step="4">
+                    <div class="timeline__number">
+                        <span>4</span>
+                    </div>
+                    <div class="timeline__content">
+                        <h3 class="timeline__title">Review & Rebook</h3>
+                        <p class="timeline__description">Enjoy updates and schedule regular care</p>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- OPTION B: Interactive Step Cards -->
+    <section id="process-cards" class="process-cards section" aria-label="How It Works - Interactive">
+        <div class="container">
+            <h2 class="section-title">How It Works</h2>
+            <p class="section-subtitle">Click or hover to learn more about each step</p>
+
+            <div class="step-cards">
+                <!-- Step Card 1 -->
+                <article class="step-card" tabindex="0" role="button" aria-expanded="false">
+                    <div class="step-card__front">
+                        <div class="step-card__number">1</div>
+                        <h3 class="step-card__title">Contact Us</h3>
+                        <p class="step-card__hint">Click to learn more →</p>
+                    </div>
+                    <div class="step-card__back">
+                        <h4 class="step-card__subtitle">Get Started Today</h4>
+                        <p class="step-card__details">
+                            Call us at (240) 415-4103 or fill out our online form. We'll respond within 2 hours
+                            to schedule your free 30-minute consultation.
+                        </p>
+                        <ul class="step-card__features">
+                            <li>Free consultation call</li>
+                            <li>Instant 10% discount</li>
+                            <li>Same-week availability</li>
+                        </ul>
+                    </div>
+                </article>
+
+                <!-- Step Card 2 -->
+                <article class="step-card" tabindex="0" role="button" aria-expanded="false">
+                    <div class="step-card__front">
+                        <div class="step-card__number">2</div>
+                        <h3 class="step-card__title">Meet the Team</h3>
+                        <p class="step-card__hint">Click to learn more →</p>
+                    </div>
+                    <div class="step-card__back">
+                        <h4 class="step-card__subtitle">Perfect Match Guaranteed</h4>
+                        <p class="step-card__details">
+                            We'll match you with a caretaker who specializes in your pet's specific needs.
+                            Meet them during a free meet & greet session.
+                        </p>
+                        <ul class="step-card__features">
+                            <li>Experienced professionals</li>
+                            <li>Background-checked & insured</li>
+                            <li>Specialty care expertise</li>
+                        </ul>
+                    </div>
+                </article>
+
+                <!-- Step Card 3 -->
+                <article class="step-card" tabindex="0" role="button" aria-expanded="false">
+                    <div class="step-card__front">
+                        <div class="step-card__number">3</div>
+                        <h3 class="step-card__title">Book Service</h3>
+                        <p class="step-card__hint">Click to learn more →</p>
+                    </div>
+                    <div class="step-card__back">
+                        <h4 class="step-card__subtitle">Flexible Scheduling</h4>
+                        <p class="step-card__details">
+                            Choose your service type and schedule. We'll create a custom care plan
+                            tailored to your pet's routine and requirements.
+                        </p>
+                        <ul class="step-card__features">
+                            <li>Daily or overnight visits</li>
+                            <li>Custom care schedules</li>
+                            <li>Easy rescheduling</li>
+                        </ul>
+                    </div>
+                </article>
+
+                <!-- Step Card 4 -->
+                <article class="step-card" tabindex="0" role="button" aria-expanded="false">
+                    <div class="step-card__front">
+                        <div class="step-card__number">4</div>
+                        <h3 class="step-card__title">Review & Rebook</h3>
+                        <p class="step-card__hint">Click to learn more →</p>
+                    </div>
+                    <div class="step-card__back">
+                        <h4 class="step-card__subtitle">Ongoing Care & Updates</h4>
+                        <p class="step-card__details">
+                            Get photo/video updates after each visit. Review your experience and
+                            easily rebook recurring services with your favorite caretaker.
+                        </p>
+                        <ul class="step-card__features">
+                            <li>Daily photo/video updates</li>
+                            <li>Easy rebooking</li>
+                            <li>Ongoing support</li>
+                        </ul>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
 
     <!-- Why It Works Section -->
     <section id="why" class="why section" aria-label="Why Our Care Works">
@@ -663,30 +1014,7 @@
             <h2 class="section-title">Contact Us</h2>
             <p class="section-subtitle">Ready to get started? Book a free consultation today.</p>
             <div class="c-contact__grid">
-                <article class="c-card c-benefits">
-                    <h3 class="c-title">During your consult, we'll discuss:</h3>
-                    <ul class="c-list">
-                        <li>Goals & baseline behaviors</li>
-                        <li>Home routine & enrichment</li>
-                        <li>Program options & schedule</li>
-                        <li>Transparent pricing & expected timeline</li>
-                        <li>Care/safety protocols & medication</li>
-                    </ul>
-                    <div class="c-pill"><span class="g-dot"></span><strong>Same-week openings</strong></div>
-                </article>
-                <article class="c-card c-info">
-                    <h3 class="c-title">Reach us</h3>
-                    <div class="c-rows">
-                        <a class="c-row" href="tel:2404154103"><span>📞</span>(240) 415-4103</a>
-                        <a class="c-row" href="mailto:hello@thesharpk9.com"><span>✉️</span>hello@thesharpk9.com</a>
-                        <div class="c-row"><span>📍</span>Rockville, MD</div>
-                        <div class="c-row"><span>🕘</span>Mon–Sat, 9:00–19:00</div>
-                    </div>
-                    <div class="map-card">
-                        <img src="<?php echo get_template_directory_uri(); ?>/assets/images/map.png"
-                            alt="Our service area map" loading="lazy">
-                    </div>
-                </article>
+                <!-- Form Card - Left/Top -->
                 <form class="c-card c-form" action="#" method="post" novalidate>
                     <h3 class="c-title">Book your free consult</h3>
                     <div class="f-grid">
@@ -706,9 +1034,37 @@
                                 href="/privacy">Privacy</a>.</label>
                     </div>
                     <button class="btn btn--primary shine f-submit" type="submit">Send Request</button>
-                    <p class="f-note">Average reply time: <strong>
-                            < 2 hours</strong>.</p>
+                    <p class="f-note">Average reply time: <strong>< 2 hours</strong>.</p>
                 </form>
+
+                <!-- Info Sidebar - Right/Bottom -->
+                <div class="c-card--info-sidebar">
+                    <article class="c-card c-benefits">
+                        <h3 class="c-title">During your consult, we'll discuss:</h3>
+                        <ul class="c-list">
+                            <li>Goals & baseline behaviors</li>
+                            <li>Home routine & enrichment</li>
+                            <li>Program options & schedule</li>
+                            <li>Transparent pricing & expected timeline</li>
+                            <li>Care/safety protocols & medication</li>
+                        </ul>
+                        <div class="c-pill"><span class="g-dot"></span><strong>Same-week openings</strong></div>
+                    </article>
+
+                    <article class="c-card c-info">
+                        <h3 class="c-title">Reach us</h3>
+                        <div class="c-rows">
+                            <a class="c-row" href="tel:2404154103"><span>📞</span>(240) 415-4103</a>
+                            <a class="c-row" href="mailto:hello@thesharpk9.com"><span>✉️</span>hello@thesharpk9.com</a>
+                            <div class="c-row"><span>📍</span>Rockville, MD</div>
+                            <div class="c-row"><span>🕘</span>Mon–Sat, 9:00–19:00</div>
+                        </div>
+                        <div class="map-card">
+                            <img src="<?php echo get_template_directory_uri(); ?>/assets/images/map.png"
+                                alt="Our service area map" loading="lazy">
+                        </div>
+                    </article>
+                </div>
             </div>
         </div>
     </section>

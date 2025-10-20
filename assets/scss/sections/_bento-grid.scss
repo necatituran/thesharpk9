@@ -1,0 +1,665 @@
+// =============================================================================
+// SECTIONS / BENTO GRID - Premium Claymorphic 3D Feature Cards
+// =============================================================================
+
+// =============================================================================
+// SECTION CONTAINER
+// =============================================================================
+.bento-features {
+    padding: var(--space-12) 0; // Reduced from space-20
+    background: var(--surface-base);
+    position: relative;
+    overflow: hidden;
+
+    // Subtle animated background gradient
+    &::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: radial-gradient(
+            ellipse at 20% 30%,
+            var(--primary-50) 0%,
+            transparent 50%
+        ),
+        radial-gradient(
+            ellipse at 80% 70%,
+            var(--secondary-50) 0%,
+            transparent 50%
+        );
+        opacity: 0.6;
+        animation: gradientFloat 20s ease infinite;
+        pointer-events: none;
+    }
+}
+
+.bento-features__header {
+    text-align: center;
+    margin-bottom: var(--space-8); // Reduced from space-16
+    position: relative;
+    z-index: 1;
+}
+
+.bento-features__title {
+    font-family: var(--font-display);
+    font-size: var(--text-3xl); // Reduced from text-4xl
+    font-weight: var(--font-bold);
+    color: var(--text-primary);
+    margin-bottom: var(--space-3); // Reduced from space-4
+    line-height: var(--leading-tight);
+}
+
+.bento-features__subtitle {
+    font-size: var(--text-lg); // Reduced from text-xl
+    color: var(--text-secondary);
+    max-width: 600px;
+    margin: 0 auto;
+    line-height: var(--leading-normal); // Reduced from relaxed
+}
+
+// =============================================================================
+// BENTO GRID LAYOUT - Asymmetric Grid System
+// =============================================================================
+.bento-grid {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    grid-auto-rows: minmax(200px, auto); // Further reduced for shorter cards
+    gap: var(--space-4); // Reduced from space-6
+    position: relative;
+    z-index: 1;
+
+    // Desktop layout: 1 large spotlight + 3 medium cards
+    @media (min-width: 768px) {
+        grid-auto-rows: minmax(220px, auto); // Further reduced for shorter cards
+        gap: var(--space-5);
+    }
+
+    @media (min-width: 1024px) {
+        gap: var(--space-6); // Reduced from space-8
+    }
+}
+
+// =============================================================================
+// BENTO CARD BASE - Claymorphic 3D Foundation
+// =============================================================================
+.bento-card {
+    position: relative;
+    border-radius: var(--radius-xl); // Reduced from 2xl
+    padding: var(--space-4); // Further reduced for more compact cards
+    overflow: hidden;
+    transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    cursor: pointer;
+
+    // Even less padding on mobile
+    @media (max-width: 768px) {
+        padding: var(--space-3);
+    }
+
+    // Claymorphic 3D base - Soft, raised clay appearance
+    // Light source from top-left creates natural depth
+    box-shadow:
+        // Inner highlight (top-left light reflection)
+        inset 0 4px 12px rgba(255, 255, 255, 0.8),
+        // Inner shadow (bottom-right depth)
+        inset 0 -4px 8px rgba(58, 53, 46, 0.08),
+        // Outer elevation layers
+        0 8px 16px rgba(58, 53, 46, 0.12),
+        0 16px 32px rgba(58, 53, 46, 0.15),
+        0 24px 48px rgba(58, 53, 46, 0.08);
+
+    // Clay-like gradient overlay for warmth
+    background: linear-gradient(
+        135deg,
+        rgba(255, 255, 255, 0.95) 0%,
+        rgba(250, 247, 242, 0.9) 100%
+    );
+
+    // Glossy highlight at top for shiny clay effect
+    &::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 40%;
+        background: linear-gradient(
+            to bottom,
+            rgba(255, 255, 255, 0.4) 0%,
+            transparent 100%
+        );
+        border-radius: var(--radius-2xl) var(--radius-2xl) 0 0;
+        pointer-events: none;
+        z-index: 1;
+        opacity: 0.8;
+        transition: opacity 0.5s ease;
+    }
+
+    // Shimmer animation overlay
+    &::after {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(
+            90deg,
+            transparent 0%,
+            rgba(255, 255, 255, 0.6) 50%,
+            transparent 100%
+        );
+        z-index: 2;
+        pointer-events: none;
+        transition: left 0.8s ease;
+    }
+
+    // Hover state - Enhanced 3D lift effect
+    &:hover {
+        transform: translateY(-12px) scale(1.02);
+
+        // Intensified shadows for lifted appearance
+        box-shadow:
+            inset 0 6px 16px rgba(255, 255, 255, 0.9),
+            inset 0 -4px 10px rgba(58, 53, 46, 0.06),
+            0 12px 24px rgba(58, 53, 46, 0.15),
+            0 24px 48px rgba(58, 53, 46, 0.18),
+            0 32px 64px rgba(58, 53, 46, 0.1);
+
+        // Brighter glossy highlight on hover
+        &::before {
+            opacity: 1;
+        }
+
+        // Trigger shimmer animation
+        &::after {
+            left: 100%;
+        }
+
+        // Lift and float icons
+        .bento-card__icon {
+            transform: translateY(-8px) scale(1.1);
+        }
+
+        // Reveal glassmorphic overlay
+        .bento-card__overlay {
+            opacity: 1;
+            visibility: visible;
+        }
+    }
+
+    // Focus state for accessibility
+    &:focus-visible {
+        outline: 3px solid var(--primary);
+        outline-offset: 4px;
+        transform: translateY(-8px) scale(1.01);
+    }
+
+    // Active/pressed state
+    &:active {
+        transform: translateY(-4px) scale(0.99);
+        transition: all 0.1s ease;
+    }
+}
+
+// =============================================================================
+// CARD CONTENT LAYERS - Proper z-index stacking
+// =============================================================================
+.bento-card__content {
+    position: relative;
+    z-index: 3;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    gap: var(--space-1); // Further reduced for more compact layout
+}
+
+.bento-card__icon-wrapper {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 50px; // Further reduced for compact cards
+    height: 50px; // Further reduced for compact cards
+    border-radius: var(--radius-lg); // Reduced from xl
+    margin-bottom: var(--space-1); // Reduced from space-2
+    position: relative;
+
+    // Mini claymorphic container for icon
+    background: linear-gradient(135deg,
+        rgba(255, 255, 255, 0.9) 0%,
+        rgba(250, 247, 242, 0.8) 100%
+    );
+
+    box-shadow:
+        inset 0 3px 6px rgba(255, 255, 255, 0.9),
+        inset 0 -2px 4px rgba(58, 53, 46, 0.1),
+        0 4px 8px rgba(58, 53, 46, 0.12),
+        0 8px 16px rgba(58, 53, 46, 0.08);
+
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.bento-card__icon {
+    font-size: 1.75rem; // Further reduced for compact cards
+    transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+    animation: iconFloat 3s ease-in-out infinite;
+}
+
+.bento-card__badge {
+    position: absolute;
+    top: var(--space-4); // Reduced from space-6
+    right: var(--space-4); // Reduced from space-6
+    padding: var(--space-1) var(--space-3); // Reduced
+    border-radius: var(--radius-full);
+    font-size: 0.7rem; // Made smaller
+    font-weight: var(--font-semibold);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    z-index: 4;
+
+    // Badge clay effect
+    background: linear-gradient(135deg,
+        var(--secondary-light) 0%,
+        var(--secondary) 100%
+    );
+    color: var(--clay-white);
+    box-shadow:
+        inset 0 2px 4px rgba(255, 255, 255, 0.4),
+        0 3px 6px rgba(58, 53, 46, 0.2);
+}
+
+.bento-card__title {
+    font-family: var(--font-display);
+    font-size: var(--text-lg); // Further reduced for compact cards
+    font-weight: var(--font-bold);
+    color: var(--text-primary);
+    line-height: var(--leading-tight);
+    margin-bottom: var(--space-1); // Further reduced for compact cards
+}
+
+.bento-card__description {
+    font-size: var(--text-xs); // Further reduced for compact cards
+    color: var(--text-secondary);
+    line-height: var(--leading-snug); // Tighter line height for compact look
+    flex-grow: 1;
+}
+
+.bento-card__features {
+    list-style: none;
+    padding: 0;
+    margin: var(--space-1) 0; // Further reduced for compact cards
+    display: flex;
+    flex-direction: column;
+    gap: 0.375rem; // Smaller gap for tighter list
+}
+
+.bento-card__feature-item {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    font-size: var(--text-xs); // Reduced from text-sm
+    color: var(--text-secondary);
+
+    &::before {
+        content: '✓';
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 16px; // Reduced from 20px
+        height: 16px; // Reduced from 20px
+        border-radius: var(--radius-full);
+        background: var(--primary);
+        color: var(--clay-white);
+        font-size: 0.65rem; // Made smaller
+        font-weight: var(--font-bold);
+        flex-shrink: 0;
+    }
+}
+
+.bento-card__cta {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-2);
+    padding: var(--space-3) var(--space-5); // Reduced from space-4 and space-6
+    border-radius: var(--radius-full);
+    font-weight: var(--font-semibold);
+    font-size: var(--text-sm); // Reduced from text-base
+    text-decoration: none;
+    transition: all 0.3s ease;
+    margin-top: auto;
+
+    // CTA button clay styling
+    background: linear-gradient(135deg,
+        var(--primary-light) 0%,
+        var(--primary) 100%
+    );
+    color: var(--clay-white);
+    box-shadow:
+        inset 0 2px 4px rgba(255, 255, 255, 0.5),
+        inset 0 -2px 3px rgba(58, 53, 46, 0.15),
+        0 4px 8px rgba(58, 53, 46, 0.15),
+        0 6px 12px rgba(58, 53, 46, 0.12);
+
+    &:hover {
+        transform: translateY(-2px) scale(1.05);
+        box-shadow:
+            inset 0 3px 6px rgba(255, 255, 255, 0.6),
+            inset 0 -2px 4px rgba(58, 53, 46, 0.1),
+            0 6px 12px rgba(58, 53, 46, 0.18),
+            0 8px 16px rgba(58, 53, 46, 0.15);
+    }
+
+    i {
+        transition: transform 0.3s ease;
+    }
+
+    &:hover i {
+        transform: translateX(4px);
+    }
+}
+
+// =============================================================================
+// GLASSMORPHIC OVERLAY - Reveals on Hover
+// =============================================================================
+.bento-card__overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        135deg,
+        rgba(124, 152, 133, 0.9) 0%,
+        rgba(163, 191, 176, 0.85) 100%
+    );
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-radius: var(--radius-2xl);
+    padding: var(--space-8);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    z-index: 10;
+    color: var(--clay-white);
+}
+
+.bento-card__overlay-title {
+    font-family: var(--font-display);
+    font-size: var(--text-xl);
+    font-weight: var(--font-bold);
+    margin-bottom: var(--space-3);
+    color: var(--clay-white);
+}
+
+.bento-card__overlay-text {
+    font-size: var(--text-base);
+    line-height: var(--leading-relaxed);
+    margin-bottom: var(--space-6);
+    color: rgba(255, 255, 255, 0.95);
+}
+
+// =============================================================================
+// CARD GRID POSITIONS - Asymmetric Bento Layout
+// =============================================================================
+
+// SPOTLIGHT CARD (Large) - Top-left hero position
+.bento-card--spotlight {
+    grid-column: span 12;
+    grid-row: span 1;
+
+    @media (min-width: 768px) {
+        grid-column: span 6;
+        grid-row: span 2;
+    }
+
+    @media (min-width: 1024px) {
+        grid-column: span 7;
+    }
+
+    // Enhanced spotlight styling
+    background: linear-gradient(
+        135deg,
+        rgba(124, 152, 133, 0.15) 0%,
+        rgba(255, 255, 255, 0.95) 30%,
+        rgba(250, 247, 242, 0.9) 100%
+    );
+
+    .bento-card__title {
+        font-size: var(--text-xl); // Further reduced for compact cards
+    }
+
+    .bento-card__icon-wrapper {
+        width: 60px; // Further reduced for compact cards
+        height: 60px; // Further reduced for compact cards
+    }
+
+    .bento-card__icon {
+        font-size: 2rem; // Further reduced for compact cards
+    }
+}
+
+// CARD 2 (Medium) - Top-right
+.bento-card--quick {
+    grid-column: span 12;
+
+    @media (min-width: 768px) {
+        grid-column: span 6;
+        grid-row: span 1;
+    }
+
+    @media (min-width: 1024px) {
+        grid-column: span 5;
+    }
+
+    // Accent with secondary color
+    background: linear-gradient(
+        135deg,
+        rgba(228, 168, 83, 0.12) 0%,
+        rgba(255, 255, 255, 0.95) 30%,
+        rgba(250, 247, 242, 0.9) 100%
+    );
+}
+
+// CARD 3 (Medium) - Bottom-left
+.bento-card--high-maintenance {
+    grid-column: span 12;
+
+    @media (min-width: 768px) {
+        grid-column: span 6;
+        grid-row: span 1;
+    }
+
+    @media (min-width: 1024px) {
+        grid-column: span 5;
+    }
+}
+
+// CARD 4 (Medium) - Bottom-right
+.bento-card--otsd {
+    grid-column: span 12;
+
+    @media (min-width: 768px) {
+        grid-column: span 6;
+        grid-row: span 1;
+    }
+
+    @media (min-width: 1024px) {
+        grid-column: span 7;
+    }
+
+    // Accent with primary color
+    background: linear-gradient(
+        135deg,
+        rgba(124, 152, 133, 0.12) 0%,
+        rgba(255, 255, 255, 0.95) 30%,
+        rgba(250, 247, 242, 0.9) 100%
+    );
+}
+
+// =============================================================================
+// ANIMATED ELEMENTS - Clock Timer
+// =============================================================================
+.bento-clock {
+    position: absolute;
+    top: var(--space-4); // Reduced from space-6
+    right: var(--space-4); // Reduced from space-6
+    width: 48px; // Reduced from 60px
+    height: 48px; // Reduced from 60px
+    border-radius: var(--radius-full);
+    background: linear-gradient(135deg,
+        rgba(255, 255, 255, 0.95) 0%,
+        rgba(250, 247, 242, 0.85) 100%
+    );
+    box-shadow:
+        inset 0 3px 6px rgba(255, 255, 255, 0.9),
+        inset 0 -2px 4px rgba(58, 53, 46, 0.08),
+        0 4px 8px rgba(58, 53, 46, 0.12);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 4;
+}
+
+.bento-clock__face {
+    width: 40px; // Reduced from 50px
+    height: 40px; // Reduced from 50px
+    border-radius: var(--radius-full);
+    position: relative;
+    border: 2px solid var(--primary); // Reduced from 3px
+}
+
+.bento-clock__hand {
+    position: absolute;
+    bottom: 50%;
+    left: 50%;
+    transform-origin: bottom center;
+    background: var(--primary);
+    border-radius: 2px;
+
+    &--minute {
+        width: 2px;
+        height: 13px; // Reduced from 16px
+        margin-left: -1px;
+        animation: clockRotate 4s linear infinite;
+    }
+
+    &--hour {
+        width: 2px; // Reduced from 3px
+        height: 10px; // Reduced from 12px
+        margin-left: -1px; // Adjusted
+        animation: clockRotate 12s linear infinite;
+    }
+}
+
+// =============================================================================
+// COUNTER ANIMATION - Number Count-up
+// =============================================================================
+.bento-counter {
+    font-family: var(--font-display);
+    font-size: var(--text-3xl); // Reduced from text-4xl
+    font-weight: var(--font-bold);
+    color: var(--primary);
+    display: inline-block;
+    margin-bottom: var(--space-1); // Reduced from space-2
+}
+
+// =============================================================================
+// ANIMATIONS & KEYFRAMES
+// =============================================================================
+
+@keyframes gradientFloat {
+    0%, 100% {
+        transform: translate(0, 0) scale(1);
+    }
+    33% {
+        transform: translate(30px, -30px) scale(1.1);
+    }
+    66% {
+        transform: translate(-20px, 20px) scale(0.9);
+    }
+}
+
+@keyframes iconFloat {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-8px);
+    }
+}
+
+@keyframes clockRotate {
+    from {
+        transform: translateX(-50%) rotate(0deg);
+    }
+    to {
+        transform: translateX(-50%) rotate(360deg);
+    }
+}
+
+// Stagger animation classes (applied via JS)
+.bento-card--animate {
+    opacity: 0;
+    transform: translateY(40px);
+    animation: cardSlideUp 0.8s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+@keyframes cardSlideUp {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+// Stagger delays (applied via JS)
+.bento-card--delay-1 { animation-delay: 0.1s; }
+.bento-card--delay-2 { animation-delay: 0.2s; }
+.bento-card--delay-3 { animation-delay: 0.3s; }
+.bento-card--delay-4 { animation-delay: 0.4s; }
+
+// =============================================================================
+// ACCESSIBILITY & REDUCED MOTION
+// =============================================================================
+
+@media (prefers-reduced-motion: reduce) {
+    .bento-card,
+    .bento-card__icon,
+    .bento-card__icon-wrapper,
+    .bento-clock__hand {
+        animation: none;
+        transition: none;
+    }
+
+    .bento-card:hover {
+        transform: none;
+    }
+
+    .bento-card--animate {
+        opacity: 1;
+        transform: none;
+        animation: none;
+    }
+}
+
+// =============================================================================
+// PRINT STYLES
+// =============================================================================
+
+@media print {
+    .bento-features {
+        padding: var(--space-8) 0;
+    }
+
+    .bento-card {
+        break-inside: avoid;
+        page-break-inside: avoid;
+    }
+
+    .bento-card__overlay {
+        display: none;
+    }
+}

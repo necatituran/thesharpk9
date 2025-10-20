@@ -1,33 +1,82 @@
-﻿/* =============================================== */
-/*               COMPONENT / CONTACT               */
-/* =============================================== */
+// =============================================================================
+// COMPONENT / CONTACT - 3D Claymorphism Design
+// =============================================================================
+
 .c-contact {
-  background: linear-gradient(180deg, rgba(31, 61, 43, 0.02), rgba(31, 61, 43, 0.04));
+  background: linear-gradient(
+    180deg,
+    var(--surface-base) 0%,
+    rgba(124, 152, 133, 0.05) 50%,
+    var(--clay-cream) 100%
+  );
   position: relative;
   overflow: hidden;
-  padding: 80px 0;
+  padding: var(--space-20) 0;
+
+  // Animated gradient background
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(
+        ellipse at 20% 30%,
+        rgba(124, 152, 133, 0.1) 0%,
+        transparent 50%
+      ),
+      radial-gradient(
+        ellipse at 80% 70%,
+        rgba(228, 168, 83, 0.08) 0%,
+        transparent 50%
+      );
+    animation: contactGradientFloat 10s ease-in-out infinite;
+    pointer-events: none;
+  }
 
   &__title,
   .section-title {
-    margin-bottom: 6px;
+    margin-bottom: var(--space-2);
+    position: relative;
+    z-index: 1;
   }
 
   &__subtitle,
   .section-subtitle {
     text-align: center;
-    color: #425247;
-    opacity: 0.92;
-    margin: 0 0 18px;
+    color: var(--text-secondary);
+    margin: 0 0 var(--space-12);
+    position: relative;
+    z-index: 1;
   }
 
   &__grid,
   .contact-grid {
     display: grid;
-    grid-template-columns: repeat(12, 1fr);
-    gap: clamp(14px, 2vw, 22px);
-    max-width: 1100px;
+    grid-template-columns: 1fr;
+    gap: var(--space-6);
+    max-width: 1400px;
     margin: 0 auto;
+    position: relative;
+    z-index: 1;
+
+    @media (min-width: 1024px) {
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: var(--space-8);
+    }
   }
 }
 
-/* Card variants are defined in components/_card.scss */
+// =============================================================================
+// CONTACT GRID ANIMATIONS
+// =============================================================================
+
+@keyframes contactGradientFloat {
+  0%, 100% {
+    opacity: 0.3;
+    transform: translate(0, 0) scale(1);
+  }
+  50% {
+    opacity: 0.5;
+    transform: translate(10px, -10px) scale(1.05);
+  }
+}

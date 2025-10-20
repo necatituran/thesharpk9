@@ -1,0 +1,13 @@
+// =============================================================================
+// HEADER SPACER - Account for fixed header
+// =============================================================================
+
+// Add padding to body to account for fixed header
+body {
+    padding-top: 120px !important; // Utility bar (48px) + Main bar (~60px) + margin
+}
+
+// Adjust when header is scrolled
+body.scrolled {
+    padding-top: 100px !important;
+}

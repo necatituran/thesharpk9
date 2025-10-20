@@ -1,153 +1,480 @@
-﻿/* =============================================== */
-/*               COMPONENT / CARD                  */
-/* =============================================== */
+// =============================================================================
+// COMPONENT / CARD - 3D Claymorphism Contact Cards
+// =============================================================================
+
 .c-card {
   position: relative;
   overflow: hidden;
-  background: rgba(255, 255, 255, 0.7);
-  border: 1px solid rgba(31, 61, 43, 0.10);
-  border-radius: 18px;
-  backdrop-filter: blur(6px);
-  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.10);
-  padding: clamp(14px, 2vw, 18px);
-  transition: var(--transition);
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.98) 0%,
+    rgba(250, 247, 242, 0.95) 100%
+  );
+  border-radius: var(--radius-2xl);
+  padding: var(--space-6);
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
   display: grid;
-  gap: 18px;
+  gap: var(--space-4);
+
+  @media (min-width: 900px) {
+    padding: var(--space-8);
+    gap: var(--space-5);
+  }
+
+  // 3D Claymorphic shadow - raised appearance
+  box-shadow:
+    inset 0 2px 6px rgba(255, 255, 255, 0.8),
+    inset 0 -2px 4px rgba(58, 53, 46, 0.06),
+    0 8px 16px rgba(58, 53, 46, 0.1),
+    0 16px 32px rgba(58, 53, 46, 0.08),
+    0 0 0 1px rgba(124, 152, 133, 0.08);
+
+  // Glossy highlight overlay
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 40%;
+    background: linear-gradient(
+      to bottom,
+      rgba(255, 255, 255, 0.4) 0%,
+      transparent 100%
+    );
+    border-radius: var(--radius-2xl) var(--radius-2xl) 0 0;
+    pointer-events: none;
+    z-index: 1;
+  }
 
   &:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 22px 48px rgba(0, 0, 0, 0.16);
+    transform: translateY(-6px);
+    box-shadow:
+      inset 0 3px 8px rgba(255, 255, 255, 0.9),
+      inset 0 -2px 4px rgba(58, 53, 46, 0.05),
+      0 12px 24px rgba(58, 53, 46, 0.12),
+      0 24px 48px rgba(58, 53, 46, 0.1),
+      0 0 0 1px rgba(124, 152, 133, 0.12),
+      0 0 40px rgba(124, 152, 133, 0.15);
   }
 
-  &--benefits,
-  &.c-benefits {
-    background: linear-gradient(180deg, rgba(255, 255, 255, 0.85), rgba(255, 255, 255, 0.65));
-  }
-
-  &--info,
-  &.c-info {
-    display: grid;
-    gap: 16px;
-  }
-
+  // Form card - takes full width on mobile, left side on desktop
   &--form,
   &.c-form {
     display: grid;
-    gap: 16px;
+    gap: var(--space-4);
+    order: 1;
+
+    @media (min-width: 1024px) {
+      order: 0;
+    }
+
+    // Enhanced glow for form
+    background: linear-gradient(
+      135deg,
+      rgba(255, 255, 255, 1) 0%,
+      rgba(228, 168, 83, 0.05) 50%,
+      rgba(250, 247, 242, 0.98) 100%
+    );
   }
 
+  // Info sidebar - contains benefits and contact info
+  &--info-sidebar {
+    display: grid;
+    gap: var(--space-6);
+    grid-auto-rows: max-content;
+    order: 0;
+
+    @media (min-width: 1024px) {
+      order: 1;
+    }
+  }
+
+  // Benefits card - compact version
+  &--benefits,
+  &.c-benefits {
+    background: linear-gradient(
+      135deg,
+      rgba(255, 255, 255, 0.98) 0%,
+      rgba(163, 191, 176, 0.08) 50%,
+      rgba(250, 247, 242, 0.95) 100%
+    );
+  }
+
+  // Info card - compact version
+  &--info,
+  &.c-info {
+    display: grid;
+    gap: var(--space-4);
+  }
+
+  // Card title
   &__title,
   .c-title {
-    font-weight: 800;
-    color: var(--green-900);
-    margin: 0;
+    font-family: var(--font-display);
+    font-size: var(--text-xl);
+    font-weight: var(--font-bold);
+    color: var(--text-primary);
+    margin: 0 0 var(--space-4) 0;
+    position: relative;
+    z-index: 2;
+    padding-bottom: var(--space-3);
+
+    @media (min-width: 900px) {
+      font-size: var(--text-2xl);
+    }
+
+    // Decorative underline
+    &::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 50px;
+      height: 3px;
+      background: linear-gradient(
+        90deg,
+        var(--primary) 0%,
+        var(--secondary) 100%
+      );
+      border-radius: var(--radius-full);
+    }
   }
 
+  // List styling
   &__list,
   .c-list {
     list-style: none;
     padding: 0;
     margin: 0;
     display: grid;
-    gap: 8px;
-    color: var(--text);
-    font-size: 0.94rem;
+    gap: var(--space-2);
+    color: var(--text-primary);
+    font-size: var(--text-sm);
+    position: relative;
+    z-index: 2;
+
+    @media (min-width: 900px) {
+      gap: var(--space-3);
+      font-size: var(--text-base);
+    }
 
     li {
       display: grid;
-      grid-template-columns: 18px 1fr;
+      grid-template-columns: 20px 1fr;
       align-items: start;
-      gap: 8px;
+      gap: var(--space-2);
+      transition: transform 0.2s ease;
+
+      &:hover {
+        transform: translateX(4px);
+      }
     }
 
     li::before {
-      content: "";
-      width: 10px;
-      height: 10px;
-      margin-top: 6px;
-      border-radius: 50%;
-      background: radial-gradient(circle at 30% 30%, #fff 0%, var(--gold-500) 60%);
-      box-shadow: 0 0 0 2px rgba(229, 179, 1, 0.35);
+      content: '';
+      width: 12px;
+      height: 12px;
+      margin-top: 4px;
+      border-radius: var(--radius-full);
+      background: linear-gradient(
+        135deg,
+        var(--secondary-light) 0%,
+        var(--secondary) 100%
+      );
+      box-shadow:
+        inset 0 1px 2px rgba(255, 255, 255, 0.6),
+        0 2px 4px rgba(228, 168, 83, 0.3),
+        0 0 8px rgba(228, 168, 83, 0.2);
     }
   }
 
+  // Pill badge
   &__pill,
   .c-pill {
-    display: inline-grid;
-    grid-auto-flow: column;
-    gap: 8px;
+    display: inline-flex;
     align-items: center;
-    background: linear-gradient(180deg, rgba(229, 179, 1, 0.18), rgba(229, 179, 1, 0.36));
-    border: 1px solid rgba(229, 179, 1, 0.45);
-    color: var(--green-900);
-    border-radius: 999px;
-    padding: 6px 10px;
-    font-weight: 800;
-    font-size: 0.83rem;
+    gap: var(--space-2);
+    background: linear-gradient(
+      135deg,
+      rgba(228, 168, 83, 0.2) 0%,
+      rgba(228, 168, 83, 0.12) 100%
+    );
+    border-radius: var(--radius-full);
+    padding: var(--space-2) var(--space-4);
+    font-weight: var(--font-bold);
+    font-size: var(--text-sm);
+    color: var(--text-primary);
+    position: relative;
+    z-index: 2;
+    width: fit-content;
+
+    // Clay pill shadow
+    box-shadow:
+      inset 0 1px 2px rgba(255, 255, 255, 0.6),
+      0 2px 4px rgba(228, 168, 83, 0.2),
+      0 4px 8px rgba(228, 168, 83, 0.1);
 
     .g-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: var(--green-900);
+      width: 10px;
+      height: 10px;
+      border-radius: var(--radius-full);
+      background: var(--primary);
+      animation: pillDotPulse 2s ease-in-out infinite;
+      box-shadow: 0 0 8px rgba(124, 152, 133, 0.6);
     }
   }
 
+  // Rows container
   &__rows,
   .c-rows {
     display: grid;
-    gap: 6px;
+    gap: var(--space-3);
     margin: 0;
+    position: relative;
+    z-index: 2;
   }
 
+  // Individual row
   &__row,
   .c-row {
     display: flex;
-    gap: 8px;
+    gap: var(--space-3);
     align-items: center;
-    color: var(--text);
+    color: var(--text-primary);
     text-decoration: none;
-    font-weight: 700;
+    font-weight: var(--font-semibold);
+    font-size: var(--text-base);
+    padding: var(--space-2);
+    border-radius: var(--radius-md);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+
+    span {
+      font-size: var(--text-xl);
+      width: 28px;
+      text-align: center;
+    }
 
     &:hover {
-      text-decoration: underline;
+      color: var(--primary);
+      background: rgba(124, 152, 133, 0.06);
+      transform: translateX(4px);
     }
   }
 
+  // Map card
   &__map,
   .map-card {
-    border-radius: 14px;
+    border-radius: var(--radius-lg);
     overflow: hidden;
-    border: 1px solid rgba(31, 61, 43, 0.06);
+    position: relative;
+    z-index: 2;
+
+    // 3D frame effect
+    box-shadow:
+      inset 0 2px 4px rgba(255, 255, 255, 0.6),
+      0 4px 8px rgba(58, 53, 46, 0.1),
+      0 8px 16px rgba(58, 53, 46, 0.06);
 
     img {
       display: block;
       width: 100%;
       height: auto;
+      transition: transform 0.3s ease;
+    }
+
+    &:hover img {
+      transform: scale(1.05);
     }
   }
 }
 
+// =============================================================================
+// FORM GRID & FIELDS - Enhanced Clay Input Fields
+// =============================================================================
+
 .c-card .f-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-  gap: 12px;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: var(--space-4);
+  position: relative;
+  z-index: 2;
 }
 
 .c-card .f-field {
   display: grid;
-  gap: 6px;
-  font-size: 0.9rem;
+  gap: var(--space-2);
+  font-size: var(--text-sm);
+  font-weight: var(--font-medium);
+  color: var(--text-primary);
+
+  span {
+    font-weight: var(--font-semibold);
+  }
+
+  input,
+  textarea {
+    width: 100%;
+    padding: var(--space-3) var(--space-4);
+    border-radius: var(--radius-lg);
+    border: 2px solid rgba(124, 152, 133, 0.15);
+    background: linear-gradient(
+      135deg,
+      rgba(255, 255, 255, 0.95) 0%,
+      rgba(250, 247, 242, 0.9) 100%
+    );
+    font-family: var(--font-body);
+    font-size: var(--text-base);
+    color: var(--text-primary);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+
+    // Inset shadow for depth
+    box-shadow:
+      inset 0 2px 4px rgba(58, 53, 46, 0.08),
+      0 1px 2px rgba(255, 255, 255, 0.8);
+
+    &::placeholder {
+      color: var(--text-muted);
+    }
+
+    &:focus {
+      outline: none;
+      border-color: var(--primary);
+      background: rgba(255, 255, 255, 1);
+      box-shadow:
+        inset 0 2px 4px rgba(124, 152, 133, 0.1),
+        0 0 0 3px rgba(124, 152, 133, 0.1),
+        0 4px 12px rgba(124, 152, 133, 0.15);
+      transform: translateY(-1px);
+    }
+
+    &:hover {
+      border-color: rgba(124, 152, 133, 0.25);
+    }
+  }
+
+  textarea {
+    resize: vertical;
+    min-height: 100px;
+  }
 }
 
+.f-span2 {
+  grid-column: span 2;
+}
+
+// Consent checkbox
 .c-card .f-consent {
-  display: grid;
-  gap: 8px;
-  font-size: 0.85rem;
+  display: flex;
+  gap: var(--space-3);
+  align-items: flex-start;
+  font-size: var(--text-sm);
+  color: var(--text-secondary);
+  position: relative;
+  z-index: 2;
+
+  input[type="checkbox"] {
+    width: 20px;
+    height: 20px;
+    margin-top: 2px;
+    cursor: pointer;
+    accent-color: var(--primary);
+  }
+
+  label {
+    flex: 1;
+    cursor: pointer;
+
+    a {
+      color: var(--primary);
+      text-decoration: underline;
+
+      &:hover {
+        color: var(--primary-dark);
+      }
+    }
+  }
 }
 
+// Submit button
+.c-card .f-submit {
+  width: 100%;
+  position: relative;
+  z-index: 2;
+  font-size: var(--text-lg);
+  padding: var(--space-4) var(--space-6);
+
+  // Enhanced 3D button
+  box-shadow:
+    inset 0 2px 4px rgba(255, 255, 255, 0.5),
+    0 6px 12px rgba(58, 53, 46, 0.15),
+    0 12px 24px rgba(58, 53, 46, 0.1);
+
+  &:hover {
+    transform: translateY(-3px) scale(1.02);
+    box-shadow:
+      inset 0 3px 6px rgba(255, 255, 255, 0.6),
+      0 8px 16px rgba(58, 53, 46, 0.18),
+      0 16px 32px rgba(58, 53, 46, 0.12),
+      0 0 30px rgba(228, 168, 83, 0.3);
+  }
+
+  &:active {
+    transform: translateY(-1px) scale(1);
+  }
+}
+
+// Form note
 .c-card .f-note {
-  font-size: 0.85rem;
-  color: rgba(33, 45, 38, 0.85);
+  font-size: var(--text-sm);
+  color: var(--text-secondary);
   margin: 0;
+  text-align: center;
+  position: relative;
+  z-index: 2;
+
+  strong {
+    color: var(--text-primary);
+    font-weight: var(--font-bold);
+  }
+}
+
+// =============================================================================
+// ANIMATIONS
+// =============================================================================
+
+@keyframes pillDotPulse {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.7;
+    transform: scale(1.2);
+  }
+}
+
+// =============================================================================
+// REDUCED MOTION
+// =============================================================================
+
+@media (prefers-reduced-motion: reduce) {
+  .c-card,
+  .c-card input,
+  .c-card textarea,
+  .c-card .f-submit,
+  .c-card .c-row,
+  .c-card .c-list li {
+    transition: none;
+    animation: none;
+  }
+
+  .c-card:hover,
+  .c-card input:focus {
+    transform: none;
+  }
+
+  .c-pill .g-dot {
+    animation: none;
+  }
 }

@@ -84,7 +84,7 @@
                         alt="The Sharp K9 Wordmark" class="site-header__logo">
                 </a>
                 <nav class="site-nav" aria-label="Primary">
-                    <a href="<?php echo esc_url(home_url('/')); ?>" class="site-nav__item">Home</a>
+                    <a href="<?php echo esc_url(home_url('/')); ?>" class="site-nav__item <?php echo (is_front_page()) ? 'active' : ''; ?>" <?php echo (is_front_page()) ? 'aria-current="page"' : ''; ?>>Home</a>
                     <a href="#services" class="site-nav__item">Our Services</a>
                     <a href="#caretakers" class="site-nav__item">Caretakers</a>
                     <a href="#trainers" class="site-nav__item">Trainers</a>
@@ -109,7 +109,7 @@
                 <i class="fas fa-times" aria-hidden="true"></i>
             </button>
             <nav class="site-nav site-nav--mobile" aria-label="Mobile">
-                <a href="<?php echo esc_url(home_url('/')); ?>" class="site-nav__item">Home</a>
+                <a href="<?php echo esc_url(home_url('/')); ?>" class="site-nav__item <?php echo (is_front_page()) ? 'active' : ''; ?>">Home</a>
                 <a href="#services" class="site-nav__item">Our Services</a>
                 <a href="#caretakers" class="site-nav__item">Caretakers</a>
                 <a href="#trainers" class="site-nav__item">Trainers</a>

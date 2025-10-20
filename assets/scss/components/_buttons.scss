@@ -16,8 +16,13 @@
     font-weight: var(--font-semibold);
     line-height: 1;
     text-align: center;
-    text-decoration: none;
+    text-decoration: none !important;
     white-space: nowrap;
+
+    &:hover,
+    &:focus {
+        text-decoration: none !important;
+    }
     border: none;
     border-radius: var(--radius-lg);
     cursor: pointer;

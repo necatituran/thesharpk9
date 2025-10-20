@@ -1,5 +1,6 @@
 // =============================================================================
 // 3D CLAYMORPHISM SERVICE CARDS
+// Layout: Green Clay Top -> Video -> Cream Bottom -> Gold Button Strip
 // =============================================================================
 
 // =============================================================================
@@ -9,24 +10,18 @@
     position: relative;
     display: flex;
     flex-direction: column;
-    background: var(--surface-raised);
+    background: transparent;
     border-radius: var(--radius-xl);
     overflow: hidden;
     transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
-    text-decoration: none;
+    text-decoration: none !important;
     color: inherit;
 
     // 3D Clay Shadows - Layered for depth
     box-shadow:
-        // Inner shadow for concave effect
-        inset 0 1px 2px rgba(255, 255, 255, 0.8),
-        inset 0 -1px 2px rgba(0, 0, 0, 0.05),
-        // Mid-level depth
         0 4px 8px rgba(58, 53, 46, 0.08),
         0 8px 16px rgba(58, 53, 46, 0.1),
-        // Deep shadow for 3D pop
         0 16px 32px rgba(58, 53, 46, 0.12),
-        // Ambient shadow
         0 2px 4px rgba(58, 53, 46, 0.06);
 
     // 3D Transform base
@@ -35,43 +30,83 @@
     backface-visibility: hidden;
     will-change: transform, box-shadow;
 
-    // Hover State - Card lifts and rotates slightly
+    // Prevent any text decoration
+    * {
+        text-decoration: none !important;
+    }
+
+    // Hover State - Card lifts with shine effect
     &:hover {
-        transform: translateY(-12px) scale(1.02);
+        transform: translateY(-8px) scale(1.03);
+        text-decoration: none !important;
         box-shadow:
-            inset 0 1px 3px rgba(255, 255, 255, 0.9),
-            inset 0 -1px 3px rgba(0, 0, 0, 0.06),
             0 8px 16px rgba(58, 53, 46, 0.1),
             0 16px 32px rgba(58, 53, 46, 0.15),
             0 32px 64px rgba(58, 53, 46, 0.2),
             0 4px 8px rgba(58, 53, 46, 0.08);
 
-        .service-card__icon {
-            transform: translateY(-8px) scale(1.1) rotateY(10deg);
+        .service-card__top {
+            &::after {
+                opacity: 1;
+            }
         }
 
         .service-card__learn-more {
-            background: var(--clay-gradient-primary);
-            color: var(--text-inverse);
+            background: linear-gradient(135deg, #F0C878 0%, #E4A853 100%);
+            box-shadow:
+                inset 0 2px 4px rgba(255, 255, 255, 0.9),
+                inset 0 -2px 4px rgba(0, 0, 0, 0.08),
+                0 6px 12px rgba(228, 168, 83, 0.4);
         }
     }
 
     // Active/Press State
     &:active {
-        transform: translateY(-6px) scale(1);
+        transform: translateY(-4px) scale(1.01);
         transition-duration: 0.1s;
     }
 }
 
 // =============================================================================
-// VIDEO BACKGROUND (Optional)
+// TOP SECTION - Green Claymorphism with Title
+// =============================================================================
+.service-card__top {
+    position: relative;
+    background: var(--clay-gradient-primary);
+    padding: var(--space-6) var(--space-6) var(--space-5) var(--space-6);
+    overflow: hidden;
+
+    // Inner clay glow
+    box-shadow:
+        inset 0 2px 4px rgba(255, 255, 255, 0.3),
+        inset 0 -2px 4px rgba(0, 0, 0, 0.1);
+
+    // Shine effect on hover
+    &::after {
+        content: '';
+        position: absolute;
+        top: -50%;
+        left: -50%;
+        width: 200%;
+        height: 200%;
+        background: radial-gradient(
+            circle at center,
+            rgba(255, 255, 255, 0.2) 0%,
+            transparent 70%
+        );
+        opacity: 0;
+        transition: opacity 0.4s ease;
+    }
+}
+
+// =============================================================================
+// VIDEO SECTION
 // =============================================================================
 .service-card__video-wrapper {
     position: relative;
     width: 100%;
-    height: 240px;
+    height: 220px;
     overflow: hidden;
-    border-radius: var(--radius-xl) var(--radius-xl) 0 0;
     background: var(--clay-earth);
 
     &::after {
@@ -80,8 +115,9 @@
         inset: 0;
         background: linear-gradient(
             to bottom,
-            transparent 0%,
-            rgba(58, 53, 46, 0.3) 100%
+            rgba(124, 152, 133, 0.1) 0%,
+            transparent 50%,
+            rgba(250, 247, 242, 0.1) 100%
         );
         pointer-events: none;
     }
@@ -96,25 +132,29 @@
 }
 
 .service-card:hover .service-card__video {
-    transform: scale(1.1);
+    transform: scale(1.08);
 }
 
 // =============================================================================
-// CARD CONTENT CONTAINER
+// BOTTOM SECTION - Cream Background with Content
 // =============================================================================
-.service-card__content {
-    padding: var(--space-8);
+.service-card__bottom {
+    background: var(--surface-base);
+    padding: var(--space-6);
     flex: 1;
     display: flex;
     flex-direction: column;
     gap: var(--space-4);
     position: relative;
-    z-index: 1;
+
+    // Subtle inner shadow for depth
+    box-shadow:
+        inset 0 2px 4px rgba(58, 53, 46, 0.05);
 }
 
-// When card has video, adjust content padding
-.service-card--has-video .service-card__content {
-    padding-top: var(--space-6);
+// Legacy content container (now unused, kept for compatibility)
+.service-card__content {
+    display: contents;
 }
 
 // =============================================================================
@@ -166,8 +206,11 @@
     font-weight: var(--font-bold);
     line-height: var(--leading-tight);
     margin: 0;
-    color: var(--text-primary);
+    color: var(--text-inverse);
     font-family: var(--font-display);
+    position: relative;
+    z-index: 1;
+    text-decoration: none !important;
 }
 
 // =============================================================================
@@ -216,7 +259,7 @@
 }
 
 // =============================================================================
-// LEARN MORE BUTTON - Full Width with Clay Effect
+// LEARN MORE BUTTON - Full Width Gold Strip at Bottom
 // =============================================================================
 .service-card__learn-more {
     display: flex;
@@ -224,23 +267,24 @@
     justify-content: center;
     gap: var(--space-2);
     width: 100%;
-    padding: var(--space-4);
+    padding: var(--space-5);
     margin: 0;
     border: none;
-    background: var(--surface-sunken);
-    color: var(--text-primary);
+    background: var(--clay-gradient-secondary);
+    color: var(--clay-dark);
     font-size: var(--text-base);
-    font-weight: var(--font-semibold);
+    font-weight: var(--font-bold);
     font-family: var(--font-body);
     text-align: center;
-    text-decoration: none;
+    text-decoration: none !important;
     position: relative;
+    border-radius: 0 0 var(--radius-xl) var(--radius-xl);
 
-    // Clay button effect
+    // Clay button effect - Gold style
     box-shadow:
-        inset 0 2px 4px rgba(255, 255, 255, 0.3),
+        inset 0 3px 6px rgba(255, 255, 255, 0.8),
         inset 0 -2px 4px rgba(0, 0, 0, 0.1),
-        0 2px 4px rgba(58, 53, 46, 0.08);
+        0 -2px 4px rgba(58, 53, 46, 0.05);
 
     transition: all var(--transition-base);
     cursor: pointer;
@@ -252,16 +296,18 @@
         transition: transform var(--transition-base);
     }
 
-    // Hover state handled by parent .service-card:hover
+    &:hover::after {
+        transform: translateX(4px);
+    }
 }
 
 // =============================================================================
-// BADGE/TAG (Optional)
+// BADGE/TAG (Eyebrow) - Positioned at top right corner
 // =============================================================================
 .service-card__badge {
     position: absolute;
-    top: var(--space-6);
-    right: var(--space-6);
+    top: var(--space-3);
+    right: var(--space-3);
     padding: var(--space-2) var(--space-4);
     background: var(--secondary);
     color: var(--text-primary);
@@ -270,14 +316,23 @@
     text-transform: uppercase;
     letter-spacing: 0.05em;
     border-radius: var(--radius-full);
-    box-shadow: var(--elevation-medium);
-    z-index: 2;
+    z-index: 10;
+
+    // 3D Badge effect
+    box-shadow:
+        inset 0 1px 2px rgba(255, 255, 255, 0.6),
+        0 3px 6px rgba(58, 53, 46, 0.2),
+        0 6px 12px rgba(58, 53, 46, 0.15);
 }
 
 // Badge variants
 .service-card__badge--popular {
-    background: var(--secondary);
+    background: var(--clay-gradient-secondary);
     color: var(--clay-dark);
+    box-shadow:
+        inset 0 1px 2px rgba(255, 255, 255, 0.8),
+        0 3px 6px rgba(228, 168, 83, 0.3),
+        0 6px 12px rgba(228, 168, 83, 0.2);
 }
 
 .service-card__badge--new {
@@ -286,8 +341,13 @@
 }
 
 .service-card__badge--featured {
-    background: var(--clay-gradient-primary);
-    color: var(--text-inverse);
+    background: rgba(250, 247, 242, 0.95);
+    color: var(--clay-dark);
+    border: 2px solid var(--secondary);
+    box-shadow:
+        inset 0 1px 2px rgba(255, 255, 255, 0.8),
+        0 3px 6px rgba(228, 168, 83, 0.3),
+        0 6px 12px rgba(228, 168, 83, 0.2);
 }
 
 // =============================================================================

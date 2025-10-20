@@ -272,24 +272,7 @@
 }
 
 // =============================================================================
-// REDUCED MOTION PREFERENCE
+// REDUCED MOTION PREFERENCE - REMOVED
 // =============================================================================
-
-@media (prefers-reduced-motion: reduce) {
-    :root {
-        --motion-instant: 0ms;
-        --motion-fast: 0ms;
-        --motion-base: 1ms;
-        --motion-slow: 1ms;
-        --motion-slower: 1ms;
-    }
-
-    *,
-    *::before,
-    *::after {
-        animation-duration: 0.01ms !important;
-        animation-iteration-count: 1 !important;
-        transition-duration: 0.01ms !important;
-        scroll-behavior: auto !important;
-    }
-}
+// This was interfering with all animations and transitions
+// Removed to ensure proper animation functionality

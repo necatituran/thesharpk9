@@ -98,6 +98,32 @@ if (!function_exists('petcare_enqueue_assets')) {
             );
         }
 
+        // Enqueue bento-grid.js for animated feature cards
+        $bento_js_rel = '/assets/js/bento-grid.js';
+        $bento_js_path = get_template_directory() . $bento_js_rel;
+        if (file_exists($bento_js_path)) {
+            wp_enqueue_script(
+                'petcare-bento-grid',
+                get_template_directory_uri() . $bento_js_rel,
+                [],
+                filemtime($bento_js_path),
+                true
+            );
+        }
+
+        // Enqueue process-progress.js for scroll-based progress bar
+        $process_js_rel = '/assets/js/process-progress.js';
+        $process_js_path = get_template_directory() . $process_js_rel;
+        if (file_exists($process_js_path)) {
+            wp_enqueue_script(
+                'petcare-process-progress',
+                get_template_directory_uri() . $process_js_rel,
+                [],
+                filemtime($process_js_path),
+                true
+            );
+        }
+
         // Enqueue React islands bundle if available
         $bundle = petcare_get_latest_islands_bundle();
         if ($bundle) {

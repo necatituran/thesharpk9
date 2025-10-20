@@ -1,5 +1,24 @@
 ﻿<footer class="site-footer">
     <div class="container">
+        <!-- Circular Rotating Text Badge -->
+        <div class="footer-circle-badge">
+            <svg class="footer-circle-badge__svg" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                    <path id="circlePath" d="M 100, 100 m -75, 0 a 75,75 0 1,1 150,0 a 75,75 0 1,1 -150,0"/>
+                </defs>
+                <circle cx="100" cy="100" r="75" fill="none" stroke="var(--primary-light)" stroke-width="1" opacity="0.3"/>
+                <text class="footer-circle-badge__text">
+                    <textPath href="#circlePath" startOffset="0%">
+                        Trusted Pet Care • Expert Trainers • DC Metro Area •
+                    </textPath>
+                </text>
+                <g class="footer-circle-badge__icon">
+                    <circle cx="100" cy="100" r="45" fill="var(--secondary)" opacity="0.95"/>
+                    <text x="100" y="110" text-anchor="middle" font-size="40" fill="var(--clay-white)">🐾</text>
+                </g>
+            </svg>
+        </div>
+
         <div class="site-footer__cols">
             <div class="footer-col footer-col--brand">
                 <a class="site-footer__brand-logo shine-logo" href="<?php echo esc_url(home_url('/')); ?>">
