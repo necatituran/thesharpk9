@@ -6,12 +6,19 @@
 
             <!-- Left Column: Text Content -->
             <div class="c-hero-interactive__content">
+                <!-- Eyebrow - pale gray-green, small caps -->
+                <span class="c-hero-interactive__title-pre">WHERE PETS FEEL</span>
+
+                <!-- H1 - "Loved," in satin gold, rest in cream -->
                 <h1 class="c-hero-interactive__title">
-                    <span class="c-hero-interactive__title-pre">Your Pet's</span>
-                    <span class="c-hero-interactive__title-main">Second Home</span>
+                    <span class="c-hero-interactive__title-main">
+                        <span class="gold-word">Loved,</span> Trained & Protected
+                    </span>
                 </h1>
+
+                <!-- Paragraph - short, 2 lines -->
                 <p class="c-hero-interactive__subtitle">
-                    Where professional care meets family love. Trainer-led services, certified caretakers, and genuine companionship for your furry family.
+                    Professional training, certified care, and genuine love—delivered by experts who treat your pet like family.
                 </p>
                 <div class="c-hero-interactive__ctas">
                     <a href="tel:2404154103" class="c-hero-interactive__cta c-hero-interactive__cta--primary">
