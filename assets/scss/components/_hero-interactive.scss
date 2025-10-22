@@ -1,18 +1,15 @@
 /* =============================================================================
-   HERO - "Edge-to-Edge Panel" Premium Pet Care
+   HERO - "Editorial Split + Golden Thread" Premium Pet Care
 
-   Design Concept - Option D:
-   - Bold and cinematic aesthetic
-   - Single color deep green background
-   - Large rounded panel on right, edge-to-edge (sticks to right edge of screen)
-   - Video/tilt inside panel
-   - Text on left, aligned with panel edge - strong grid
-   - H1: Large but compact; line endings create visual rhythm with panel edge
-   - Primary CTA: Gold, Secondary: Glass
-   - CTAs horizontally aligned with panel bottom line
-   - Movement: Soft vertical spotlight sweep inside panel (very slow)
-   - Hover: 1px gold line appears/disappears on panel edge (subtle)
-   - Why it works: Minimal, very chic, "corporate premium"
+   Design Concept - Golden Thread:
+   - Premium magazine cover + jewelry brand aesthetic
+   - Cream / deep green vertical split
+   - Divider is NOT straight - thin curved golden thread
+   - Golden thread is NOT static - very slow "light shimmer" flowing through
+   - Feeling: Premium magazine + jewelry brand
+   - CTA area: Clear on cream side
+   - Green side: Stage role for video
+   - Why showroom-worthy? Split + single gold detail = minimalist but dramatic emphasis
    ============================================================================= */
 
 .c-hero-interactive {
@@ -24,69 +21,131 @@
   overflow: hidden;
   isolation: isolate;
 
-  /* SINGLE DEEP GREEN BACKGROUND */
+  /* VERTICAL SPLIT BACKGROUND - Cream left / Green right */
   &::before {
     content: "";
     position: absolute;
     inset: 0;
     z-index: 0;
-    background: #14532d; // Solid green-900, no gradients
+    background: #FDFBF7; // Cream base (left 60%)
   }
 
-  /* CONTAINER - Strong grid alignment */
+  /* GREEN RIGHT SIDE (40%) */
+  &::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    right: 0;
+    width: 40%;
+    z-index: 0;
+    background: #14532d; // Deep green-900
+  }
+
+  /* THIN CURVED GOLDEN THREAD DIVIDER (light flows through - NOT static) */
+  .golden-thread {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 60%;
+    width: 2px;
+    z-index: 5;
+
+    // Curved path using transform
+    transform-origin: center;
+
+    // Base golden color
+    background: linear-gradient(
+      180deg,
+      rgba(232, 184, 109, 0.3) 0%,
+      rgba(232, 184, 109, 0.8) 20%,
+      rgba(244, 212, 160, 1) 50%,
+      rgba(232, 184, 109, 0.8) 80%,
+      rgba(232, 184, 109, 0.3) 100%
+    );
+
+    // Slight curve using clip-path
+    clip-path: path('M 1,0 Q 3,300 1,600 Q -1,900 1,1200');
+
+    // LIGHT SHIMMER flowing through (very slow)
+    &::before {
+      content: "";
+      position: absolute;
+      top: -50%;
+      left: -200%;
+      width: 500%;
+      height: 150%;
+      background: linear-gradient(
+        180deg,
+        transparent 0%,
+        transparent 40%,
+        rgba(255, 255, 255, 0.8) 50%,
+        transparent 60%,
+        transparent 100%
+      );
+      animation: goldenShimmer 6s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    // Subtle glow around thread
+    filter: drop-shadow(0 0 3px rgba(232, 184, 109, 0.6))
+            drop-shadow(0 0 6px rgba(232, 184, 109, 0.4));
+  }
+
+  /* CONTAINER - Asymmetric for split */
   &__container {
     position: relative;
     z-index: 2;
     width: 100%;
-    max-width: 1600px; // Wider for edge-to-edge effect
+    max-width: 1400px;
     margin: 0 auto;
-    padding: clamp(70px, 14vh, 160px) 0 clamp(70px, 14vh, 160px) clamp(40px, 5vw, 80px);
+    padding: clamp(70px, 14vh, 160px) clamp(24px, 4.5vw, 64px);
     display: grid;
-    grid-template-columns: 1fr 1.1fr; // Right panel slightly larger
+    grid-template-columns: 1.35fr 1fr; // Cream side wider
     gap: clamp(60px, 8vw, 100px);
     align-items: center;
   }
 
   /* =========================================================================
-     LEFT COLUMN - TEXT aligned with panel edge (strong grid)
+     LEFT COLUMN (CREAM SIDE) - TEXT + CTAs - Clear visibility
      ========================================================================= */
   &__content {
     position: relative;
     z-index: 15;
     max-width: 640px;
     text-align: left;
-    padding-right: clamp(20px, 3vw, 40px);
+    padding-right: clamp(30px, 4vw, 50px); // Extra space from golden thread
   }
 
-  /* EYEBROW */
+  /* EYEBROW - Sage green on cream */
   &__title-pre {
     display: block;
     font-size: clamp(0.7rem, 1.7vw, 0.88rem);
     font-weight: 600;
-    color: rgba(163, 191, 176, 0.8);
+    color: #7C9885; // Sage green
     text-transform: uppercase;
-    letter-spacing: 0.2em;
+    letter-spacing: 0.22em;
     margin-bottom: clamp(14px, 2.2vh, 20px);
     opacity: 0;
     transform: translateY(18px);
-    animation: edgeFadeUp 0.35s cubic-bezier(0.22, 1, 0.36, 1) forwards 0.1s;
+    animation: goldenFadeUp 0.35s cubic-bezier(0.22, 1, 0.36, 1) forwards 0.1s;
   }
 
-  /* H1 - Large but compact, line endings create rhythm with panel */
+  /* H1 - Premium jewelry aesthetic */
   &__title {
     font-family: 'Clash Display', 'Bricolage Grotesque', 'Poppins', sans-serif;
     font-weight: 800;
-    font-size: clamp(2.9rem, 6.8vw, 6.4rem);
-    line-height: 1.05;
-    letter-spacing: -0.042em;
+    font-size: clamp(2.9rem, 6.8vw, 6.5rem);
+    line-height: 1.02; // Very tight for jewelry elegance
+    letter-spacing: -0.045em;
     margin-bottom: clamp(24px, 4vh, 38px);
     opacity: 0;
     transform: translateY(25px);
-    animation: edgeFadeUp 0.4s cubic-bezier(0.22, 1, 0.36, 1) forwards 0.2s;
-    color: #FDFBF7; // Cream/white
+    animation: goldenFadeUp 0.4s cubic-bezier(0.22, 1, 0.36, 1) forwards 0.2s;
+    color: #0D2818; // Dark green on cream
   }
 
-  /* H1 MAIN - "Loved," gold */
+  /* H1 MAIN - "Loved," gold, rest dark green */
   &__title-main {
     display: block;
 
@@ -100,25 +159,28 @@
       -webkit-background-clip: text;
       background-clip: text;
       -webkit-text-fill-color: transparent;
+
+      // Subtle glow matching golden thread
+      filter: drop-shadow(0 2px 4px rgba(232, 184, 109, 0.3));
     }
   }
 
-  /* PARAGRAPH */
+  /* PARAGRAPH - Dark green for high contrast */
   &__subtitle {
     font-size: clamp(1rem, 1.55vw, 1.22rem);
     font-weight: 400;
-    color: rgba(253, 251, 247, 0.88);
-    margin-bottom: clamp(34px, 5.5vh, 52px);
-    max-width: 58ch;
-    line-height: 1.7;
-    letter-spacing: 0.01em;
+    color: #0f3a1f; // Dark green
+    margin-bottom: clamp(36px, 5.5vh, 52px);
+    max-width: 56ch;
+    line-height: 1.75;
+    letter-spacing: 0.012em;
     opacity: 0;
     transform: translateY(22px);
-    animation: edgeFadeUp 0.35s cubic-bezier(0.22, 1, 0.36, 1) forwards 0.35s;
+    animation: goldenFadeUp 0.35s cubic-bezier(0.22, 1, 0.36, 1) forwards 0.35s;
   }
 
   /* =========================================================================
-     CTA BUTTONS - Horizontally aligned with panel bottom line
+     CTA BUTTONS - Clear on cream side
      ========================================================================= */
   &__ctas {
     display: flex;
@@ -126,7 +188,7 @@
     flex-wrap: wrap;
     opacity: 0;
     transform: translateY(20px);
-    animation: edgeFadeUp 0.3s cubic-bezier(0.22, 1, 0.36, 1) forwards 0.5s;
+    animation: goldenFadeUp 0.3s cubic-bezier(0.22, 1, 0.36, 1) forwards 0.5s;
   }
 
   &__cta {
@@ -134,7 +196,7 @@
     display: inline-flex;
     align-items: center;
     gap: 11px;
-    padding: 18px 40px; // Slightly larger for bold aesthetic
+    padding: 18px 40px;
     font-size: 1.08rem;
     font-weight: 700;
     border-radius: 50px;
@@ -142,7 +204,7 @@
     cursor: pointer;
     transition: all 0.3s cubic-bezier(0.23, 1, 0.32, 1);
     isolation: isolate;
-    letter-spacing: 0.008em;
+    letter-spacing: 0.01em;
 
     .cta-icon,
     .cta-arrow {
@@ -152,26 +214,46 @@
       transition: transform 0.3s cubic-bezier(0.23, 1, 0.32, 1);
     }
 
-    /* PRIMARY - Gold */
+    /* PRIMARY - Gold (matches thread) */
     &--primary {
       background: linear-gradient(140deg, #E8B86D 0%, #D4A560 100%);
       color: #0D2818;
       border: none;
 
       box-shadow:
-        0 4px 12px rgba(0, 0, 0, 0.2),
+        0 4px 12px rgba(0, 0, 0, 0.15),
         0 6px 24px rgba(232, 184, 109, 0.3);
+
+      // Subtle shimmer matching golden thread
+      &::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(
+          90deg,
+          transparent 0%,
+          rgba(255, 255, 255, 0.4) 50%,
+          transparent 100%
+        );
+        animation: ctaGoldenShimmer 4s ease-in-out infinite;
+        pointer-events: none;
+        border-radius: inherit;
+      }
 
       &:hover {
         transform: translateY(-3px) scale(1.02);
         background: linear-gradient(140deg, #F0C78A 0%, #E8B86D 100%);
 
         box-shadow:
-          0 6px 16px rgba(0, 0, 0, 0.24),
-          0 10px 32px rgba(232, 184, 109, 0.38);
+          0 6px 16px rgba(0, 0, 0, 0.2),
+          0 10px 32px rgba(232, 184, 109, 0.38),
+          0 0 20px rgba(232, 184, 109, 0.3); // Glow
 
         .cta-icon {
-          animation: phoneRingEdge 0.4s cubic-bezier(0.34, 1.1, 0.64, 1);
+          animation: phoneRingGolden 0.4s cubic-bezier(0.34, 1.1, 0.64, 1);
         }
       }
 
@@ -180,31 +262,22 @@
       }
     }
 
-    /* SECONDARY - Glass */
+    /* SECONDARY - Green outline (cream background) */
     &--secondary {
-      background: linear-gradient(140deg,
-        rgba(200, 185, 157, 0.14) 0%,
-        rgba(200, 185, 157, 0.09) 100%
-      );
-      backdrop-filter: blur(12px) saturate(110%);
-      color: #FDFBF7;
-      border: 1.5px solid rgba(253, 251, 247, 0.24);
+      background: transparent;
+      color: #14532d;
+      border: 2px solid #7C9885;
 
-      box-shadow:
-        inset 0 1px 3px rgba(255, 255, 255, 0.1),
-        0 3px 10px rgba(0, 0, 0, 0.15);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
 
       &:hover {
         transform: translateY(-3px) scale(1.02);
-        background: linear-gradient(140deg,
-          rgba(200, 185, 157, 0.24) 0%,
-          rgba(200, 185, 157, 0.18) 100%
-        );
-        border-color: rgba(253, 251, 247, 0.34);
+        background: rgba(124, 152, 133, 0.08);
+        border-color: #14532d;
 
         box-shadow:
-          inset 0 1px 4px rgba(255, 255, 255, 0.18),
-          0 5px 14px rgba(0, 0, 0, 0.2);
+          0 4px 12px rgba(0, 0, 0, 0.12),
+          0 0 0 1px rgba(124, 152, 133, 0.2);
 
         .cta-arrow {
           transform: translateX(4px);
@@ -218,96 +291,76 @@
   }
 
   /* =========================================================================
-     RIGHT COLUMN - EDGE-TO-EDGE PANEL (sticks to right screen edge)
+     RIGHT COLUMN (GREEN SIDE) - VIDEO - Stage role
      ========================================================================= */
   &__video-column {
     position: relative;
     z-index: 10;
     display: flex;
     align-items: center;
-    justify-content: flex-end; // Align to right
-    margin-right: -80px; // Extend beyond container to screen edge
-    padding-right: 80px; // Compensate for margin
+    justify-content: center;
+    perspective: 1200px;
   }
 
   &__video-card {
     position: relative;
     width: 100%;
-    max-width: 680px;
+    max-width: 580px;
     aspect-ratio: 1;
-    border-radius: 40px 0 0 40px; // Rounded left corners, straight right edge
+    border-radius: 36px;
     overflow: hidden;
     cursor: pointer;
 
-    // Dark panel with depth
+    // Dark green panel (blends with background)
     background: linear-gradient(
       135deg,
-      #0f3a1f 0%,
-      #0a2914 100%
+      #14532d 0%,
+      #0f3a1f 100%
     );
 
-    // NO right border (edge-to-edge effect)
-    border: 1px solid rgba(124, 152, 133, 0.25);
-    border-right: none;
+    border: 1px solid rgba(124, 152, 133, 0.3);
 
     box-shadow:
       inset 0 1px 4px rgba(163, 191, 176, 0.08),
-      -8px 8px 24px rgba(0, 0, 0, 0.3),
-      -16px 16px 48px rgba(0, 0, 0, 0.25),
-      -32px 32px 96px rgba(0, 0, 0, 0.2);
+      0 6px 18px rgba(20, 83, 45, 0.35),
+      0 14px 40px rgba(20, 83, 45, 0.28),
+      0 28px 80px rgba(0, 0, 0, 0.3);
 
     transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
     transform-style: preserve-3d;
     will-change: transform;
 
-    // VERTICAL SPOTLIGHT SWEEP inside panel (very slow)
+    // Subtle golden reflection on left edge (catches light from thread)
     &::before {
       content: "";
       position: absolute;
-      top: -100%;
-      left: 0;
-      width: 100%;
-      height: 50%;
-      background: linear-gradient(
-        180deg,
-        transparent 0%,
-        rgba(163, 191, 176, 0.12) 50%,
-        transparent 100%
-      );
-      animation: spotlightSweep 12s ease-in-out infinite;
-      pointer-events: none;
-      z-index: 1;
-    }
-
-    // 1PX GOLD LINE on left edge (appears on hover - SUBTLE)
-    &::after {
-      content: "";
-      position: absolute;
-      top: 5%;
+      top: 20%;
       left: 0;
       width: 1px;
-      height: 90%;
+      height: 60%;
       background: linear-gradient(
         180deg,
         transparent 0%,
-        rgba(232, 184, 109, 0.8) 50%,
+        rgba(232, 184, 109, 0.4) 50%,
         transparent 100%
       );
-      opacity: 0;
-      transition: opacity 0.4s cubic-bezier(0.23, 1, 0.32, 1);
-      z-index: 3;
+      z-index: 1;
+      opacity: 0.6;
     }
 
     &:hover {
+      transform: translateY(-2px);
+      border-color: rgba(163, 191, 176, 0.4);
+
       box-shadow:
         inset 0 1px 5px rgba(163, 191, 176, 0.12),
-        -10px 10px 30px rgba(0, 0, 0, 0.35),
-        -20px 20px 60px rgba(0, 0, 0, 0.3),
-        -40px 40px 120px rgba(0, 0, 0, 0.25);
+        0 8px 22px rgba(20, 83, 45, 0.4),
+        0 18px 52px rgba(20, 83, 45, 0.32),
+        0 36px 100px rgba(0, 0, 0, 0.35);
 
-      // Gold line appears on hover
-      &::after {
-        opacity: 1;
+      // Golden reflection brightens
+      &::before {
+        opacity: 0.9;
       }
     }
   }
@@ -323,33 +376,103 @@
   }
 }
 
+/* Golden thread element (create with pseudo-element on container) */
+.c-hero-interactive__container::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 58%; // Positioned at split point
+  width: 2px;
+  z-index: 5;
+
+  // Curved golden thread
+  background: linear-gradient(
+    180deg,
+    rgba(232, 184, 109, 0.2) 0%,
+    rgba(232, 184, 109, 0.9) 20%,
+    rgba(244, 212, 160, 1) 50%,
+    rgba(232, 184, 109, 0.9) 80%,
+    rgba(232, 184, 109, 0.2) 100%
+  );
+
+  // Gentle curve using transform
+  transform: translateX(-1px) scaleX(1);
+
+  // Glow effect
+  filter: drop-shadow(0 0 4px rgba(232, 184, 109, 0.7))
+          drop-shadow(0 0 8px rgba(232, 184, 109, 0.4));
+
+  pointer-events: none;
+}
+
+/* Light shimmer flowing through golden thread */
+.c-hero-interactive__container::after {
+  content: "";
+  position: absolute;
+  top: -30%;
+  left: calc(58% - 6px);
+  width: 14px;
+  height: 40%;
+  z-index: 6;
+
+  background: linear-gradient(
+    180deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.9) 50%,
+    transparent 100%
+  );
+
+  animation: goldenShimmer 6s ease-in-out infinite;
+  pointer-events: none;
+  filter: blur(3px);
+}
+
 /* =============================================================================
-   ANIMATIONS - Edge-to-Edge (minimal, cinematic)
+   ANIMATIONS - Golden Thread (jewelry elegance)
    ============================================================================= */
 
 /* Entrance */
-@keyframes edgeFadeUp {
+@keyframes goldenFadeUp {
   to {
     opacity: 1;
     transform: translateY(0);
   }
 }
 
-/* Vertical spotlight sweep inside panel - very slow */
-@keyframes spotlightSweep {
+/* Light shimmer flowing through golden thread - very slow */
+@keyframes goldenShimmer {
   0% {
-    top: -100%;
+    top: -30%;
+    opacity: 0;
   }
-  50% {
-    top: 100%;
+  20% {
+    opacity: 0.8;
+  }
+  80% {
+    opacity: 0.8;
   }
   100% {
     top: 100%;
+    opacity: 0;
+  }
+}
+
+/* CTA shimmer matching thread */
+@keyframes ctaGoldenShimmer {
+  0% {
+    left: -100%;
+  }
+  50% {
+    left: 100%;
+  }
+  100% {
+    left: 100%;
   }
 }
 
 /* Phone icon ring */
-@keyframes phoneRingEdge {
+@keyframes phoneRingGolden {
   0%, 100% {
     transform: rotate(0deg);
   }
@@ -366,27 +489,26 @@
    ============================================================================= */
 @media (max-width: 1024px) {
   .c-hero-interactive {
+    &::after {
+      width: 50%; // Adjust split
+    }
+
     &__container {
       grid-template-columns: 1fr 1fr;
       gap: clamp(40px, 6vw, 70px);
-      padding-right: clamp(20px, 3vw, 40px);
+
+      &::before,
+      &::after {
+        left: 50%; // Adjust thread position
+      }
     }
 
-    &__video-column {
-      margin-right: 0;
-      padding-right: 0;
-      justify-content: center;
+    &__content {
+      padding-right: 20px;
     }
 
     &__video-card {
-      border-radius: 32px; // Full rounded on tablet
-      border: 1px solid rgba(124, 152, 133, 0.25);
-      max-width: 500px;
-
-      box-shadow:
-        inset 0 1px 4px rgba(163, 191, 176, 0.08),
-        0 8px 24px rgba(0, 0, 0, 0.25),
-        0 16px 48px rgba(0, 0, 0, 0.2);
+      max-width: 480px;
     }
 
     &__title {
@@ -396,16 +518,32 @@
 }
 
 /* =============================================================================
-   RESPONSIVE - MOBILE
+   RESPONSIVE - MOBILE (Full cream, hide split & thread)
    ============================================================================= */
 @media (max-width: 768px) {
   .c-hero-interactive {
     min-height: auto;
 
+    // Full cream background on mobile
+    &::before {
+      background: #FDFBF7;
+    }
+
+    // Hide green side & golden thread on mobile
+    &::after {
+      display: none;
+    }
+
     &__container {
       grid-template-columns: 1fr;
       gap: clamp(40px, 8vh, 60px);
       padding: clamp(60px, 10vh, 100px) 20px;
+
+      // Hide golden thread on mobile
+      &::before,
+      &::after {
+        display: none;
+      }
     }
 
     &__content {
@@ -422,21 +560,18 @@
 
     &__video-column {
       order: 1;
-      margin-right: 0;
-      padding-right: 0;
-      justify-content: center;
     }
 
     &__video-card {
       max-width: 400px;
       margin: 0 auto;
-      border-radius: 32px;
-      border: 1px solid rgba(124, 152, 133, 0.25);
 
-      box-shadow:
-        inset 0 1px 4px rgba(163, 191, 176, 0.08),
-        0 8px 24px rgba(0, 0, 0, 0.25),
-        0 16px 48px rgba(0, 0, 0, 0.2);
+      // Dark panel on cream background
+      background: linear-gradient(
+        135deg,
+        #14532d 0%,
+        #0f3a1f 100%
+      );
     }
 
     &__title {
@@ -470,7 +605,11 @@
    ============================================================================= */
 @media (prefers-reduced-motion: reduce) {
   .c-hero-interactive {
-    &__video-card::before {
+    &__container::after {
+      animation: none;
+    }
+
+    &__cta--primary::before {
       animation: none;
     }
 
@@ -478,13 +617,13 @@
     &__title,
     &__subtitle,
     &__ctas {
-      animation: simpleEdgeFade 0.4s ease forwards;
+      animation: simpleGoldenFade 0.4s ease forwards;
       opacity: 1;
       transform: none;
     }
   }
 
-  @keyframes simpleEdgeFade {
+  @keyframes simpleGoldenFade {
     from { opacity: 0; }
     to { opacity: 1; }
   }
