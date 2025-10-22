@@ -144,7 +144,7 @@ b {
 }
 
 em,
-i {
+i:not([class*="fa"]):not([class*="icon"]) {
     font-style: italic;
 }
 

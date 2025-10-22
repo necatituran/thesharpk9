@@ -85,12 +85,27 @@
       z-index: 2;
     }
 
-    .fbtn svg { 
-      width: 18px; 
-      height: 18px; 
-      display: block; 
-      fill: currentColor;
+    .fbtn svg {
+      width: 18px !important;
+      height: 18px !important;
+      max-width: 18px;
+      max-height: 18px;
+      display: block;
+      flex-shrink: 0;
       transition: transform 0.2s ease;
+    }
+
+    /* Call button icon - stroke based */
+    .fbtn-call svg {
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2;
+    }
+
+    /* WhatsApp button icon - fill based */
+    .fbtn-wa svg {
+      fill: currentColor;
+      stroke: none;
     }
 
     /* Call buton özel stilleri */

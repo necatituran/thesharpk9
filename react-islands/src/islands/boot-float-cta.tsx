@@ -35,26 +35,5 @@ function mountAll() {
   });
 }
 
-(function boot() {
-  console.log("[CTA] boot start");
-  // 1) DOM ready
-  ready(mountAll);
-  // 2) window load (gecikmeli gelen markup için)
-  window.addEventListener("load", mountAll, { once: true });
-  // 3) Mutations: dinamik eklenen mount’larý yakala
-  const mo = new MutationObserver(() => mountAll());
-  mo.observe(document.documentElement, { childList: true, subtree: true });
-  // 4) Fallback: belirli süre sonra hâlâ yoksa kendi mount’unu yarat
-  setTimeout(() => {
-    if (findMounts().length === 0) {
-      console.warn("[CTA] no mount found – creating fallback mount");
-      const el = document.createElement("div");
-      el.id = "float-cta-island";
-      el.dataset.island = "float-cta";
-      el.dataset.phone = "2404154103";
-      el.dataset.wa = "12404154103";
-      document.body.appendChild(el);
-      mountAll();
-    }
-  }, 700);
-})();
+// DISABLED - Replaced with sticky-contact buttons component
+console.log("[CTA] Float CTA island disabled - using sticky-contact buttons instead");

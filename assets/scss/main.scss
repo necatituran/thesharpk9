@@ -13,7 +13,7 @@
 @use 'utils/waves' as *;
 
 /* layout */
-@use 'layout/grid' as *;
+// @use 'layout/grid' as *; // REMOVED - unused
 @use 'layout/responsive' as *;
 @use 'layout/header' as *;
 @use 'layout/header-spacer' as *;
@@ -26,39 +26,41 @@
 @use 'components/service-cards' as *;
 @use 'components/forms' as *;
 @use 'components/utilities' as *;
+@use 'components/sticky-contact' as *;
 
 /* page building blocks (BEM components) */
 @use 'components/hero' as *;
+@use 'components/hero-interactive' as *;
 @use 'components/subhero' as *;
-@use 'components/why-pills' as *;
+// @use 'components/why-pills' as *; // REMOVED - unused
 @use 'components/stepper' as *;
 @use 'components/coverage' as *;
 @use 'components/faq' as *;
 @use 'components/testimonials' as *;
 @use 'components/contact' as *;
-@use 'components/team' as *;
-@use 'components/value-props' as *;
+// @use 'components/team' as *; // REMOVED - unused
+// @use 'components/value-props' as *; // REMOVED - unused
 @use 'components/social' as *;
 @use 'components/cta-final' as *;
 
 /* auxiliary components (legacy, to review) */
-@use 'components/hero-aurora' as *;
+// @use 'components/hero-aurora' as *; // REMOVED - unused (HeroAurora island not mounted)
 @use 'components/hero-layout' as *;
 @use 'components/aurora-bg' as *;
 @use 'components/animated-gradient' as *;
 @use 'components/rotating-text' as *;
 @use 'components/floating-image' as *;
-@use 'components/float-cta' as *;
-@use 'components/services' as *;
+// @use 'components/float-cta' as *; // REMOVED - Replaced with sticky-contact buttons
+// @use 'components/services' as *; // REMOVED - unused
 @use 'components/caretakers' as *;
-@use 'components/team-block' as *;
-@use 'components/otsd' as *;
-@use 'components/shuffle-gallery' as *;
+// @use 'components/team-block' as *; // REMOVED - unused
+// @use 'components/otsd' as *; // REMOVED - unused
+// @use 'components/shuffle-gallery' as *; // REMOVED - unused
 @use 'components/hiring' as *;
 @use 'components/bento-grid' as *;
 @use 'components/eyebrow-badge' as *;
 @use 'components/bg-paws' as *;
-@use 'components/why-it-works' as *;
+// @use 'components/why-it-works' as *; // REMOVED - unused
 
 // @use 'components/stepper-h' as *; // legacy horizontal stepper (superseded)
 
@@ -66,9 +68,18 @@
 @use 'components/legacy-aliases' as *;
 
 /* sections (dedicated page sections) */
-@use 'sections/bento-grid' as *;
+@use 'sections/premium-value' as *;
+@use 'sections/masonry-gallery' as *;
 @use 'sections/process' as *;
 @use 'sections/process-alternatives' as *;
+@use 'sections/service-carousel' as *;
+@use 'sections/mobile-pet-care' as *;
+@use 'sections/care-team-preview' as *;
+@use 'sections/conversion-cta' as *;
+@use 'sections/social-proof' as *;
+@use 'sections/why-choose-us' as *;
+@use 'sections/simple-process' as *;
+@use 'sections/why-care-works' as *;
 
 /* pages (sayfa-özel ufak ayarlar) */
 @use 'pages/caretakers-page' as *;

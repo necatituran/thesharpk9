@@ -138,6 +138,136 @@ $team_cards = [
       </div>
     </noscript>
   </section>
+
+  <!-- Caretakers Section (Additional Detail) -->
+  <section id="caretakers-detail" class="caretakers section" aria-label="Meet Our Caretakers">
+    <div class="container">
+      <h2 class="section-title">Meet Our Caretakers</h2>
+      <div class="caretakers__grid">
+        <!-- Caretaker Card 1 -->
+        <article class="caretakers__card" itemscope itemtype="https://schema.org/Person">
+          <header class="caretakers__head">
+            <div class="caretakers__avatar">
+              <img src="<?php echo get_template_directory_uri(); ?>/assets/images/rachael.jpg"
+                alt="Rachael Lauren" itemprop="image" loading="lazy">
+            </div>
+            <div class="caretakers__id">
+              <h3 class="caretakers__name" itemprop="name">Rachael Lauren</h3>
+              <span class="caretakers__role">CARETAKER</span>
+            </div>
+          </header>
+          <div class="caretakers__body">
+            <ul class="caretakers__stats">
+              <li><strong>8+</strong> yrs exp.</li>
+              <li><strong>AKC</strong> CGC</li>
+              <li><strong>CPR</strong> certified</li>
+            </ul>
+            <p class="caretakers__bio">
+              Comprehensive pet care specialist with expertise in multiple animal types and specialized
+              services.
+            </p>
+            <ul class="caretakers__chips">
+              <li>Cats</li>
+              <li>Chickens</li>
+              <li>Dogs</li>
+              <li>Livestock</li>
+              <li>Rodents</li>
+            </ul>
+            <div class="caretakers__rating" aria-label="4.9 out of 5 stars">
+              <span class="stars" aria-hidden="true">★★★★★</span>
+              <span class="score">4.9</span>
+              <span class="reviews">/ 120 reviews</span>
+            </div>
+          </div>
+          <p class="caretakers__quote">"Detail-oriented care that keeps anxious pets calm."</p>
+          <a class="caretakers__cta" href="#rachael">
+            <span>Learn More</span>
+            <i aria-hidden="true">→</i>
+          </a>
+        </article>
+        <!-- Caretaker Card 2 -->
+        <article class="caretakers__card" itemscope itemtype="https://schema.org/Person">
+          <header class="caretakers__head">
+            <div class="caretakers__avatar">
+              <img src="<?php echo get_template_directory_uri(); ?>/assets/images/taylor.png"
+                alt="Taylor Hendershot" itemprop="image" loading="lazy">
+            </div>
+            <div class="caretakers__id">
+              <h3 class="caretakers__name" itemprop="name">Taylor Hendershot</h3>
+              <span class="caretakers__role">CARETAKER</span>
+            </div>
+          </header>
+          <div class="caretakers__body">
+            <ul class="caretakers__stats">
+              <li><strong>6</strong> yrs exp.</li>
+              <li>Fear-free</li>
+              <li>First Aid</li>
+            </ul>
+            <p class="caretakers__bio">
+              Specialized in exotic pet care with a focus on creating safe, comfortable habitats.
+            </p>
+            <ul class="caretakers__chips">
+              <li>Aquariums</li>
+              <li>Amphibians</li>
+              <li>Cats</li>
+              <li>Dogs</li>
+              <li>Reptiles</li>
+              <li>Rodents</li>
+            </ul>
+            <div class="caretakers__rating" aria-label="5 out of 5 stars">
+              <span class="stars" aria-hidden="true">★★★★★</span>
+              <span class="score">5.0</span>
+              <span class="reviews">/ 84 reviews</span>
+            </div>
+          </div>
+          <p class="caretakers__quote">"Expert with aquariums & exotics—habitats stay spotless."</p>
+          <a class="caretakers__cta" href="#taylor">
+            <span>Learn More</span>
+            <i aria-hidden="true">→</i>
+          </a>
+        </article>
+        <!-- Caretaker Card 3 -->
+        <article class="caretakers__card" itemscope itemtype="https://schema.org/Person">
+          <header class="caretakers__head">
+            <div class="caretakers__avatar">
+              <img src="<?php echo get_template_directory_uri(); ?>/assets/images/nara.jpg"
+                alt="Nara Nemo" itemprop="image" loading="lazy">
+            </div>
+            <div class="caretakers__id">
+              <h3 class="caretakers__name" itemprop="name">Nara Nemo</h3>
+              <span class="caretakers__role">CARETAKER</span>
+            </div>
+          </header>
+          <div class="caretakers__body">
+            <ul class="caretakers__stats">
+              <li><strong>10</strong> yrs</li>
+              <li>Insured</li>
+              <li>Background-checked</li>
+            </ul>
+            <p class="caretakers__bio">
+              Experienced caretaker specializing in dog care, grooming, and outdoor activities.
+            </p>
+            <ul class="caretakers__chips">
+              <li>Dogs</li>
+              <li>Cats</li>
+              <li>Livestock</li>
+              <li>Chickens</li>
+            </ul>
+            <div class="caretakers__rating" aria-label="4.8 out of 5 stars">
+              <span class="stars" aria-hidden="true">★★★★★</span>
+              <span class="score">4.8</span>
+              <span class="reviews">/ 96 reviews</span>
+            </div>
+          </div>
+          <p class="caretakers__quote">"High-energy enrichment that sends dogs home happy."</p>
+          <a class="caretakers__cta" href="#nara">
+            <span>Learn More</span>
+            <i aria-hidden="true">→</i>
+          </a>
+        </article>
+      </div>
+    </div>
+  </section>
 </main>
 
 <?php get_footer(); ?>

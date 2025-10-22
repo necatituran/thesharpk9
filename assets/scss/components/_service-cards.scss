@@ -335,10 +335,7 @@
         0 6px 12px rgba(228, 168, 83, 0.2);
 }
 
-.service-card__badge--new {
-    background: var(--info);
-    color: var(--text-inverse);
-}
+// .service-card__badge--new - REMOVED (unused)
 
 .service-card__badge--featured {
     background: rgba(250, 247, 242, 0.95);
@@ -407,33 +404,7 @@
     grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
 }
 
-// =============================================================================
-// COMPACT VARIANT (Smaller cards)
-// =============================================================================
-.service-card--compact {
-    .service-card__content {
-        padding: var(--space-6);
-    }
-
-    .service-card__icon {
-        width: 60px;
-        height: 60px;
-        font-size: 2rem;
-    }
-
-    .service-card__title {
-        font-size: var(--text-xl);
-    }
-
-    .service-card__description {
-        font-size: var(--text-sm);
-    }
-
-    .service-card__learn-more {
-        padding: var(--space-3);
-        font-size: var(--text-sm);
-    }
-}
+// COMPACT VARIANT - REMOVED (unused)
 
 // =============================================================================
 // FEATURED VARIANT (Larger, more prominent)
@@ -468,76 +439,9 @@
     }
 }
 
-// =============================================================================
-// HORIZONTAL LAYOUT VARIANT
-// =============================================================================
-.service-card--horizontal {
-    flex-direction: row;
+// HORIZONTAL LAYOUT VARIANT - REMOVED (unused)
 
-    .service-card__content {
-        flex-direction: row;
-        align-items: center;
-        gap: var(--space-6);
-    }
-
-    .service-card__icon {
-        flex-shrink: 0;
-        margin-bottom: 0;
-    }
-
-    .service-card__text {
-        flex: 1;
-    }
-
-    .service-card__learn-more {
-        flex-shrink: 0;
-        width: auto;
-        padding: var(--space-3) var(--space-6);
-    }
-
-    @media (max-width: 640px) {
-        flex-direction: column;
-
-        .service-card__content {
-            flex-direction: column;
-        }
-
-        .service-card__learn-more {
-            width: 100%;
-        }
-    }
-}
-
-// =============================================================================
-// LOADING STATE
-// =============================================================================
-.service-card--loading {
-    pointer-events: none;
-    opacity: 0.6;
-
-    .service-card__content {
-        position: relative;
-        overflow: hidden;
-
-        &::after {
-            content: '';
-            position: absolute;
-            inset: 0;
-            background: linear-gradient(
-                90deg,
-                transparent,
-                rgba(255, 255, 255, 0.5),
-                transparent
-            );
-            animation: shimmer 1.5s infinite;
-        }
-    }
-}
-
-@keyframes shimmer {
-    0% { transform: translateX(-100%); }
-    100% { transform: translateX(100%); }
-}
+// LOADING STATE - REMOVED (unused)
 
 // =============================================================================
 // ACCESSIBILITY
@@ -547,18 +451,7 @@
     outline-offset: 4px;
 }
 
-// Screen reader only text for links
-.service-card__sr-only {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    padding: 0;
-    margin: -1px;
-    overflow: hidden;
-    clip: rect(0, 0, 0, 0);
-    white-space: nowrap;
-    border-width: 0;
-}
+// .service-card__sr-only - REMOVED (unused)
 
 // =============================================================================
 // RESPONSIVE ADJUSTMENTS

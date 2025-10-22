@@ -1,0 +1,255 @@
+// ========================================
+// Care Team Preview Section
+// ========================================
+// Professional team member cards with hover effects,
+// credential badges, and CTA interactions
+
+.care-team-preview {
+  padding: var(--space-16) 0;
+  background: linear-gradient(to bottom, var(--surface-base), var(--surface-subtle));
+  position: relative;
+  overflow: hidden;
+
+  // Header
+  &__header {
+    text-align: center;
+    margin-bottom: var(--space-12);
+  }
+
+  // Grid Layout
+  &__grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: var(--space-8);
+    margin-bottom: var(--space-8);
+
+    @media (min-width: 768px) {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+
+  // Footer
+  &__footer {
+    display: flex;
+    justify-content: center;
+    margin-top: var(--space-8);
+  }
+}
+
+// ========================================
+// Team Member Card
+// ========================================
+.team-member-card {
+  background: var(--surface-overlay);
+  border-radius: var(--radius-3xl);
+  overflow: hidden;
+  box-shadow: var(--shadow-clay-md);
+  transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+  position: relative;
+  cursor: pointer;
+
+  &:hover {
+    transform: translateY(-8px) scale(1.02);
+    box-shadow: var(--shadow-clay-lg);
+  }
+
+  // Image Wrapper
+  &__image-wrapper {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1;
+    overflow: hidden;
+  }
+
+  &__image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+
+    .team-member-card:hover & {
+      transform: scale(1.05);
+    }
+  }
+
+  // Soft Vignette
+  &__vignette {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(
+      circle at center,
+      transparent 40%,
+      rgba(0, 0, 0, 0.3) 100%
+    );
+    pointer-events: none;
+  }
+
+  // Credentials (floating badges on hover)
+  &__credentials {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    z-index: 10;
+
+    .team-member-card:hover & {
+      opacity: 1;
+    }
+  }
+
+  // Content Area
+  &__content {
+    padding: var(--space-6);
+    background: var(--surface-base);
+  }
+
+  &__name {
+    font-size: var(--text-2xl);
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: var(--space-1);
+  }
+
+  &__title {
+    font-size: var(--text-sm);
+    font-weight: 600;
+    color: var(--primary);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: var(--space-3);
+  }
+
+  &__bio {
+    font-size: var(--text-base);
+    color: var(--text-secondary);
+    line-height: 1.6;
+    margin-bottom: var(--space-4);
+  }
+
+  // CTA Button (appears on interaction)
+  &__cta {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    padding: var(--space-3) var(--space-6);
+    background: var(--primary);
+    color: white;
+    font-weight: 600;
+    font-size: var(--text-base);
+    border-radius: var(--radius-full);
+    text-decoration: none;
+    opacity: 0;
+    transform: translateY(10px);
+    transition: all 0.3s ease;
+    box-shadow: var(--shadow-clay-sm);
+
+    .team-member-card:hover & {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    &:hover {
+      background: var(--primary-dark);
+      box-shadow: var(--shadow-clay-md);
+    }
+
+    svg {
+      width: 20px;
+      height: 20px;
+      stroke-width: 2.5px;
+    }
+  }
+}
+
+// ========================================
+// Credential Badge
+// ========================================
+.credential-badge {
+  display: inline-block;
+  padding: var(--space-2) var(--space-4);
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(10px);
+  border-radius: var(--radius-full);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--text-primary);
+  box-shadow: var(--shadow-clay-sm);
+  text-align: center;
+  white-space: nowrap;
+  animation: floatIn 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+
+  // Badge variants
+  &--akc,
+  &--cpr,
+  &--fear,
+  &--first,
+  &--insured,
+  &--checked {
+    border-left: 3px solid var(--primary);
+  }
+
+  &--exp {
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
+    color: white;
+    border: none;
+  }
+
+  // Stagger animation
+  &:nth-child(1) {
+    animation-delay: 0.1s;
+  }
+  &:nth-child(2) {
+    animation-delay: 0.2s;
+  }
+  &:nth-child(3) {
+    animation-delay: 0.3s;
+  }
+}
+
+// Float-in animation
+@keyframes floatIn {
+  0% {
+    opacity: 0;
+    transform: translateY(20px) scale(0.8);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+// ========================================
+// Responsive Design
+// ========================================
+@media (max-width: 768px) {
+  .care-team-preview {
+    padding: var(--space-12) 0;
+
+    &__grid {
+      grid-template-columns: 1fr;
+      gap: var(--space-6);
+    }
+  }
+
+  .team-member-card {
+    &__credentials {
+      // Show credentials by default on mobile
+      opacity: 0.9;
+      top: auto;
+      bottom: var(--space-4);
+      left: 50%;
+      transform: translateX(-50%);
+    }
+
+    &__cta {
+      // Show CTA by default on mobile
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+}

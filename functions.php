@@ -44,7 +44,15 @@ if (!function_exists('petcare_enqueue_assets')) {
         $theme_dir = get_template_directory();
         $theme_dir_uri = get_template_directory_uri();
 
-        // --- Google Fonts (RECOMMENDED: enqueue instead of @import in CSS) ---
+        // --- Font Awesome (Load FIRST - before everything) ---
+        wp_enqueue_style(
+            'font-awesome',
+            'https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css',
+            array(),
+            '6.5.1'
+        );
+
+        // --- Google Fonts ---
         wp_enqueue_style(
             'petcare-google-fonts',
             'https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap',
@@ -61,16 +69,8 @@ if (!function_exists('petcare_enqueue_assets')) {
         wp_enqueue_style(
             'petcare-main',
             $main_css_uri,
-            array('petcare-google-fonts'),
+            array('font-awesome', 'petcare-google-fonts'),
             $main_css_ver
-        );
-
-        // Enqueue Font Awesome (before other styles)
-        wp_enqueue_style(
-            'font-awesome',
-            'https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css',
-            array(),
-            null
         );
 
         // Enqueue Leaflet CSS from local vendor directory if present
@@ -111,6 +111,45 @@ if (!function_exists('petcare_enqueue_assets')) {
             );
         }
 
+        // Enqueue hero-interactive.js for video-based interactive hero
+        $hero_js_rel = '/assets/js/hero-interactive.js';
+        $hero_js_path = get_template_directory() . $hero_js_rel;
+        if (file_exists($hero_js_path)) {
+            wp_enqueue_script(
+                'petcare-hero-interactive',
+                get_template_directory_uri() . $hero_js_rel,
+                [],
+                filemtime($hero_js_path),
+                true
+            );
+        }
+
+        // Enqueue sharp-difference.js for 3D tilt and mouse gradients
+        $sharp_js_rel = '/assets/js/sharp-difference.js';
+        $sharp_js_path = get_template_directory() . $sharp_js_rel;
+        if (file_exists($sharp_js_path)) {
+            wp_enqueue_script(
+                'petcare-sharp-difference',
+                get_template_directory_uri() . $sharp_js_rel,
+                [],
+                filemtime($sharp_js_path),
+                true
+            );
+        }
+
+        // Enqueue service-carousel.js for momentum scrolling carousel
+        $carousel_js_rel = '/assets/js/service-carousel.js';
+        $carousel_js_path = get_template_directory() . $carousel_js_rel;
+        if (file_exists($carousel_js_path)) {
+            wp_enqueue_script(
+                'petcare-service-carousel',
+                get_template_directory_uri() . $carousel_js_rel,
+                [],
+                filemtime($carousel_js_path),
+                true
+            );
+        }
+
         // Enqueue process-progress.js for scroll-based progress bar
         $process_js_rel = '/assets/js/process-progress.js';
         $process_js_path = get_template_directory() . $process_js_rel;
@@ -120,6 +159,45 @@ if (!function_exists('petcare_enqueue_assets')) {
                 get_template_directory_uri() . $process_js_rel,
                 [],
                 filemtime($process_js_path),
+                true
+            );
+        }
+
+        // Enqueue care-team-preview.js for team member card interactions
+        $care_team_js_rel = '/assets/js/care-team-preview.js';
+        $care_team_js_path = get_template_directory() . $care_team_js_rel;
+        if (file_exists($care_team_js_path)) {
+            wp_enqueue_script(
+                'petcare-care-team-preview',
+                get_template_directory_uri() . $care_team_js_rel,
+                [],
+                filemtime($care_team_js_path),
+                true
+            );
+        }
+
+        // Enqueue why-care-works-accordion.js for accordion expand/collapse
+        $accordion_js_rel = '/assets/js/why-care-works-accordion.js';
+        $accordion_js_path = get_template_directory() . $accordion_js_rel;
+        if (file_exists($accordion_js_path)) {
+            wp_enqueue_script(
+                'petcare-why-care-works-accordion',
+                get_template_directory_uri() . $accordion_js_rel,
+                [],
+                filemtime($accordion_js_path),
+                true
+            );
+        }
+
+        // Enqueue footer interactive JS
+        $footer_js_rel = '/assets/js/footer-interactive.js';
+        $footer_js_path = get_template_directory() . $footer_js_rel;
+        if (file_exists($footer_js_path)) {
+            wp_enqueue_script(
+                'petcare-footer-interactive',
+                get_template_directory_uri() . $footer_js_rel,
+                [],
+                filemtime($footer_js_path),
                 true
             );
         }

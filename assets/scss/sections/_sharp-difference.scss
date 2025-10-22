@@ -1,0 +1,284 @@
+/* THE SHARP DIFFERENCE SECTION */
+
+.sharp-difference {
+  position: relative;
+  padding: clamp(60px, 10vh, 120px) 0;
+  background: linear-gradient(180deg, var(--surface-base) 0%, rgba(250, 247, 242, 0.5) 100%);
+  overflow: hidden;
+
+  &__header {
+    text-align: center;
+    max-width: 800px;
+    margin: 0 auto clamp(48px, 8vh, 80px);
+    padding: 0 20px;
+  }
+
+  &__title {
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    font-weight: 800;
+    line-height: 1.1;
+    color: var(--text-primary);
+    margin-bottom: 16px;
+  }
+
+  &__subtitle {
+    font-size: clamp(1rem, 2vw, 1.25rem);
+    color: var(--text-secondary);
+    line-height: 1.6;
+  }
+
+  /* BENTO GRID LAYOUT */
+  &__grid {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    gap: clamp(16px, 2.5vw, 32px);
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 clamp(20px, 4vw, 40px);
+
+    @media (max-width: 768px) {
+      grid-template-columns: 1fr;
+    }
+  }
+}
+
+/* SHARP CARD */
+.sharp-card {
+  position: relative;
+  border-radius: var(--radius-2xl);
+  background: var(--surface-raised);
+  padding: clamp(28px, 4vw, 48px);
+  overflow: hidden;
+  transform-style: preserve-3d;
+  perspective: 1000px;
+  transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+  box-shadow:
+    0 4px 16px rgba(58, 53, 46, 0.08),
+    0 8px 32px rgba(58, 53, 46, 0.06);
+
+  /* Mouse-based gradient background */
+  &__gradient-bg {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    transition: opacity 0.6s ease;
+    pointer-events: none;
+    z-index: 0;
+
+    background: radial-gradient(
+      circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+      rgba(124, 152, 133, 0.15) 0%,
+      rgba(124, 152, 133, 0.05) 40%,
+      transparent 70%
+    );
+  }
+
+  &:hover &__gradient-bg {
+    opacity: 1;
+  }
+
+  /* CARD SIZES */
+  &--large {
+    grid-column: span 7;
+
+    @media (max-width: 1024px) {
+      grid-column: span 12;
+    }
+  }
+
+  &--medium {
+    grid-column: span 5;
+
+    @media (max-width: 1024px) {
+      grid-column: span 6;
+    }
+
+    @media (max-width: 768px) {
+      grid-column: span 12;
+    }
+  }
+
+  /* ICON WRAPPER */
+  &__icon-wrapper {
+    position: relative;
+    width: clamp(80px, 12vw, 120px);
+    height: clamp(80px, 12vw, 120px);
+    margin-bottom: clamp(24px, 3vw, 32px);
+    z-index: 1;
+  }
+
+  &__icon {
+    width: 100%;
+    height: 100%;
+    fill: none;
+    stroke: var(--primary);
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  /* SVG ANIMATIONS */
+  .icon-path {
+    stroke-dasharray: 1000;
+    stroke-dashoffset: 1000;
+    animation: drawPath 2s ease-out forwards;
+
+    &--1 {
+      animation-delay: 0.3s;
+    }
+
+    &--2 {
+      fill: var(--primary);
+      fill-opacity: 0;
+      animation: drawPath 2s ease-out forwards 0.8s,
+                 fillPath 0.8s ease-out forwards 1.8s;
+    }
+  }
+
+  /* CONTENT */
+  &__content {
+    position: relative;
+    z-index: 1;
+  }
+
+  &__title {
+    font-family: var(--font-display);
+    font-size: clamp(1.5rem, 3vw, 2rem);
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 16px;
+  }
+
+  &__description {
+    font-size: clamp(0.95rem, 1.5vw, 1.1rem);
+    color: var(--text-secondary);
+    line-height: 1.7;
+    margin-bottom: 24px;
+  }
+
+  &__features {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+
+    li {
+      position: relative;
+      padding-left: 28px;
+      margin-bottom: 12px;
+      font-size: clamp(0.9rem, 1.2vw, 1rem);
+      color: var(--text-secondary);
+      line-height: 1.6;
+
+      &::before {
+        content: "✓";
+        position: absolute;
+        left: 0;
+        top: 0;
+        color: var(--primary);
+        font-weight: 700;
+        font-size: 1.1em;
+      }
+    }
+  }
+
+  /* PILLAR-SPECIFIC COLORS */
+  &--pillar-1 {
+    .sharp-card__gradient-bg {
+      background: radial-gradient(
+        circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+        rgba(124, 152, 133, 0.2) 0%,
+        rgba(124, 152, 133, 0.08) 40%,
+        transparent 70%
+      );
+    }
+
+    .sharp-card__icon {
+      stroke: #7C9885;
+    }
+
+    .icon-path--2 {
+      fill: #7C9885;
+    }
+
+    .sharp-card__features li::before {
+      color: #7C9885;
+    }
+  }
+
+  &--pillar-2 {
+    .sharp-card__gradient-bg {
+      background: radial-gradient(
+        circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+        rgba(228, 168, 83, 0.2) 0%,
+        rgba(228, 168, 83, 0.08) 40%,
+        transparent 70%
+      );
+    }
+
+    .sharp-card__icon {
+      stroke: #E4A853;
+    }
+
+    .icon-path--2 {
+      fill: #E4A853;
+    }
+
+    .sharp-card__features li::before {
+      color: #E4A853;
+    }
+  }
+
+  &--pillar-3 {
+    .sharp-card__gradient-bg {
+      background: radial-gradient(
+        circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+        rgba(107, 159, 127, 0.2) 0%,
+        rgba(107, 159, 127, 0.08) 40%,
+        transparent 70%
+      );
+    }
+
+    .sharp-card__icon {
+      stroke: #6B9F7F;
+    }
+
+    .icon-path--2 {
+      fill: #6B9F7F;
+      stroke: none;
+    }
+
+    .sharp-card__features li::before {
+      color: #6B9F7F;
+    }
+  }
+}
+
+/* ANIMATIONS */
+@keyframes drawPath {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes fillPath {
+  to {
+    fill-opacity: 0.3;
+  }
+}
+
+/* ACCESSIBILITY */
+@media (prefers-reduced-motion: reduce) {
+  .sharp-card {
+    transition: none;
+
+    .icon-path {
+      animation: none;
+      stroke-dashoffset: 0;
+
+      &--2 {
+        fill-opacity: 0.3;
+      }
+    }
+  }
+}

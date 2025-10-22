@@ -54,13 +54,7 @@
   --btn-text: var(--green-900, #063323);
 }
 
-/* Green (ikincil “call” için alternatif) */
-.btn--green {
-  --btn-bg1: #2e7d5b;
-  --btn-bg2: #1e6b4c;
-  --btn-shadow: #124b34;
-  --btn-text: #fff;
-}
+/* .btn--green - REMOVED (unused) */
 
 /* Ghost/Cream outline (daha hafif alternatif) */
 .btn--ghost-cream {

@@ -1,0 +1,4 @@
+
+> petcare-wp-theme@1.0.0 scss:prod
+> sass --no-source-map --style=compressed assets/scss/main.scss assets/css/main.css
+

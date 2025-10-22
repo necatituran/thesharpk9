@@ -1,746 +1,764 @@
 <?php get_header(); ?>
 <main class="page page--front">
-    <!-- Hero Section -->
-    <section class="c-hero" id="hero">
-        <div class="c-hero__video">
-            <video autoplay muted loop playsinline preload="none"
-                poster="<?php echo get_template_directory_uri(); ?>/assets/images/hero-services-poster.jpg">
-                <source src="<?php echo get_template_directory_uri(); ?>/assets/videos/petcare_hero_video.mp4"
-                    type="video/mp4">
-                Your browser does not support the video tag.
-            </video>
-        </div>
+    <!-- Interactive Hero Section - 2 Column Layout -->
+    <section class="c-hero-interactive" id="hero">
+        <div class="c-hero-interactive__container">
 
-        <div class="c-hero__overlay"></div>
-
-        <div class="c-hero__content container">
-            <h1 class="c-hero__title c-hero__headline-gradient">
-                Pet Care Like <span class="accent">No Other</span>
-            </h1>
-            <p class="c-hero__subtitle">
-                Private, safe, trainer-led care for happy, healthy pets.
-            </p>
-            <div class="c-hero__ctas">
-                <a href="tel:2404154103" class="btn animated-button btn--gold">
-                    Call (240) 415-4103
-                </a>
-                <a href="#contact" class="btn btn--ghost">
-                    Book Free Consultation
-                </a>
+            <!-- Left Column: Text Content -->
+            <div class="c-hero-interactive__content">
+                <h1 class="c-hero-interactive__title">
+                    <span class="c-hero-interactive__title-pre">Your Pet's</span>
+                    <span class="c-hero-interactive__title-main">Second Home</span>
+                </h1>
+                <p class="c-hero-interactive__subtitle">
+                    Where professional care meets family love. Trainer-led services, certified caretakers, and genuine companionship for your furry family.
+                </p>
+                <div class="c-hero-interactive__ctas">
+                    <a href="tel:2404154103" class="c-hero-interactive__cta c-hero-interactive__cta--primary">
+                        <svg class="cta-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                            <path d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                        Call (240) 415-4103
+                    </a>
+                    <a href="#contact" class="c-hero-interactive__cta c-hero-interactive__cta--secondary">
+                        Book Free Consultation
+                        <svg class="cta-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                            <path d="M5 12h14M12 5l7 7-7 7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </a>
+                </div>
             </div>
+
+            <!-- Right Column: 3D Claymorphic Video Card -->
+            <div class="c-hero-interactive__video-column">
+                <div class="c-hero-interactive__video-card" data-tilt>
+                    <video class="c-hero-interactive__video" autoplay loop muted playsinline preload="auto">
+                        <source src="<?php echo get_template_directory_uri(); ?>/assets/hero/dogs/dog.mp4"
+                            type="video/mp4">
+                    </video>
+                </div>
+            </div>
+
         </div>
 
         <!-- wave: hero bottom -->
         <div class="wave wave--bottom" aria-hidden="true">
             <svg viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true">
-                <path d="M0,64 C240,96 480,0 720,32 C960,64 1200,112 1440,80 L1440,120 L0,120 Z"></path>
+                <path d="M0,64 C240,96 480,0 720,32 C960,64 1200,112 1440,80 L1440,120 L0,120 Z" fill="currentColor">
+                </path>
             </svg>
         </div>
     </section>
 
-    <!-- Bento Grid Features Section - Premium Claymorphic 3D -->
-    <section class="bento-features section" id="bento-features" aria-label="Premium Features">
+    <!-- PREMIUM VALUE PROPOSITION - Why Choose Us (First 5 seconds) -->
+    <section class="premium-value section" id="premium-value" aria-label="Premium Pet Care Value">
         <div class="container">
-            <div class="bento-features__header">
-                <h2 class="bento-features__title">Why Pet Parents Choose Us</h2>
-                <p class="bento-features__subtitle">
-                    Four pillars of exceptional pet care that set us apart
+            <!-- Optional subtle header (can be removed for more impact) -->
+            <div class="premium-value__header">
+                <span class="premium-value__badge">The Premium Difference</span>
+            </div>
+
+            <div class="premium-value__grid">
+
+                <!-- Value 1: Total Pet Wellness -->
+                <article class="value-card" data-tilt data-tilt-max="6" data-tilt-hover="translateY(-8px) scale(1.02)" data-tilt-perspective="1200">
+                    <div class="value-card__icon-wrapper">
+                        <svg class="value-card__icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <!-- Paw print icon -->
+                            <path d="M12 14c-3.866 0-7 3.134-7 7h14c0-3.866-3.134-7-7-7z"/>
+                            <circle cx="8" cy="7" r="1.5"/>
+                            <circle cx="16" cy="7" r="1.5"/>
+                            <circle cx="12" cy="4" r="1.5"/>
+                            <circle cx="6" cy="10" r="1.5"/>
+                            <circle cx="18" cy="10" r="1.5"/>
+                        </svg>
+                    </div>
+                    <div class="value-card__content">
+                        <h3 class="value-card__title">Total Pet Wellness</h3>
+                        <p class="value-card__description">
+                            Health, behavior & grooming in one trusted service.
+                        </p>
+                    </div>
+                </article>
+
+                <!-- Value 2: We Come to You -->
+                <article class="value-card" data-tilt data-tilt-max="6" data-tilt-hover="translateY(-8px) scale(1.02)" data-tilt-perspective="1200">
+                    <div class="value-card__icon-wrapper">
+                        <svg class="value-card__icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <!-- Van/Truck icon -->
+                            <path d="M16 3h5v11h-5V3z"/>
+                            <path d="M3 8h10v9H3V8z"/>
+                            <circle cx="7.5" cy="19" r="2"/>
+                            <circle cx="16.5" cy="19" r="2"/>
+                            <path d="M16 11h5l-1.5 3"/>
+                        </svg>
+                    </div>
+                    <div class="value-card__content">
+                        <h3 class="value-card__title">We Come to You</h3>
+                        <p class="value-card__description">
+                            Stress-free, vet-level care at your doorstep.
+                        </p>
+                    </div>
+                </article>
+
+                <!-- Value 3: Trained & Certified -->
+                <article class="value-card" data-tilt data-tilt-max="6" data-tilt-hover="translateY(-8px) scale(1.02)" data-tilt-perspective="1200">
+                    <div class="value-card__icon-wrapper">
+                        <svg class="value-card__icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <!-- Badge/Certificate icon -->
+                            <circle cx="12" cy="12" r="10"/>
+                            <path d="M12 6v6l4 2"/>
+                            <path d="M9 15l3 3 6-6"/>
+                        </svg>
+                    </div>
+                    <div class="value-card__content">
+                        <h3 class="value-card__title">Trained & Certified</h3>
+                        <p class="value-card__description">
+                            Service dogs, exotic pets, and special needs.
+                        </p>
+                    </div>
+                </article>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- MASONRY GALLERY - Emotional Impact, Real Results -->
+    <section class="masonry-gallery section" id="results-gallery" aria-label="Happy Pets Gallery">
+        <div class="container">
+
+            <!-- Header -->
+            <div class="masonry-gallery__header">
+                <h2 class="masonry-gallery__title">Real Results. Happy Pets.</h2>
+                <p class="masonry-gallery__subtitle">
+                    See the transformations our care delivers.
                 </p>
             </div>
 
-            <div class="bento-grid">
+            <!-- Masonry Photo Grid -->
+            <div class="masonry-gallery__grid">
 
-                <!-- Card 1: Anti-Neglect Approach (SPOTLIGHT - Large) -->
-                <article class="bento-card bento-card--spotlight bento-card--animate bento-card--delay-1"
-                    tabindex="0"
-                    role="button"
-                    aria-label="Anti-Neglect Approach - Reserved for responsible pet owners">
-
-                    <span class="bento-card__badge">Our Promise</span>
-
-                    <div class="bento-card__content">
-                        <div class="bento-card__icon-wrapper">
-                            <span class="bento-card__icon" aria-hidden="true">🛡️</span>
-                        </div>
-
-                        <h3 class="bento-card__title">Anti-Neglect Approach</h3>
-
-                        <p class="bento-card__description">
-                            We exclusively serve responsible, loving pet owners who are committed to their pet's well-being.
-                            Our selective approach ensures your furry family member receives the exceptional care they deserve
-                            from caretakers who share your values.
-                        </p>
-
-                        <ul class="bento-card__features">
-                            <li class="bento-card__feature-item">Rigorous caretaker screening process</li>
-                            <li class="bento-card__feature-item">Pet welfare always comes first</li>
-                            <li class="bento-card__feature-item">Transparent communication & updates</li>
-                            <li class="bento-card__feature-item">Emergency protocols & 24/7 support</li>
-                        </ul>
-
-                        <a href="tel:2404154103" class="bento-card__cta">
-                            Call (240) 415-4103
-                            <i class="fas fa-phone" aria-hidden="true"></i>
-                        </a>
-                    </div>
-
-                    <!-- Glassmorphic Overlay (visible on hover) -->
-                    <div class="bento-card__overlay">
-                        <h4 class="bento-card__overlay-title">Quality Over Quantity</h4>
-                        <p class="bento-card__overlay-text">
-                            We carefully select our clients to maintain the highest standards of care.
-                            This means better availability, personalized attention, and peace of mind for you.
-                        </p>
+                <!-- Happy Pet #1 - Wide opener -->
+                <article class="gallery-item gallery-item--wide gallery-item--happy-pets">
+                    <div class="gallery-item__image-wrapper">
+                        <img src="<?php echo get_template_directory_uri(); ?>/assets/images/gallery/01.jpg"
+                             alt="Happy pet enjoying professional care"
+                             class="gallery-item__image"
+                             loading="lazy">
+                        <div class="gallery-item__overlay"></div>
+                        <span class="gallery-item__badge">Happy Pets</span>
                     </div>
                 </article>
 
-                <!-- Card 2: Quick & Easy (Medium) -->
-                <article class="bento-card bento-card--quick bento-card--animate bento-card--delay-2"
-                    tabindex="0"
-                    role="button"
-                    aria-label="Quick and Easy - 30-minute call gets you 10% off">
-
-                    <!-- Animated Clock -->
-                    <div class="bento-clock" aria-hidden="true">
-                        <div class="bento-clock__face">
-                            <div class="bento-clock__hand bento-clock__hand--hour"></div>
-                            <div class="bento-clock__hand bento-clock__hand--minute"></div>
-                        </div>
-                    </div>
-
-                    <div class="bento-card__content">
-                        <div class="bento-card__icon-wrapper">
-                            <span class="bento-card__icon" aria-hidden="true">⚡</span>
-                        </div>
-
-                        <h3 class="bento-card__title">Quick & Easy</h3>
-
-                        <p class="bento-card__description">
-                            Just 30 minutes on your first call and you'll receive an instant 10% discount.
-                            We value your time and make onboarding seamless.
-                        </p>
-
-                        <div class="bento-counter" data-count-up="10" aria-label="10 percent discount">
-                            <span class="counter-value">10</span>%
-                        </div>
-                        <p style="font-size: var(--text-sm); color: var(--text-secondary); margin-top: -var(--space-2);">
-                            Off Your First Month
-                        </p>
-
-                        <ul class="bento-card__features">
-                            <li class="bento-card__feature-item">30-minute consultation call</li>
-                            <li class="bento-card__feature-item">Instant 10% discount applied</li>
-                            <li class="bento-card__feature-item">Flexible scheduling options</li>
-                        </ul>
-                    </div>
-
-                    <!-- Glassmorphic Overlay -->
-                    <div class="bento-card__overlay">
-                        <h4 class="bento-card__overlay-title">Fast Track to Care</h4>
-                        <p class="bento-card__overlay-text">
-                            Book your free 30-minute consultation today and get started with premium pet care
-                            while saving 10% on your first month.
-                        </p>
+                <!-- Pet + Owner Bond - Square for better fit -->
+                <article class="gallery-item gallery-item--square gallery-item--bond">
+                    <div class="gallery-item__image-wrapper">
+                        <img src="<?php echo get_template_directory_uri(); ?>/assets/images/gallery/02.jpg"
+                             alt="Strong bond between pet and owner"
+                             class="gallery-item__image"
+                             loading="lazy">
+                        <div class="gallery-item__overlay"></div>
+                        <span class="gallery-item__badge">Pet + Owner Bond</span>
                     </div>
                 </article>
 
-                <!-- Card 3: High-Maintenance Friendly (Medium) -->
-                <article class="bento-card bento-card--high-maintenance bento-card--animate bento-card--delay-3"
-                    tabindex="0"
-                    role="button"
-                    aria-label="High-Maintenance Friendly - Specialized care for special needs pets">
-
-                    <div class="bento-card__content">
-                        <div class="bento-card__icon-wrapper">
-                            <span class="bento-card__icon" aria-hidden="true">💚</span>
-                        </div>
-
-                        <h3 class="bento-card__title">High-Maintenance Friendly</h3>
-
-                        <p class="bento-card__description">
-                            Got a high-energy pup, elderly pet, or special needs companion? We thrive on detailed
-                            care instructions and love the challenge of meeting unique requirements.
-                        </p>
-
-                        <ul class="bento-card__features">
-                            <li class="bento-card__feature-item">Detailed care plan execution</li>
-                            <li class="bento-card__feature-item">Medication administration</li>
-                            <li class="bento-card__feature-item">Special diet management</li>
-                            <li class="bento-card__feature-item">Mobility assistance & therapy</li>
-                        </ul>
-                    </div>
-
-                    <!-- Glassmorphic Overlay -->
-                    <div class="bento-card__overlay">
-                        <h4 class="bento-card__overlay-title">We Love Complex Care</h4>
-                        <p class="bento-card__overlay-text">
-                            High-energy dogs need enrichment. Senior pets need patience. Special needs pets need expertise.
-                            We bring all three, plus detailed photo/video updates.
-                        </p>
+                <!-- Training/Care Session - Tall with better positioning -->
+                <article class="gallery-item gallery-item--tall gallery-item--before-after">
+                    <div class="gallery-item__image-wrapper">
+                        <img src="<?php echo get_template_directory_uri(); ?>/assets/images/gallery/03.jpg"
+                             alt="Professional training and care session"
+                             class="gallery-item__image"
+                             loading="lazy">
+                        <div class="gallery-item__overlay"></div>
+                        <span class="gallery-item__badge">Training</span>
                     </div>
                 </article>
 
-                <!-- Card 4: Owner-Trained Service Dogs (Medium) -->
-                <article class="bento-card bento-card--otsd bento-card--animate bento-card--delay-4"
-                    tabindex="0"
-                    role="button"
-                    aria-label="Owner-Trained Service Dog Support">
+                <!-- Happy Pet #2 -->
+                <article class="gallery-item gallery-item--happy-pets">
+                    <div class="gallery-item__image-wrapper">
+                        <img src="<?php echo get_template_directory_uri(); ?>/assets/images/gallery/04.jpg"
+                             alt="Happy dog receiving care"
+                             class="gallery-item__image"
+                             loading="lazy">
+                        <div class="gallery-item__overlay"></div>
+                        <span class="gallery-item__badge">Happy Pets</span>
+                    </div>
+                </article>
 
-                    <div class="bento-card__content">
-                        <div class="bento-card__icon-wrapper">
-                            <span class="bento-card__icon" aria-hidden="true">🐕‍🦺</span>
+                <!-- Mobile Service/Team -->
+                <article class="gallery-item gallery-item--on-road">
+                    <div class="gallery-item__image-wrapper">
+                        <img src="<?php echo get_template_directory_uri(); ?>/assets/images/gallery/05.jpg"
+                             alt="Professional pet care team at work"
+                             class="gallery-item__image"
+                             loading="lazy">
+                        <div class="gallery-item__overlay"></div>
+                        <span class="gallery-item__badge">Our Team</span>
+                    </div>
+                </article>
+
+                <!-- Happy Pet #3 -->
+                <article class="gallery-item gallery-item--happy-pets">
+                    <div class="gallery-item__image-wrapper">
+                        <img src="<?php echo get_template_directory_uri(); ?>/assets/images/gallery/06.jpg"
+                             alt="Joyful pet after care session"
+                             class="gallery-item__image"
+                             loading="lazy">
+                        <div class="gallery-item__overlay"></div>
+                        <span class="gallery-item__badge">Happy Pets</span>
+                    </div>
+                </article>
+
+                <!-- Training/Grooming - Square for better fit -->
+                <article class="gallery-item gallery-item--square gallery-item--before-after">
+                    <div class="gallery-item__image-wrapper">
+                        <img src="<?php echo get_template_directory_uri(); ?>/assets/images/gallery/07.jpg"
+                             alt="Professional grooming and training"
+                             class="gallery-item__image"
+                             loading="lazy">
+                        <div class="gallery-item__overlay"></div>
+                        <span class="gallery-item__badge">Grooming</span>
+                    </div>
+                </article>
+
+                <!-- Happy Pet #4 - Wide closer -->
+                <article class="gallery-item gallery-item--wide gallery-item--happy-pets">
+                    <div class="gallery-item__image-wrapper">
+                        <img src="<?php echo get_template_directory_uri(); ?>/assets/images/gallery/08.JPG"
+                             alt="Happy pets playing together"
+                             class="gallery-item__image"
+                             loading="lazy">
+                        <div class="gallery-item__overlay"></div>
+                        <span class="gallery-item__badge">Happy Pets</span>
+                    </div>
+                </article>
+
+                <!-- Bond/Care #2 - Square for better fit -->
+                <article class="gallery-item gallery-item--square gallery-item--bond">
+                    <div class="gallery-item__image-wrapper">
+                        <img src="<?php echo get_template_directory_uri(); ?>/assets/images/gallery/09.jpg"
+                             alt="Loving care and companionship"
+                             class="gallery-item__image"
+                             loading="lazy">
+                        <div class="gallery-item__overlay"></div>
+                        <span class="gallery-item__badge">Care & Love</span>
+                    </div>
+                </article>
+
+                <!-- Happy Pet #5 -->
+                <article class="gallery-item gallery-item--happy-pets">
+                    <div class="gallery-item__image-wrapper">
+                        <img src="<?php echo get_template_directory_uri(); ?>/assets/images/gallery/10.jpg"
+                             alt="Smiling happy pet"
+                             class="gallery-item__image"
+                             loading="lazy">
+                        <div class="gallery-item__overlay"></div>
+                        <span class="gallery-item__badge">Happy Pets</span>
+                    </div>
+                </article>
+
+                <!-- Service/Mobile -->
+                <article class="gallery-item gallery-item--on-road">
+                    <div class="gallery-item__image-wrapper">
+                        <img src="<?php echo get_template_directory_uri(); ?>/assets/images/gallery/11.jpg"
+                             alt="Mobile pet care service"
+                             class="gallery-item__image"
+                             loading="lazy">
+                        <div class="gallery-item__overlay"></div>
+                        <span class="gallery-item__badge">Mobile Care</span>
+                    </div>
+                </article>
+
+                <!-- Training/Professional -->
+                <article class="gallery-item gallery-item--before-after">
+                    <div class="gallery-item__image-wrapper">
+                        <img src="<?php echo get_template_directory_uri(); ?>/assets/images/gallery/12.jpg"
+                             alt="Professional pet training"
+                             class="gallery-item__image"
+                             loading="lazy">
+                        <div class="gallery-item__overlay"></div>
+                        <span class="gallery-item__badge">Training</span>
+                    </div>
+                </article>
+
+            </div>
+
+            <!-- CTA Button -->
+            <div class="masonry-gallery__cta">
+                <a href="#contact" class="masonry-gallery__cta-btn">
+                    See More Success Stories
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                        <path d="M5 12h14M12 5l7 7-7 7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </a>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Service Preview Carousel -->
+    <section class="service-carousel section" id="service-carousel">
+        <div class="service-carousel__header">
+            <h2 class="service-carousel__title">Premium Care Services</h2>
+            <p class="service-carousel__subtitle">
+                Transformative care that goes beyond basic pet sitting
+            </p>
+        </div>
+
+        <div class="service-carousel__scroll-container">
+            <div class="service-carousel__track">
+
+                <!-- Service 1: Luxury Pet Sitting -->
+                <article class="service-card">
+                    <div class="service-card__images">
+                        <div class="service-card__image-wrapper" data-label="Before">
+                            <img src="<?php echo get_template_directory_uri(); ?>/assets/services/service-sitting-before.png"
+                                alt="Before luxury pet sitting">
                         </div>
-
-                        <h3 class="bento-card__title">Owner-Trained Service Dog Support</h3>
-
-                        <p class="bento-card__description">
-                            Expert guidance for training your own service dog with full ADA, EEOC, FAA, and FHA compliance.
-                            We also support hospital stays and emergency care situations.
-                        </p>
-
-                        <ul class="bento-card__features">
-                            <li class="bento-card__feature-item">Handler training programs</li>
-                            <li class="bento-card__feature-item">Public access test preparation</li>
-                            <li class="bento-card__feature-item">ADA compliance guidance</li>
-                            <li class="bento-card__feature-item">Hospital & emergency support</li>
-                        </ul>
-
-                        <a href="#contact" class="bento-card__cta">
-                            Get Started
-                            <i class="fas fa-arrow-right" aria-hidden="true"></i>
-                        </a>
+                        <div class="service-card__image-wrapper" data-label="After">
+                            <img src="<?php echo get_template_directory_uri(); ?>/assets/services/service-sitting-after.png"
+                                alt="After luxury pet sitting">
+                        </div>
                     </div>
 
-                    <!-- Glassmorphic Overlay -->
-                    <div class="bento-card__overlay">
-                        <h4 class="bento-card__overlay-title">Professional OTSD Training</h4>
-                        <p class="bento-card__overlay-text">
-                            From basic task training to advanced public access skills, we guide you through
-                            every step of creating a reliable, confident service dog team.
+                    <div class="service-card__content">
+                        <div class="service-card__header">
+                            <div class="service-card__icon">🏠</div>
+                            <h3 class="service-card__title">Luxury Pet Sitting</h3>
+                        </div>
+                        <p class="service-card__description">
+                            Premium in-home care with enrichment activities, detailed updates, and genuine
+                            companionship.
                         </p>
+                        <div class="service-card__footer">
+                            <div class="service-card__price">
+                                <span class="service-card__price-label">Starting at</span>
+                                <span class="service-card__price-value">$45/visit</span>
+                            </div>
+                            <a href="#contact" class="service-card__cta">
+                                Learn More
+                                <svg class="service-card__cta-arrow" viewBox="0 0 24 24" fill="none"
+                                    stroke="currentColor">
+                                    <path d="M5 12h14M12 5l7 7-7 7" stroke-width="2" stroke-linecap="round"
+                                        stroke-linejoin="round" />
+                                </svg>
+                            </a>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Service 2: Behavioral Transformation Training -->
+                <article class="service-card">
+                    <div class="service-card__images">
+                        <div class="service-card__image-wrapper" data-label="Before">
+                            <img src="<?php echo get_template_directory_uri(); ?>/assets/services/service-training-before.png"
+                                alt="Before behavioral training">
+                        </div>
+                        <div class="service-card__image-wrapper" data-label="After">
+                            <img src="<?php echo get_template_directory_uri(); ?>/assets/services/service-training-after.png"
+                                alt="After behavioral training">
+                        </div>
+                    </div>
+
+                    <div class="service-card__content">
+                        <div class="service-card__header">
+                            <div class="service-card__icon">🎓</div>
+                            <h3 class="service-card__title">Behavioral Training</h3>
+                        </div>
+                        <p class="service-card__description">
+                            Evidence-based training programs that create lasting behavioral change and strengthen your
+                            bond.
+                        </p>
+                        <div class="service-card__footer">
+                            <div class="service-card__price">
+                                <span class="service-card__price-label">Starting at</span>
+                                <span class="service-card__price-value">$120/session</span>
+                            </div>
+                            <a href="#contact" class="service-card__cta">
+                                Learn More
+                                <svg class="service-card__cta-arrow" viewBox="0 0 24 24" fill="none"
+                                    stroke="currentColor">
+                                    <path d="M5 12h14M12 5l7 7-7 7" stroke-width="2" stroke-linecap="round"
+                                        stroke-linejoin="round" />
+                                </svg>
+                            </a>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Service 3: Service Dog Excellence Program -->
+                <article class="service-card">
+                    <div class="service-card__images">
+                        <div class="service-card__image-wrapper" data-label="Before">
+                            <img src="<?php echo get_template_directory_uri(); ?>/assets/services/service-otsd-before.jpg"
+                                alt="Before service dog training">
+                        </div>
+                        <div class="service-card__image-wrapper" data-label="After">
+                            <img src="<?php echo get_template_directory_uri(); ?>/assets/services/service-otsd-after.jpg"
+                                alt="After service dog training">
+                        </div>
+                    </div>
+
+                    <div class="service-card__content">
+                        <div class="service-card__header">
+                            <div class="service-card__icon">🐕‍🦺</div>
+                            <h3 class="service-card__title">Service Dog Program</h3>
+                        </div>
+                        <p class="service-card__description">
+                            Owner-trained service dog support with ADA compliance, public access prep, and task
+                            training.
+                        </p>
+                        <div class="service-card__footer">
+                            <div class="service-card__price">
+                                <span class="service-card__price-label">Starting at</span>
+                                <span class="service-card__price-value">$150/session</span>
+                            </div>
+                            <a href="#contact" class="service-card__cta">
+                                Learn More
+                                <svg class="service-card__cta-arrow" viewBox="0 0 24 24" fill="none"
+                                    stroke="currentColor">
+                                    <path d="M5 12h14M12 5l7 7-7 7" stroke-width="2" stroke-linecap="round"
+                                        stroke-linejoin="round" />
+                                </svg>
+                            </a>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Service 4: Exotic & Livestock Specialist Care -->
+                <article class="service-card">
+                    <div class="service-card__images">
+                        <div class="service-card__image-wrapper" data-label="Before">
+                            <img src="<?php echo get_template_directory_uri(); ?>/assets/services/service-exotic-before.jpg"
+                                alt="Before exotic pet care">
+                        </div>
+                        <div class="service-card__image-wrapper" data-label="After">
+                            <img src="<?php echo get_template_directory_uri(); ?>/assets/services/service-exotic-after.jpg"
+                                alt="After exotic pet care">
+                        </div>
+                    </div>
+
+                    <div class="service-card__content">
+                        <div class="service-card__header">
+                            <div class="service-card__icon">🦎</div>
+                            <h3 class="service-card__title">Exotic Pet Care</h3>
+                        </div>
+                        <p class="service-card__description">
+                            Expert care for reptiles, birds, farm animals, and aquariums with specialized knowledge.
+                        </p>
+                        <div class="service-card__footer">
+                            <div class="service-card__price">
+                                <span class="service-card__price-label">Starting at</span>
+                                <span class="service-card__price-value">$55/visit</span>
+                            </div>
+                            <a href="#contact" class="service-card__cta">
+                                Learn More
+                                <svg class="service-card__cta-arrow" viewBox="0 0 24 24" fill="none"
+                                    stroke="currentColor">
+                                    <path d="M5 12h14M12 5l7 7-7 7" stroke-width="2" stroke-linecap="round"
+                                        stroke-linejoin="round" />
+                                </svg>
+                            </a>
+                        </div>
                     </div>
                 </article>
 
             </div>
         </div>
-    </section>
 
-    <!-- Services Section - 3D Claymorphism Cards -->
-    <section id="services" class="services section" style="padding: 4rem 0; background: var(--surface-base);">
-        <div class="container">
-            <div style="text-align: center; margin-bottom: 3rem;">
-                <h2 class="section-title text-3xl font-bold">Tailored Care for Every Pet</h2>
-                <p class="text-xl text-secondary" style="margin-top: 1rem;">
-                    Professional pet care services with our signature anti-neglect approach
-                </p>
-            </div>
-
-            <div class="service-cards service-cards--4">
-
-                <!-- Service Card 1: OTSD Support -->
-                <a href="#otsd" class="service-card service-card--primary service-card--has-video">
-                    <span class="service-card__badge service-card__badge--featured">Featured</span>
-
-                    <div class="service-card__top">
-                        <h3 class="service-card__title">Owner-Trained Service Dog Support</h3>
-                    </div>
-
-                    <div class="service-card__video-wrapper">
-                        <video class="service-card__video" autoplay muted loop playsinline preload="none"
-                            poster="<?php echo get_template_directory_uri(); ?>/assets/images/otsd_1.webp">
-                            <source src="<?php echo get_template_directory_uri(); ?>/assets/videos/sensory_dog.mp4"
-                                type="video/mp4">
-                            Your browser does not support the video tag.
-                        </video>
-                    </div>
-
-                    <div class="service-card__bottom">
-                        <p class="service-card__description">
-                            Expert guidance for training your own service dog with ADA/EEOC/FAA/FHA compliance support.
-                        </p>
-                        <ul class="service-card__features">
-                            <li class="service-card__feature">Handler training programs</li>
-                            <li class="service-card__feature">Public access test prep</li>
-                            <li class="service-card__feature">ADA compliance guidance</li>
-                        </ul>
-                    </div>
-
-                    <div class="service-card__learn-more">
-                        Learn More
-                    </div>
-                </a>
-
-                <!-- Service Card 2: Dog Training -->
-                <a href="#contact" class="service-card service-card--secondary service-card--has-video">
-                    <span class="service-card__badge service-card__badge--popular">Popular</span>
-
-                    <div class="service-card__top">
-                        <h3 class="service-card__title">Professional Dog Training</h3>
-                    </div>
-
-                    <div class="service-card__video-wrapper">
-                        <video class="service-card__video" autoplay muted loop playsinline preload="none"
-                            poster="<?php echo get_template_directory_uri(); ?>/assets/images/otsd_2.webp">
-                            <source src="<?php echo get_template_directory_uri(); ?>/assets/videos/bts_dog.mp4"
-                                type="video/mp4">
-                            Your browser does not support the video tag.
-                        </video>
-                    </div>
-
-                    <div class="service-card__bottom">
-                        <p class="service-card__description">
-                            Customized training programs for all breeds and ages, from basic obedience to advanced skills.
-                        </p>
-                        <ul class="service-card__features">
-                            <li class="service-card__feature">Puppy socialization</li>
-                            <li class="service-card__feature">Obedience training</li>
-                            <li class="service-card__feature">Behavioral solutions</li>
-                        </ul>
-                    </div>
-
-                    <div class="service-card__learn-more">
-                        Learn More
-                    </div>
-                </a>
-
-                <!-- Service Card 3: Livestock Care -->
-                <a href="#contact" class="service-card service-card--accent service-card--has-video">
-
-                    <div class="service-card__top">
-                        <h3 class="service-card__title">Livestock & Farm Care</h3>
-                    </div>
-
-                    <div class="service-card__video-wrapper">
-                        <video class="service-card__video" autoplay muted loop playsinline preload="none"
-                            poster="<?php echo get_template_directory_uri(); ?>/assets/images/livestock_care.jpg">
-                            <source src="<?php echo get_template_directory_uri(); ?>/assets/videos/desent.mp4"
-                                type="video/mp4">
-                            Your browser does not support the video tag.
-                        </video>
-                    </div>
-
-                    <div class="service-card__bottom">
-                        <p class="service-card__description">
-                            Comprehensive care for horses, poultry, and all farm animals with experienced handling.
-                        </p>
-                        <ul class="service-card__features">
-                            <li class="service-card__feature">Horse care & riding</li>
-                            <li class="service-card__feature">Poultry management</li>
-                            <li class="service-card__feature">Farm animal care</li>
-                        </ul>
-                    </div>
-
-                    <div class="service-card__learn-more">
-                        Learn More
-                    </div>
-                </a>
-
-                <!-- Service Card 4: Pet Sitting -->
-                <a href="#contact" class="service-card service-card--primary service-card--has-video">
-
-                    <div class="service-card__top">
-                        <h3 class="service-card__title">Premium Pet Sitting</h3>
-                    </div>
-
-                    <div class="service-card__video-wrapper">
-                        <video class="service-card__video" autoplay muted loop playsinline preload="none"
-                            poster="<?php echo get_template_directory_uri(); ?>/assets/images/dog_2.jpg">
-                            <source src="<?php echo get_template_directory_uri(); ?>/assets/videos/social_dog.mp4"
-                                type="video/mp4">
-                            Your browser does not support the video tag.
-                        </video>
-                    </div>
-
-                    <div class="service-card__bottom">
-                        <p class="service-card__description">
-                            Reliable, top-quality in-home care with attention to detail for all your pet's needs.
-                        </p>
-                        <ul class="service-card__features">
-                            <li class="service-card__feature">Daily or overnight visits</li>
-                            <li class="service-card__feature">Photo & video updates</li>
-                            <li class="service-card__feature">Special needs support</li>
-                        </ul>
-                    </div>
-
-                    <div class="service-card__learn-more">
-                        Learn More
-                    </div>
-                </a>
-
-            </div>
-        </div>
-    </section>
-
-    <!-- Caretakers Section -->
-    <section id="caretakers" class="caretakers section" aria-label="Meet Our Caretakers">
-        <div class="container">
-            <h2 class="section-title">Meet Our Caretakers</h2>
-            <div class="caretakers__grid">
-                <!-- Caretaker Card 1 -->
-                <article class="caretakers__card" itemscope itemtype="https://schema.org/Person">
-                    <header class="caretakers__head">
-                        <div class="caretakers__avatar">
-                            <img src="<?php echo get_template_directory_uri(); ?>/assets/images/rachael.jpg"
-                                alt="Rachael Lauren" itemprop="image" loading="lazy">
-                        </div>
-                        <div class="caretakers__id">
-                            <h3 class="caretakers__name" itemprop="name">Rachael Lauren</h3>
-                            <span class="caretakers__role">CARETAKER</span>
-                        </div>
-                    </header>
-                    <div class="caretakers__body">
-                        <ul class="caretakers__stats">
-                            <li><strong>8+</strong> yrs exp.</li>
-                            <li><strong>AKC</strong> CGC</li>
-                            <li><strong>CPR</strong> certified</li>
-                        </ul>
-                        <p class="caretakers__bio">
-                            Comprehensive pet care specialist with expertise in multiple animal types and specialized
-                            services.
-                        </p>
-                        <ul class="caretakers__chips">
-                            <li>Cats</li>
-                            <li>Chickens</li>
-                            <li>Dogs</li>
-                            <li>Livestock</li>
-                            <li>Rodents</li>
-                        </ul>
-                        <div class="caretakers__rating" aria-label="4.9 out of 5 stars">
-                            <span class="stars" aria-hidden="true">★★★★★</span>
-                            <span class="score">4.9</span>
-                            <span class="reviews">/ 120 reviews</span>
-                        </div>
-                    </div>
-                    <p class="caretakers__quote">“Detail-oriented care that keeps anxious pets calm.”</p>
-                    <a class="caretakers__cta" href="#rachael">
-                        <span>Learn More</span>
-                        <i aria-hidden="true">→</i>
-                    </a>
-                </article>
-                <!-- Caretaker Card 2 -->
-                <article class="caretakers__card" itemscope itemtype="https://schema.org/Person">
-                    <header class="caretakers__head">
-                        <div class="caretakers__avatar">
-                            <img src="<?php echo get_template_directory_uri(); ?>/assets/images/taylor.png"
-                                alt="Taylor Hendershot" itemprop="image" loading="lazy">
-                        </div>
-                        <div class="caretakers__id">
-                            <h3 class="caretakers__name" itemprop="name">Taylor Hendershot</h3>
-                            <span class="caretakers__role">CARETAKER</span>
-                        </div>
-                    </header>
-                    <div class="caretakers__body">
-                        <ul class="caretakers__stats">
-                            <li><strong>6</strong> yrs exp.</li>
-                            <li>Fear-free</li>
-                            <li>First Aid</li>
-                        </ul>
-                        <p class="caretakers__bio">
-                            Specialized in exotic pet care with a focus on creating safe, comfortable habitats.
-                        </p>
-                        <ul class="caretakers__chips">
-                            <li>Aquariums</li>
-                            <li>Amphibians</li>
-                            <li>Cats</li>
-                            <li>Dogs</li>
-                            <li>Reptiles</li>
-                            <li>Rodents</li>
-                        </ul>
-                        <div class="caretakers__rating" aria-label="5 out of 5 stars">
-                            <span class="stars" aria-hidden="true">★★★★★</span>
-                            <span class="score">5.0</span>
-                            <span class="reviews">/ 84 reviews</span>
-                        </div>
-                    </div>
-                    <p class="caretakers__quote">“Expert with aquariums & exotics—habitats stay spotless.”</p>
-                    <a class="caretakers__cta" href="#taylor">
-                        <span>Learn More</span>
-                        <i aria-hidden="true">→</i>
-                    </a>
-                </article>
-                <!-- Caretaker Card 3 -->
-                <article class="caretakers__card" itemscope itemtype="https://schema.org/Person">
-                    <header class="caretakers__head">
-                        <div class="caretakers__avatar">
-                            <img src="<?php echo get_template_directory_uri(); ?>/assets/images/nara.jpg"
-                                alt="Nara Nemo" itemprop="image" loading="lazy">
-                        </div>
-                        <div class="caretakers__id">
-                            <h3 class="caretakers__name" itemprop="name">Nara Nemo</h3>
-                            <span class="caretakers__role">CARETAKER</span>
-                        </div>
-                    </header>
-                    <div class="caretakers__body">
-                        <ul class="caretakers__stats">
-                            <li><strong>10</strong> yrs</li>
-                            <li>Insured</li>
-                            <li>Background-checked</li>
-                        </ul>
-                        <p class="caretakers__bio">
-                            Experienced caretaker specializing in dog care, grooming, and outdoor activities.
-                        </p>
-                        <ul class="caretakers__chips">
-                            <li>Dogs</li>
-                            <li>Cats</li>
-                            <li>Livestock</li>
-                            <li>Chickens</li>
-                        </ul>
-                        <div class="caretakers__rating" aria-label="4.8 out of 5 stars">
-                            <span class="stars" aria-hidden="true">★★★★★</span>
-                            <span class="score">4.8</span>
-                            <span class="reviews">/ 96 reviews</span>
-                        </div>
-                    </div>
-                    <p class="caretakers__quote">“High-energy enrichment that sends dogs home happy.”</p>
-                    <a class="caretakers__cta" href="#nara">
-                        <span>Learn More</span>
-                        <i aria-hidden="true">→</i>
-                    </a>
-                </article>
-            </div>
-        </div>
-    </section>
-
-    <!-- Process Section -->
-    <section id="process" class="process section" aria-label="Our Simple Process">
-        <div class="container">
-            <h2 class="section-title">Our Simple Process</h2>
-            <p class="section-subtitle">Clear steps from hello → booked → results.</p>
-
-            <div class="process__timeline" data-component="StepperActive" data-props='{
-    "containerSelector": ".process",
-    "stepSelector": ".process__steps .process__step[data-for]",
-    "progressBarSelector": "#processBar",
-    "rootMargin": "0px 0px -55% 0px",
-    "thresholds": [0.01, 0.1, 0.25, 0.5]
-  }'>
-                <div class="process__progress">
-                    <div class="process__bar" id="processBar"></div>
-                </div>
-
-                <div class="process__steps" data-steps="4">
-                    <article class="process__step" data-step="1" data-for="#services">
-                        <div class="process__icon">
-                            <div class="process__icon-circle" aria-hidden="true">🐾</div>
-                            <div class="process__num">1</div>
-                        </div>
-                        <h3 class="process__title">Share Your Needs</h3>
-                        <p class="process__desc">Tell us about your pet's personality, routine, and care requirements.</p>
-                    </article>
-
-                    <article class="process__step" data-step="2" data-for="#caretakers">
-                        <div class="process__icon">
-                            <div class="process__icon-circle" aria-hidden="true">🤝</div>
-                            <div class="process__num">2</div>
-                        </div>
-                        <h3 class="process__title">Meet & Greet</h3>
-                        <p class="process__desc">Free consultation to discuss goals and match with perfect caretaker.</p>
-                    </article>
-
-                    <article class="process__step" data-step="3" data-for="#why">
-                        <div class="process__icon">
-                            <div class="process__icon-circle" aria-hidden="true">📋</div>
-                            <div class="process__num">3</div>
-                        </div>
-                        <h3 class="process__title">Tailored Plan</h3>
-                        <p class="process__desc">Custom care schedule designed around your pet's unique needs.</p>
-                    </article>
-
-                    <article class="process__step" data-step="4" data-for="#contact">
-                        <div class="process__icon">
-                            <div class="process__icon-circle" aria-hidden="true">⭐</div>
-                            <div class="process__num">4</div>
-                        </div>
-                        <h3 class="process__title">Happy Pets</h3>
-                        <p class="process__desc">Regular updates, ongoing support, and peace of mind for you.</p>
-                    </article>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- OPTION A: Numbered Timeline - How to Get Started -->
-    <section id="process-timeline" class="process-timeline section" aria-label="How to Get Started">
-        <div class="container">
-            <h2 class="section-title">How to Get Started</h2>
-            <p class="section-subtitle">Four simple steps to premium pet care</p>
-
-            <div class="timeline">
-                <!-- Timeline Line -->
-                <svg class="timeline__line" viewBox="0 0 1200 4" preserveAspectRatio="none" aria-hidden="true">
-                    <line x1="0" y1="2" x2="1200" y2="2" class="timeline__line-bg" />
-                    <line x1="0" y1="2" x2="0" y2="2" class="timeline__line-progress" />
+        <!-- Carousel Navigation -->
+        <div class="service-carousel__nav service-carousel__nav--left">
+            <button class="service-carousel__nav-btn" aria-label="Previous service">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                    <path d="M19 12H5M12 19l-7-7 7-7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
                 </svg>
-
-                <!-- Step 1 -->
-                <article class="timeline__step" data-step="1">
-                    <div class="timeline__number">
-                        <span>1</span>
-                    </div>
-                    <div class="timeline__content">
-                        <h3 class="timeline__title">Contact Us</h3>
-                        <p class="timeline__description">Call or book online for a free consultation</p>
-                    </div>
-                </article>
-
-                <!-- Step 2 -->
-                <article class="timeline__step" data-step="2">
-                    <div class="timeline__number">
-                        <span>2</span>
-                    </div>
-                    <div class="timeline__content">
-                        <h3 class="timeline__title">Meet the Team</h3>
-                        <p class="timeline__description">Connect with your perfect caretaker match</p>
-                    </div>
-                </article>
-
-                <!-- Step 3 -->
-                <article class="timeline__step" data-step="3">
-                    <div class="timeline__number">
-                        <span>3</span>
-                    </div>
-                    <div class="timeline__content">
-                        <h3 class="timeline__title">Book Service</h3>
-                        <p class="timeline__description">Schedule your first visit and get 10% off</p>
-                    </div>
-                </article>
-
-                <!-- Step 4 -->
-                <article class="timeline__step" data-step="4">
-                    <div class="timeline__number">
-                        <span>4</span>
-                    </div>
-                    <div class="timeline__content">
-                        <h3 class="timeline__title">Review & Rebook</h3>
-                        <p class="timeline__description">Enjoy updates and schedule regular care</p>
-                    </div>
-                </article>
-            </div>
+            </button>
+        </div>
+        <div class="service-carousel__nav service-carousel__nav--right">
+            <button class="service-carousel__nav-btn" aria-label="Next service">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                    <path d="M5 12h14M12 5l7 7-7 7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+            </button>
         </div>
     </section>
 
-    <!-- OPTION B: Interactive Step Cards -->
-    <section id="process-cards" class="process-cards section" aria-label="How It Works - Interactive">
+    <!-- MOVED: Mobile Pet Care now comes right after Service Carousel -->
+    <section class="mobile-pet-care section" id="mobile-pet-care" aria-label="Mobile Pet Care Service">
         <div class="container">
-            <h2 class="section-title">How It Works</h2>
-            <p class="section-subtitle">Click or hover to learn more about each step</p>
+            <div class="mobile-pet-care__wrapper">
+                <!-- Left Column: Content -->
+                <div class="mobile-pet-care__content">
+                    <div class="mobile-pet-care__header">
+                        <span class="mobile-pet-care__badge">On-The-Go Care</span>
+                        <h2 class="mobile-pet-care__title">Mobile Pet Care That Comes to You</h2>
+                    </div>
+                    <p class="mobile-pet-care__description">
+                        No more stressful car rides or unfamiliar environments. Our mobile pet care service brings professional,
+                        compassionate care right to your doorstep. Whether it's routine check-ups, grooming, training sessions,
+                        or specialized care, we adapt to your pet's comfort zone—your home.
+                    </p>
+                    <ul class="mobile-pet-care__features">
+                        <li class="mobile-pet-care__feature">
+                            <svg class="feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                            <span>Fully-equipped mobile care unit</span>
+                        </li>
+                        <li class="mobile-pet-care__feature">
+                            <svg class="feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                            <span>Stress-free care in familiar surroundings</span>
+                        </li>
+                        <li class="mobile-pet-care__feature">
+                            <svg class="feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                            <span>Flexible scheduling for busy families</span>
+                        </li>
+                        <li class="mobile-pet-care__feature">
+                            <svg class="feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                            <span>Professional care across Maryland</span>
+                        </li>
+                    </ul>
+                    <div class="mobile-pet-care__cta-group">
+                        <a href="tel:2404154103" class="btn btn--primary">
+                            Schedule Mobile Visit
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                <path d="M5 12h14M12 5l7 7-7 7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </a>
+                        <a href="#contact" class="btn btn--ghost">Learn More</a>
+                    </div>
+                </div>
 
-            <div class="step-cards">
-                <!-- Step Card 1 -->
-                <article class="step-card" tabindex="0" role="button" aria-expanded="false">
-                    <div class="step-card__front">
-                        <div class="step-card__number">1</div>
-                        <h3 class="step-card__title">Contact Us</h3>
-                        <p class="step-card__hint">Click to learn more →</p>
+                <!-- Right Column: 3D Image Card -->
+                <div class="mobile-pet-care__visual">
+                    <div class="mobile-pet-care__card" data-tilt>
+                        <div class="mobile-pet-care__card-gradient"></div>
+                        <div class="mobile-pet-care__card-shine"></div>
+                        <img src="<?php echo get_template_directory_uri(); ?>/assets/images/mobile_pet_care.png"
+                             alt="Mobile Pet Care Van"
+                             class="mobile-pet-care__image"
+                             loading="lazy">
+                        <!-- Floating badge -->
+                        <div class="mobile-pet-care__floating-badge">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                <path d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                            <span>Service Area: Rockville & Beyond</span>
+                        </div>
                     </div>
-                    <div class="step-card__back">
-                        <h4 class="step-card__subtitle">Get Started Today</h4>
-                        <p class="step-card__details">
-                            Call us at (240) 415-4103 or fill out our online form. We'll respond within 2 hours
-                            to schedule your free 30-minute consultation.
-                        </p>
-                        <ul class="step-card__features">
-                            <li>Free consultation call</li>
-                            <li>Instant 10% discount</li>
-                            <li>Same-week availability</li>
-                        </ul>
-                    </div>
-                </article>
-
-                <!-- Step Card 2 -->
-                <article class="step-card" tabindex="0" role="button" aria-expanded="false">
-                    <div class="step-card__front">
-                        <div class="step-card__number">2</div>
-                        <h3 class="step-card__title">Meet the Team</h3>
-                        <p class="step-card__hint">Click to learn more →</p>
-                    </div>
-                    <div class="step-card__back">
-                        <h4 class="step-card__subtitle">Perfect Match Guaranteed</h4>
-                        <p class="step-card__details">
-                            We'll match you with a caretaker who specializes in your pet's specific needs.
-                            Meet them during a free meet & greet session.
-                        </p>
-                        <ul class="step-card__features">
-                            <li>Experienced professionals</li>
-                            <li>Background-checked & insured</li>
-                            <li>Specialty care expertise</li>
-                        </ul>
-                    </div>
-                </article>
-
-                <!-- Step Card 3 -->
-                <article class="step-card" tabindex="0" role="button" aria-expanded="false">
-                    <div class="step-card__front">
-                        <div class="step-card__number">3</div>
-                        <h3 class="step-card__title">Book Service</h3>
-                        <p class="step-card__hint">Click to learn more →</p>
-                    </div>
-                    <div class="step-card__back">
-                        <h4 class="step-card__subtitle">Flexible Scheduling</h4>
-                        <p class="step-card__details">
-                            Choose your service type and schedule. We'll create a custom care plan
-                            tailored to your pet's routine and requirements.
-                        </p>
-                        <ul class="step-card__features">
-                            <li>Daily or overnight visits</li>
-                            <li>Custom care schedules</li>
-                            <li>Easy rescheduling</li>
-                        </ul>
-                    </div>
-                </article>
-
-                <!-- Step Card 4 -->
-                <article class="step-card" tabindex="0" role="button" aria-expanded="false">
-                    <div class="step-card__front">
-                        <div class="step-card__number">4</div>
-                        <h3 class="step-card__title">Review & Rebook</h3>
-                        <p class="step-card__hint">Click to learn more →</p>
-                    </div>
-                    <div class="step-card__back">
-                        <h4 class="step-card__subtitle">Ongoing Care & Updates</h4>
-                        <p class="step-card__details">
-                            Get photo/video updates after each visit. Review your experience and
-                            easily rebook recurring services with your favorite caretaker.
-                        </p>
-                        <ul class="step-card__features">
-                            <li>Daily photo/video updates</li>
-                            <li>Easy rebooking</li>
-                            <li>Ongoing support</li>
-                        </ul>
-                    </div>
-                </article>
+                </div>
             </div>
         </div>
     </section>
 
-    <!-- Why It Works Section -->
-    <section id="why" class="why section" aria-label="Why Our Care Works">
+    <!-- OUR SIMPLE PROCESS - 3 Steps -->
+    <section class="simple-process section" id="simple-process" aria-label="Our Simple Process">
         <div class="container">
-            <h2 class="section-title">Why Our Care Works</h2>
-            <div class="why-grid">
-                <article class="why-card">
-                    <div class="why-icon" aria-hidden="true">🏷️</div>
-                    <h3>Structured Plans</h3>
-                    <p>Clear sessions, measurable tasks, visible wins.</p>
+            <div class="simple-process__header">
+                <h2>Our Simple Process</h2>
+                <p>Three easy steps from hello to happy pet</p>
+            </div>
+
+            <div class="simple-process__steps">
+
+                <!-- Step 1: Book -->
+                <article class="process-step">
+                    <div class="process-step__number">1</div>
+                    <div class="process-step__icon-wrapper">
+                        <svg class="process-step__icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+                        </svg>
+                    </div>
+                    <div class="process-step__content">
+                        <h3 class="process-step__title">Book</h3>
+                        <p class="process-step__description">
+                            Schedule a free consultation in minutes.
+                        </p>
+                    </div>
                 </article>
-                <article class="why-card">
-                    <div class="why-icon" aria-hidden="true">🧠</div>
-                    <h3>Habit-First</h3>
-                    <p>Small, repeatable reps for durable behavior.</p>
+
+                <!-- Step 2: Care -->
+                <article class="process-step">
+                    <div class="process-step__number">2</div>
+                    <div class="process-step__icon-wrapper">
+                        <svg class="process-step__icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M12 14c-3.866 0-7 3.134-7 7h14c0-3.866-3.134-7-7-7z"/>
+                            <circle cx="12" cy="7" r="4"/>
+                        </svg>
+                    </div>
+                    <div class="process-step__content">
+                        <h3 class="process-step__title">Care</h3>
+                        <p class="process-step__description">
+                            We come to you for stress-free, premium care.
+                        </p>
+                    </div>
                 </article>
-                <article class="why-card">
-                    <div class="why-icon" aria-hidden="true">🛡️</div>
-                    <h3>Safety</h3>
-                    <p>Trainer-led protocols, insured & background-checked.</p>
+
+                <!-- Step 3: Happy Pet -->
+                <article class="process-step">
+                    <div class="process-step__number">3</div>
+                    <div class="process-step__icon-wrapper">
+                        <svg class="process-step__icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <circle cx="12" cy="12" r="10"/>
+                            <path d="M8 14s1.5 2 4 2 4-2 4-2"/>
+                            <path d="M9 9h.01M15 9h.01"/>
+                        </svg>
+                    </div>
+                    <div class="process-step__content">
+                        <h3 class="process-step__title">Happy Pet</h3>
+                        <p class="process-step__description">
+                            See lasting progress and enjoy peace of mind.
+                        </p>
+                    </div>
                 </article>
-                <article class="why-card">
-                    <div class="why-icon" aria-hidden="true">❤️</div>
-                    <h3>Compassion</h3>
-                    <p>Pet-first care with owner coaching & support.</p>
-                </article>
+
+            </div>
+
+            <div class="simple-process__trust-note">
+                <p>
+                    <span>No contracts</span>
+                    <span>Transparent pricing</span>
+                    <span>Flexible scheduling</span>
+                </p>
+            </div>
+
+            <div class="simple-process__cta">
+                <a href="#contact" class="btn">
+                    Book Free Consultation
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                        <path d="M5 12h14M12 5l7 7-7 7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </a>
             </div>
         </div>
     </section>
+
+    <!-- WHY OUR CARE WORKS - Accordion -->
+    <section class="why-care-works section" id="why-care-works" aria-label="Why Our Care Works">
+        <div class="container">
+            <div class="why-care-works__header">
+                <h2>Why Our Care Works</h2>
+                <p>Science-based methods, personalized plans, proven results</p>
+            </div>
+
+            <div class="why-care-works__accordion">
+
+                <!-- Accordion Item 1 -->
+                <article class="accordion-item">
+                    <button class="accordion-item__trigger" aria-expanded="false">
+                        <h3 class="accordion-item__trigger-title">Behavior-First Method</h3>
+                        <div class="accordion-item__trigger-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                <path d="M19 9l-7 7-7-7"/>
+                            </svg>
+                        </div>
+                    </button>
+                    <div class="accordion-item__content">
+                        <div class="accordion-item__content-inner">
+                            <p class="accordion-item__description">
+                                Positive reinforcement, desensitization, and science-based training methods that create lasting behavioral change without stress or force.
+                            </p>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Accordion Item 2 -->
+                <article class="accordion-item">
+                    <button class="accordion-item__trigger" aria-expanded="false">
+                        <h3 class="accordion-item__trigger-title">Personalized Plans</h3>
+                        <div class="accordion-item__trigger-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                <path d="M19 9l-7 7-7-7"/>
+                            </svg>
+                        </div>
+                    </button>
+                    <div class="accordion-item__content">
+                        <div class="accordion-item__content-inner">
+                            <p class="accordion-item__description">
+                                Every pet gets a tailored program with clear weekly goals. No cookie-cutter approaches—we adapt to your pet's unique personality, history, and needs.
+                            </p>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Accordion Item 3 -->
+                <article class="accordion-item">
+                    <button class="accordion-item__trigger" aria-expanded="false">
+                        <h3 class="accordion-item__trigger-title">Low-Stress Mobile Care</h3>
+                        <div class="accordion-item__trigger-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                <path d="M19 9l-7 7-7-7"/>
+                            </svg>
+                        </div>
+                    </button>
+                    <div class="accordion-item__content">
+                        <div class="accordion-item__content-inner">
+                            <p class="accordion-item__description">
+                                In-home visits reduce anxiety and follow Fear Free protocols. Your pet learns in their comfort zone, leading to faster progress and better retention.
+                            </p>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Accordion Item 4 -->
+                <article class="accordion-item">
+                    <button class="accordion-item__trigger" aria-expanded="false">
+                        <h3 class="accordion-item__trigger-title">Qualified Team</h3>
+                        <div class="accordion-item__trigger-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                <path d="M19 9l-7 7-7-7"/>
+                            </svg>
+                        </div>
+                    </button>
+                    <div class="accordion-item__content">
+                        <div class="accordion-item__content-inner">
+                            <p class="accordion-item__description">
+                                Certified trainers and exotic pet specialists, fully insured and background-checked. Continuous education ensures we stay current with best practices.
+                            </p>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Accordion Item 5 -->
+                <article class="accordion-item">
+                    <button class="accordion-item__trigger" aria-expanded="false">
+                        <h3 class="accordion-item__trigger-title">Progress You Can See</h3>
+                        <div class="accordion-item__trigger-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                <path d="M19 9l-7 7-7-7"/>
+                            </svg>
+                        </div>
+                    </button>
+                    <div class="accordion-item__content">
+                        <div class="accordion-item__content-inner">
+                            <p class="accordion-item__description">
+                                Receive video updates and detailed progress reports after every session. Track milestones, celebrate wins, and stay informed about your pet's journey.
+                            </p>
+                        </div>
+                    </div>
+                </article>
+
+            </div>
+
+            <div class="why-care-works__cta">
+                <a href="#contact" class="btn">
+                    Start Your Pet's Journey
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                        <path d="M5 12h14M12 5l7 7-7 7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </a>
+            </div>
+        </div>
+    </section>
+
 
     <section id="faq" class="c-faq section">
         <div class="container">
@@ -777,195 +795,184 @@
             </details>
         </div>
     </section>
-    <!-- Trust Strip -->
-    <section class="trust-strip section">
-        <div class="container trust-row">
-            <img src="<?php echo get_template_directory_uri(); ?>/assets/images/google_5_stars.png"
-                alt="Google 5-star reviews" loading="lazy" width="180" height="36" />
-            <p>4.8/5 average from local pet parents</p>
-        </div>
-    </section>
 
-    <!-- Testimonials Section -->
-
-    <section class="c-testimonials" id="testimonials">
-        <!-- wave: testimonials top -->
-        <div class="wave wave--top wave--flip" aria-hidden="true">
-            <svg viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true">
-                <path d="M0,64 C240,96 480,0 720,32 C960,64 1200,112 1440,80 L1440,120 L0,120 Z"></path>
-            </svg>
-        </div>
+    <!-- IMPROVED: Social Proof with Testimonials + Stats Combined -->
+    <section class="social-proof section" id="social-proof" aria-label="Trusted by Pet Parents">
         <div class="container">
-            <h2 class="section-title">What Pet Parents Say</h2>
-            <div class="c-testimonials__rating-row" aria-label="Average rating 4.9 out of 5 on Google">
-                <div class="rating-badge">
-                    <span class="g-star" aria-hidden="true">&#9733;</span>
-                    <strong>4.9</strong>
-                    <span class="muted">/ 5</span>
-                </div>
-                <span class="divider"></span>
-                <div class="source-badge">
-                    <img src="<?php echo get_template_directory_uri(); ?>/assets/images/google_g.svg" alt=""
-                        aria-hidden="true">
-                    <span>Google Reviews</span>
-                </div>
-                <span class="muted">from 250+ locals</span>
+            <div class="social-proof__header">
+                <h2 class="social-proof__title">Trusted by Pet Parents Across Maryland</h2>
+                <p class="social-proof__subtitle">
+                    Real results, real reviews, real peace of mind
+                </p>
             </div>
-            <div class="testimonial-marquee c-testimonials__grid">
-                <div class="testimonial-marquee__track">
-                    <div class="testimonial-marquee__group">
-                        <article class="c-testimonials__card">
-                            <header class="t-head">
-                                <img class="t-avatar"
-                                    src="<?php echo get_template_directory_uri(); ?>/assets/images/avatars/1.jpeg"
-                                    alt="" loading="lazy">
-                                <div class="t-author">
-                                    <strong class="name">Lena G.</strong>
-                                    <span class="meta"><span class="stars"
-                                            aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span> &bull; Board
-                                        & Train</span>
-                                </div>
-                                <span class="verified" title="Verified Reviewer"
-                                    aria-label="Verified Reviewer">&#10003;</span>
-                            </header>
-                            <p class="t-body">
-                                The Sharp K9 turned our anxious pup into a confident companion. Clear plan, weekly
-                                updates, real results.
-                            </p>
-                            <footer class="t-foot">
-                                <time datetime="2025-05">May 2025</time>
-                                <span>Rockville, MD</span>
-                            </footer>
-                        </article>
-                        <article class="c-testimonials__card">
-                            <header class="t-head">
-                                <img class="t-avatar"
-                                    src="<?php echo get_template_directory_uri(); ?>/assets/images/avatars/2.jpeg"
-                                    alt="" loading="lazy">
-                                <div class="t-author">
-                                    <strong class="name">Michael B.</strong>
-                                    <span class="meta"><span class="stars"
-                                            aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span> &bull; Service
-                                        Dog Tasks</span>
-                                </div>
-                                <span class="verified" title="Verified Reviewer"
-                                    aria-label="Verified Reviewer">&#10003;</span>
-                            </header>
-                            <p class="t-body">
-                                Professional, safe, and caring. Task work progressed faster than we expected.
-                                Couldn&rsquo;t recommend more.
-                            </p>
-                            <footer class="t-foot">
-                                <time datetime="2025-03">Mar 2025</time>
-                                <span>Bethesda, MD</span>
-                            </footer>
-                        </article>
-                        <article class="c-testimonials__card">
-                            <header class="t-head">
-                                <img class="t-avatar"
-                                    src="<?php echo get_template_directory_uri(); ?>/assets/images/avatars/3.jpeg"
-                                    alt="" loading="lazy">
-                                <div class="t-author">
-                                    <strong class="name">Kim T.</strong>
-                                    <span class="meta"><span class="stars"
-                                            aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span> &bull;
-                                        Reactivity</span>
-                                </div>
-                                <span class="verified" title="Verified Reviewer"
-                                    aria-label="Verified Reviewer">&#10003;</span>
-                            </header>
-                            <p class="t-body">
-                                Trainer gave us simple daily reps that actually fit our routine. Reactivity is way down.
-                                We&rsquo;re thrilled.
-                            </p>
-                            <footer class="t-foot">
-                                <time datetime="2025-02">Feb 2025</time>
-                                <span>Silver Spring, MD</span>
-                            </footer>
-                        </article>
+
+            <!-- Two Column Layout: Testimonials LEFT + Stats RIGHT -->
+            <div class="social-proof__split">
+
+                <!-- LEFT: Testimonials -->
+                <div class="social-proof__testimonials">
+                    <div class="testimonials__eyebrow">
+                        <span class="eyebrow-badge">Pet Parent Approved</span>
                     </div>
-                    <div class="testimonial-marquee__group" aria-hidden="true">
-                        <article class="c-testimonials__card">
-                            <header class="t-head">
-                                <img class="t-avatar"
-                                    src="<?php echo get_template_directory_uri(); ?>/assets/images/avatars/1.jpeg"
-                                    alt="" loading="lazy">
-                                <div class="t-author">
-                                    <strong class="name">Lena G.</strong>
-                                    <span class="meta"><span class="stars"
-                                            aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span> &bull; Board
-                                        & Train</span>
-                                </div>
-                                <span class="verified" title="Verified Reviewer"
-                                    aria-label="Verified Reviewer">&#10003;</span>
-                            </header>
-                            <p class="t-body">
-                                The Sharp K9 turned our anxious pup into a confident companion. Clear plan, weekly
-                                updates, real results.
+
+                    <div class="testimonial-card">
+                        <div class="testimonial-card__content">
+                            <p class="testimonial-card__quote">
+                                "Mobile care made training stress-free. We saw changes by week two."
                             </p>
-                            <footer class="t-foot">
-                                <time datetime="2025-05">May 2025</time>
-                                <span>Rockville, MD</span>
-                            </footer>
-                        </article>
-                        <article class="c-testimonials__card">
-                            <header class="t-head">
-                                <img class="t-avatar"
-                                    src="<?php echo get_template_directory_uri(); ?>/assets/images/avatars/2.jpeg"
-                                    alt="" loading="lazy">
-                                <div class="t-author">
-                                    <strong class="name">Michael B.</strong>
-                                    <span class="meta"><span class="stars"
-                                            aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span> &bull; Service
-                                        Dog Tasks</span>
+                            <div class="testimonial-card__author">
+                                <div class="testimonial-card__avatar">SM</div>
+                                <div class="testimonial-card__info">
+                                    <strong>Sarah M.</strong>
+                                    <span>Rockville, MD</span>
                                 </div>
-                                <span class="verified" title="Verified Reviewer"
-                                    aria-label="Verified Reviewer">&#10003;</span>
-                            </header>
-                            <p class="t-body">
-                                Professional, safe, and caring. Task work progressed faster than we expected.
-                                Couldn&rsquo;t recommend more.
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="testimonial-card">
+                        <div class="testimonial-card__content">
+                            <p class="testimonial-card__quote">
+                                "They treat my senior cat like family. Detailed updates every visit give me peace of mind."
                             </p>
-                            <footer class="t-foot">
-                                <time datetime="2025-03">Mar 2025</time>
-                                <span>Bethesda, MD</span>
-                            </footer>
-                        </article>
-                        <article class="c-testimonials__card">
-                            <header class="t-head">
-                                <img class="t-avatar"
-                                    src="<?php echo get_template_directory_uri(); ?>/assets/images/avatars/3.jpeg"
-                                    alt="" loading="lazy">
-                                <div class="t-author">
-                                    <strong class="name">Kim T.</strong>
-                                    <span class="meta"><span class="stars"
-                                            aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span> &bull;
-                                        Reactivity</span>
+                            <div class="testimonial-card__author">
+                                <div class="testimonial-card__avatar">JK</div>
+                                <div class="testimonial-card__info">
+                                    <strong>James K.</strong>
+                                    <span>Bethesda, MD</span>
                                 </div>
-                                <span class="verified" title="Verified Reviewer"
-                                    aria-label="Verified Reviewer">&#10003;</span>
-                            </header>
-                            <p class="t-body">
-                                Trainer gave us simple daily reps that actually fit our routine. Reactivity is way down.
-                                We&rsquo;re thrilled.
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="testimonial-card">
+                        <div class="testimonial-card__content">
+                            <p class="testimonial-card__quote">
+                                "Finally found someone who understands exotic pets. My parrot loves them!"
                             </p>
-                            <footer class="t-foot">
-                                <time datetime="2025-02">Feb 2025</time>
-                                <span>Silver Spring, MD</span>
-                            </footer>
-                        </article>
+                            <div class="testimonial-card__author">
+                                <div class="testimonial-card__avatar">AL</div>
+                                <div class="testimonial-card__info">
+                                    <strong>Anna L.</strong>
+                                    <span>Silver Spring, MD</span>
+                                </div>
+                            </div>
+                        </div>
                     </div>
                 </div>
+
+                <!-- RIGHT: Stats Grid -->
+                <div class="social-proof__stats">
+                    <div class="social-proof__grid">
+                        <!-- Stat Card 1: Google Rating -->
+                        <article class="stat-card stat-card--featured" data-tilt>
+                            <div class="stat-card__gradient-bg"></div>
+                            <div class="stat-card__icon-wrapper">
+                                <svg class="stat-card__icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z"
+                                          stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                                          class="icon-path icon-path--1"/>
+                                </svg>
+                            </div>
+                            <div class="stat-card__content">
+                                <div class="stat-card__value">
+                                    <span class="stat-number" data-count-up="4.9">4.9</span>
+                                    <span class="stat-unit">/5</span>
+                                </div>
+                                <h3 class="stat-card__label">Google Rating</h3>
+                                <p class="stat-card__detail">From 250+ verified reviews</p>
+                            </div>
+                        </article>
+
+                        <!-- Stat Card 2: Happy Clients -->
+                        <article class="stat-card" data-tilt>
+                            <div class="stat-card__gradient-bg"></div>
+                            <div class="stat-card__icon-wrapper">
+                                <svg class="stat-card__icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M20 21V19C20 17.9391 19.5786 16.9217 18.8284 16.1716C18.0783 15.4214 17.0609 15 16 15H8C6.93913 15 5.92172 15.4214 5.17157 16.1716C4.42143 16.9217 4 17.9391 4 19V21M16 7C16 9.20914 14.2091 11 12 11C9.79086 11 8 9.20914 8 7C8 4.79086 9.79086 3 12 3C14.2091 3 16 4.79086 16 7Z"
+                                          stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                                          class="icon-path icon-path--2"/>
+                                </svg>
+                            </div>
+                            <div class="stat-card__content">
+                                <div class="stat-card__value">
+                                    <span class="stat-number" data-count-up="250">250</span>
+                                    <span class="stat-unit">+</span>
+                                </div>
+                                <h3 class="stat-card__label">Happy Clients</h3>
+                                <p class="stat-card__detail">Families we've served</p>
+                            </div>
+                        </article>
+
+                        <!-- Stat Card 3: Care Hours -->
+                        <article class="stat-card" data-tilt>
+                            <div class="stat-card__gradient-bg"></div>
+                            <div class="stat-card__icon-wrapper">
+                                <svg class="stat-card__icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M12 22C17.5228 22 22 17.5228 22 12C22 6.47715 17.5228 2 12 2C6.47715 2 2 6.47715 2 12C2 17.5228 6.47715 22 12 22Z"
+                                          stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                                          class="icon-path icon-path--1"/>
+                                    <path d="M12 6V12L16 14" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                                          class="icon-path icon-path--2"/>
+                                </svg>
+                            </div>
+                            <div class="stat-card__content">
+                                <div class="stat-card__value">
+                                    <span class="stat-number" data-count-up="4000">4,000</span>
+                                    <span class="stat-unit">+</span>
+                                </div>
+                                <h3 class="stat-card__label">Care Hours</h3>
+                                <p class="stat-card__detail">Of premium pet care</p>
+                            </div>
+                        </article>
+
+                        <!-- Stat Card 4: Success Rate -->
+                        <article class="stat-card" data-tilt>
+                            <div class="stat-card__gradient-bg"></div>
+                            <div class="stat-card__icon-wrapper">
+                                <svg class="stat-card__icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M9 12L11 14L15 10M21 12C21 16.9706 16.9706 21 12 21C7.02944 21 3 16.9706 3 12C3 7.02944 7.02944 3 12 3C16.9706 3 21 7.02944 21 12Z"
+                                          stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                                          class="icon-path icon-path--1"/>
+                                </svg>
+                            </div>
+                            <div class="stat-card__content">
+                                <div class="stat-card__value">
+                                    <span class="stat-number" data-count-up="98">98</span>
+                                    <span class="stat-unit">%</span>
+                                </div>
+                                <h3 class="stat-card__label">Satisfaction</h3>
+                                <p class="stat-card__detail">Would recommend us</p>
+                            </div>
+                        </article>
+                    </div>
+
+                    <!-- Trust Badges -->
+                    <div class="social-proof__trust-badges">
+                        <div class="trust-badge">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                <path d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" stroke-width="2"/>
+                            </svg>
+                            <span>ADA Compliant</span>
+                        </div>
+                        <div class="trust-badge">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                <path d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" stroke-width="2"/>
+                            </svg>
+                            <span>Fully Insured</span>
+                        </div>
+                        <div class="trust-badge">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                <path d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" stroke-width="2"/>
+                            </svg>
+                            <span>Background-Checked</span>
+                        </div>
+                    </div>
+                </div>
+
             </div>
-        </div>
-        <!-- wave: testimonials bottom -->
-        <div class="wave wave--bottom" aria-hidden="true">
-            <svg viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true">
-                <path d="M0,64 C240,96 480,0 720,32 C960,64 1200,112 1440,80 L1440,120 L0,120 Z"></path>
-            </svg>
         </div>
     </section>
-
 
     <!-- Social Section -->
     <section id="social" class="c-social section" aria-label="Social Animals">
@@ -1008,84 +1015,109 @@
         </div>
     </section>
 
-    <!-- Contact Section -->
-    <section id="contact" class="c-contact section" aria-label="Contact Us">
-        <div class="container">
-            <h2 class="section-title">Contact Us</h2>
-            <p class="section-subtitle">Ready to get started? Book a free consultation today.</p>
-            <div class="c-contact__grid">
-                <!-- Form Card - Left/Top -->
-                <form class="c-card c-form" action="#" method="post" novalidate>
-                    <h3 class="c-title">Book your free consult</h3>
-                    <div class="f-grid">
-                        <label class="f-field"><span>Your Name *</span><input required name="name"
-                                autocomplete="name" /></label>
-                        <label class="f-field"><span>Email Address *</span><input required type="email" name="email"
-                                autocomplete="email" /></label>
-                        <label class="f-field"><span>Phone *</span><input required type="tel" name="phone"
-                                autocomplete="tel" /></label>
-                        <label class="f-field"><span>ZIP Code</span><input name="zip" inputmode="numeric" /></label>
-                        <label class="f-field f-span2"><span>Tell us about your pet & goals</span><textarea
-                                name="message" rows="4"></textarea></label>
-                    </div>
-                    <div class="f-consent">
-                        <input id="agree" type="checkbox" required />
-                        <label for="agree">I agree to the <a href="/terms">Terms</a> & <a
-                                href="/privacy">Privacy</a>.</label>
-                    </div>
-                    <button class="btn btn--primary shine f-submit" type="submit">Send Request</button>
-                    <p class="f-note">Average reply time: <strong>< 2 hours</strong>.</p>
-                </form>
+    <!-- Conversion-Focused Footer CTA -->
 
-                <!-- Info Sidebar - Right/Bottom -->
-                <div class="c-card--info-sidebar">
-                    <article class="c-card c-benefits">
-                        <h3 class="c-title">During your consult, we'll discuss:</h3>
-                        <ul class="c-list">
-                            <li>Goals & baseline behaviors</li>
-                            <li>Home routine & enrichment</li>
-                            <li>Program options & schedule</li>
-                            <li>Transparent pricing & expected timeline</li>
-                            <li>Care/safety protocols & medication</li>
-                        </ul>
-                        <div class="c-pill"><span class="g-dot"></span><strong>Same-week openings</strong></div>
-                    </article>
-
-                    <article class="c-card c-info">
-                        <h3 class="c-title">Reach us</h3>
-                        <div class="c-rows">
-                            <a class="c-row" href="tel:2404154103"><span>📞</span>(240) 415-4103</a>
-                            <a class="c-row" href="mailto:hello@thesharpk9.com"><span>✉️</span>hello@thesharpk9.com</a>
-                            <div class="c-row"><span>📍</span>Rockville, MD</div>
-                            <div class="c-row"><span>🕘</span>Mon–Sat, 9:00–19:00</div>
-                        </div>
-                        <div class="map-card">
-                            <img src="<?php echo get_template_directory_uri(); ?>/assets/images/map.png"
-                                alt="Our service area map" loading="lazy">
-                        </div>
-                    </article>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Final CTA -->
+    <!-- Final CTA - Enhanced -->
     <section class="section c-cta-final cta-final" id="final-cta">
+        <!-- Decorative Background Elements -->
+        <div class="cta-final__bg-shapes">
+            <div class="cta-final__shape cta-final__shape--1"></div>
+            <div class="cta-final__shape cta-final__shape--2"></div>
+            <div class="cta-final__shape cta-final__shape--3"></div>
+        </div>
+
+        <!-- Floating Paw Prints -->
+        <div class="cta-final__paws">
+            <span class="cta-final__paw" style="--delay: 0s; --x: 10%; --y: 20%;">🐾</span>
+            <span class="cta-final__paw" style="--delay: 1s; --x: 85%; --y: 15%;">🐾</span>
+            <span class="cta-final__paw" style="--delay: 2s; --x: 15%; --y: 70%;">🐾</span>
+            <span class="cta-final__paw" style="--delay: 1.5s; --x: 90%; --y: 75%;">🐾</span>
+        </div>
+
         <div class="container">
-            <div class="cta-final__row">
-                <div class="cta-final__copy">
-                    <h3 class="section-title">Ready to meet your pet’s new favorite people?</h3>
-                    <p>Free consult · Personalized plan · Transparent pricing</p>
+            <div class="cta-final__content">
+                <!-- LIMITED TIME OFFER Badge -->
+                <div class="cta-final__limited-badge">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M13 10V3L4 14h7v7l9-11h-7z"/>
+                    </svg>
+                    LIMITED TIME OFFER
                 </div>
+
+                <!-- Icon Badge -->
+                <div class="cta-final__badge">
+                    <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                        <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </div>
+
+                <!-- Main Content -->
+                <div class="cta-final__text">
+                    <h3 class="cta-final__title">Ready to meet your pet's new favorite people?</h3>
+                    <p class="cta-final__subtitle">Join hundreds of happy pet parents who trust us with their furry family members</p>
+
+                    <!-- Features List -->
+                    <ul class="cta-final__features">
+                        <li class="cta-final__feature">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                <polyline points="20 6 9 17 4 12" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                            <span>Free 30-minute consultation</span>
+                        </li>
+                        <li class="cta-final__feature">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                <polyline points="20 6 9 17 4 12" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                            <span>Personalized care plan</span>
+                        </li>
+                        <li class="cta-final__feature">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                <polyline points="20 6 9 17 4 12" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                            <span>100% transparent pricing</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- CTA Buttons -->
                 <div class="cta-final__actions">
-                    <a href="tel:+12404184938" class="btn animated-button btn--gold">
-                        Call (240) 418-4938
+                    <a href="tel:+12404184938" class="cta-final__btn cta-final__btn--primary">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" class="cta-final__btn-icon cta-final__btn-icon--phone">
+                            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                        <span class="cta-final__btn-text">
+                            Call Now - 10% Off First Month
+                            <small class="cta-final__btn-number">(240) 418-4938</small>
+                        </span>
+                        <span class="cta-final__btn-shine"></span>
                     </a>
-                    <a href="#contact" class="btn animated-button btn--cream">
+                    <a href="#contact" class="cta-final__btn cta-final__btn--secondary">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" class="cta-final__btn-icon cta-final__btn-icon--calendar">
+                            <rect x="3" y="4" width="18" height="18" rx="2" ry="2" stroke-width="2"/>
+                            <line x1="16" y1="2" x2="16" y2="6" stroke-width="2" stroke-linecap="round"/>
+                            <line x1="8" y1="2" x2="8" y2="6" stroke-width="2" stroke-linecap="round"/>
+                            <line x1="3" y1="10" x2="21" y2="10" stroke-width="2"/>
+                        </svg>
                         Book Free Consultation
+                        <span class="cta-final__btn-shine"></span>
                     </a>
                 </div>
 
+                <!-- Trust Indicators -->
+                <div class="cta-final__trust">
+                    <div class="cta-final__trust-item">
+                        <span class="cta-final__trust-icon">⭐</span>
+                        <span class="cta-final__trust-text">4.9/5 Rating</span>
+                    </div>
+                    <div class="cta-final__trust-item">
+                        <span class="cta-final__trust-icon">✓</span>
+                        <span class="cta-final__trust-text">250+ Reviews</span>
+                    </div>
+                    <div class="cta-final__trust-item">
+                        <span class="cta-final__trust-icon">🏆</span>
+                        <span class="cta-final__trust-text">Award Winning</span>
+                    </div>
+                </div>
             </div>
         </div>
     </section>
@@ -1101,3 +1133,5 @@
 
 </main>
 <?php get_footer(); ?>
+
+
