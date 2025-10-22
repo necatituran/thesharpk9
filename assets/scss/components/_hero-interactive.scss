@@ -1,17 +1,20 @@
 /* =============================================================================
-   HERO - "Glass Aurora" Premium Pet Care
+   HERO - "Editorial Split" Premium Pet Care
 
-   Design Concept - Option B:
-   - Contemporary, premium tech + care brand aesthetic
-   - Deep green flat base
-   - Two large aurora spots (top-right, bottom-left) - soft, glass-like
-   - Text behind 8% opacity glass capsule (large oval)
-   - Video behind thin glass panel with subtle linear reflections
-   - H1 single line target: "Loved" satin gold, rest cream
-   - Primary CTA: Gold fill, hover glass glare slides left→right
-   - Secondary CTA: Glass button, hover opacity+edge glow +10%
-   - Aurora very slow sub-pixel movement
-   - 3D items: 1-2px lift on hover, shadows deepen slightly
+   Design Concept - Option C:
+   - Magazine cover / brand campaign aesthetic
+   - Vertical split: 60% cream (left) / 40% deep green (right)
+   - Split line is NOT straight - smooth S-curve
+   - Cream side: Text + CTAs (peak readability)
+   - Green side: Video/tilt; gold highlight strip at S-curve peak
+   - H1: Two lines, tight line-height
+     * First line "Loved," gold
+     * Second line cream
+   - Eyebrow: Light green on cream background
+   - Primary CTA: Gold (dominant on cream)
+   - Secondary CTA: Green outline, no fill
+   - Movement: Split curve static; micro animations on CTAs only
+   - Video panel edge: Very subtle gold glint (situational reflection)
    ============================================================================= */
 
 .c-hero-interactive {
@@ -20,47 +23,60 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  overflow: visible;
+  overflow: hidden; // Hide curve overflow
   isolation: isolate;
 
-  /* FLAT DEEP GREEN BASE */
+  /* VERTICAL SPLIT BACKGROUND - 60% Cream / 40% Deep Green with S-CURVE */
   &::before {
     content: "";
     position: absolute;
     inset: 0;
     z-index: 0;
-    background: #14532d; // Solid green-900
-    border-radius: 0 0 32px 32px;
+
+    // Cream left side (60%)
+    background: #FDFBF7; // Clay white/cream
   }
 
-  /* TWO LARGE AURORA SPOTS - Soft, glass-like (top-right, bottom-left) */
+  /* S-CURVE DIVIDER - Smooth curved split (NOT straight line) */
   &::after {
     content: "";
     position: absolute;
-    inset: 0;
-    z-index: 1;
+    top: 0;
+    bottom: 0;
+    right: 0;
+    width: 42%; // Slightly wider than 40% to accommodate curve
+    z-index: 0;
 
-    background:
-      // Top-right aurora spot (soft blue-green glass glow)
-      radial-gradient(
-        ellipse 800px 700px at 80% 20%,
-        rgba(163, 191, 176, 0.2) 0%,    // Pale sage glass
-        rgba(124, 152, 133, 0.12) 40%,
-        transparent 70%
-      ),
-      // Bottom-left aurora spot (warm gold glass glow)
-      radial-gradient(
-        ellipse 750px 650px at 15% 85%,
-        rgba(232, 184, 109, 0.14) 0%,   // Warm gold glass
-        rgba(244, 212, 160, 0.08) 40%,
-        transparent 70%
-      );
+    // Deep green right side
+    background: #14532d; // green-900
 
-    pointer-events: none;
-    animation: auroraSlowDrift 25s ease-in-out infinite; // Very slow sub-pixel movement
+    // S-curve using clip-path
+    clip-path: path('M 0,0 Q 80,200 60,400 Q 40,600 60,800 Q 80,1000 0,1200 L 1000,1200 L 1000,0 Z');
+    // Explanation: Smooth S-curve with control points creating gentle wave
+    // Starts at left edge (0,0), curves smoothly, ends at bottom left (0,1200)
   }
 
-  /* 2-COLUMN CONTAINER */
+  /* GOLD HIGHLIGHT STRIP at S-curve peak (behind video) */
+  .editorial-gold-strip {
+    position: absolute;
+    top: 45%;
+    right: 38%;
+    width: 4px;
+    height: 150px;
+    background: linear-gradient(
+      180deg,
+      transparent 0%,
+      rgba(232, 184, 109, 0.6) 30%,
+      rgba(232, 184, 109, 0.8) 50%,
+      rgba(232, 184, 109, 0.6) 70%,
+      transparent 100%
+    );
+    z-index: 1;
+    border-radius: 2px;
+    filter: blur(1px);
+  }
+
+  /* 2-COLUMN CONTAINER - Asymmetric for cream/green split */
   &__container {
     position: relative;
     z-index: 2;
@@ -69,77 +85,57 @@
     margin: 0 auto;
     padding: clamp(70px, 14vh, 160px) clamp(24px, 4.5vw, 64px);
     display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: clamp(48px, 7vw, 96px);
+    grid-template-columns: 1.3fr 1fr; // Cream side slightly wider
+    gap: clamp(60px, 8vw, 120px); // More gap for split effect
     align-items: center;
   }
 
   /* =========================================================================
-     LEFT COLUMN - TEXT with GLASS CAPSULE BACKDROP
+     LEFT COLUMN (CREAM SIDE) - TEXT + CTAs - Peak readability
      ========================================================================= */
   &__content {
     position: relative;
     z-index: 15;
-    max-width: 640px;
+    max-width: 620px;
     text-align: left;
-
-    // GLASS CAPSULE BACKDROP - Large oval, 8% opacity
-    &::before {
-      content: "";
-      position: absolute;
-      inset: -40px -48px; // Extend beyond content
-      z-index: -1;
-
-      // Large oval glass capsule
-      background: linear-gradient(
-        135deg,
-        rgba(255, 255, 255, 0.08) 0%,
-        rgba(163, 191, 176, 0.06) 50%,
-        rgba(255, 255, 255, 0.04) 100%
-      );
-      backdrop-filter: blur(16px) saturate(120%);
-      border-radius: 48px; // Large oval
-      border: 1px solid rgba(255, 255, 255, 0.1);
-
-      box-shadow:
-        inset 0 1px 2px rgba(255, 255, 255, 0.12),
-        0 4px 16px rgba(0, 0, 0, 0.08);
-    }
+    padding-right: clamp(20px, 3vw, 40px); // Extra padding from curve
   }
 
-  /* EYEBROW - Small caps */
+  /* EYEBROW - Light green on cream background */
   &__title-pre {
     display: block;
     font-size: clamp(0.7rem, 1.7vw, 0.88rem);
     font-weight: 600;
-    color: rgba(163, 191, 176, 0.8);
+    color: #7C9885; // Sage green (readable on cream)
     text-transform: uppercase;
     letter-spacing: 0.2em;
-    margin-bottom: clamp(10px, 1.8vh, 16px);
+    margin-bottom: clamp(12px, 2vh, 18px);
     opacity: 0;
     transform: translateY(18px);
-    animation: glassFadeUp 0.35s cubic-bezier(0.22, 1, 0.36, 1) forwards 0.1s;
+    animation: editorialFadeUp 0.35s cubic-bezier(0.22, 1, 0.36, 1) forwards 0.1s;
   }
 
-  /* H1 WRAPPER - Target single line */
+  /* H1 WRAPPER - Two lines, tight line-height */
   &__title {
     font-family: 'Clash Display', 'Bricolage Grotesque', 'Poppins', sans-serif;
     font-weight: 800;
-    font-size: clamp(2.5rem, 5.8vw, 5.2rem);
-    line-height: 1.12;
-    letter-spacing: -0.03em;
-    margin-bottom: clamp(20px, 3.5vh, 32px);
+    font-size: clamp(2.8rem, 6.5vw, 6rem);
+    line-height: 0.95; // TIGHT line spacing for editorial look
+    letter-spacing: -0.04em;
+    margin-bottom: clamp(22px, 4vh, 36px);
     opacity: 0;
     transform: translateY(25px);
-    animation: glassFadeUp 0.4s cubic-bezier(0.22, 1, 0.36, 1) forwards 0.2s;
+    animation: editorialFadeUp 0.4s cubic-bezier(0.22, 1, 0.36, 1) forwards 0.2s;
   }
 
-  /* H1 MAIN - "Loved" satin gold, rest cream */
+  /* H1 MAIN - First line "Loved," gold, second line cream */
   &__title-main {
     display: block;
-    color: #FDFBF7; // Default cream
+    color: #0D2818; // Dark green (readable on cream)
 
+    // First word "Loved," in gold
     .gold-word {
+      display: block; // Force new line after "Loved,"
       background: linear-gradient(
         135deg,
         #E8B86D 0%,
@@ -149,25 +145,26 @@
       -webkit-background-clip: text;
       background-clip: text;
       -webkit-text-fill-color: transparent;
+      margin-bottom: 0.1em; // Tight spacing between lines
     }
   }
 
-  /* PARAGRAPH */
+  /* PARAGRAPH - Dark green on cream for contrast */
   &__subtitle {
     font-size: clamp(1rem, 1.55vw, 1.22rem);
     font-weight: 400;
-    color: rgba(253, 251, 247, 0.88);
-    margin-bottom: clamp(30px, 4.5vh, 44px);
-    max-width: 58ch;
-    line-height: 1.65;
+    color: #0f3a1f; // Dark green (high contrast on cream)
+    margin-bottom: clamp(32px, 5vh, 48px);
+    max-width: 56ch;
+    line-height: 1.7;
     letter-spacing: 0.01em;
     opacity: 0;
     transform: translateY(22px);
-    animation: glassFadeUp 0.35s cubic-bezier(0.22, 1, 0.36, 1) forwards 0.35s;
+    animation: editorialFadeUp 0.35s cubic-bezier(0.22, 1, 0.36, 1) forwards 0.35s;
   }
 
   /* =========================================================================
-     CTA BUTTONS - Glass glare animations
+     CTA BUTTONS - Gold primary (dominant), Green outline secondary
      ========================================================================= */
   &__ctas {
     display: flex;
@@ -175,7 +172,7 @@
     flex-wrap: wrap;
     opacity: 0;
     transform: translateY(20px);
-    animation: glassFadeUp 0.3s cubic-bezier(0.22, 1, 0.36, 1) forwards 0.5s;
+    animation: editorialFadeUp 0.3s cubic-bezier(0.22, 1, 0.36, 1) forwards 0.5s;
   }
 
   &__cta {
@@ -189,7 +186,7 @@
     border-radius: 50px;
     text-decoration: none;
     cursor: pointer;
-    transition: all 0.3s cubic-bezier(0.23, 1, 0.32, 1);
+    transition: all 0.28s cubic-bezier(0.23, 1, 0.32, 1);
     isolation: isolate;
     letter-spacing: 0.008em;
 
@@ -198,93 +195,53 @@
       width: 21px;
       height: 21px;
       flex-shrink: 0;
-      transition: transform 0.3s cubic-bezier(0.23, 1, 0.32, 1);
+      transition: transform 0.28s cubic-bezier(0.23, 1, 0.32, 1);
     }
 
-    /* PRIMARY - Gold fill, glass glare slides left→right on hover */
+    /* PRIMARY - Gold fill (dominant on cream) - Micro animation only */
     &--primary {
       background: linear-gradient(140deg, #E8B86D 0%, #D4A560 100%);
-      color: #0D2818;
+      color: #0D2818; // Dark green text
       border: none;
 
       box-shadow:
-        0 3px 10px rgba(0, 0, 0, 0.16),
-        0 5px 20px rgba(232, 184, 109, 0.28);
-
-      // Glass glare line - slides on hover
-      &::before {
-        content: '';
-        position: absolute;
-        top: 0;
-        left: -100%;
-        width: 40%;
-        height: 100%;
-        background: linear-gradient(
-          90deg,
-          transparent 0%,
-          rgba(255, 255, 255, 0.5) 50%,
-          transparent 100%
-        );
-        transition: left 0.6s cubic-bezier(0.23, 1, 0.32, 1);
-        pointer-events: none;
-        border-radius: inherit;
-      }
+        0 3px 10px rgba(0, 0, 0, 0.12),
+        0 5px 20px rgba(232, 184, 109, 0.25);
 
       &:hover {
-        transform: translateY(-3px);
+        transform: translateY(-3px) scale(1.02); // Micro scale
         background: linear-gradient(140deg, #F0C78A 0%, #E8B86D 100%);
 
         box-shadow:
-          0 5px 14px rgba(0, 0, 0, 0.2),
-          0 8px 28px rgba(232, 184, 109, 0.36);
-
-        // Slide glare from left to right
-        &::before {
-          left: 100%;
-        }
+          0 5px 14px rgba(0, 0, 0, 0.16),
+          0 8px 28px rgba(232, 184, 109, 0.32);
 
         .cta-icon {
-          animation: phoneRingGlass 0.45s cubic-bezier(0.34, 1.1, 0.64, 1);
+          animation: phoneRingEditorial 0.4s cubic-bezier(0.34, 1.1, 0.64, 1);
         }
       }
 
       &:active {
-        transform: translateY(0);
+        transform: translateY(0) scale(1);
       }
     }
 
-    /* SECONDARY - Glass button, hover opacity+edge glow +10% */
+    /* SECONDARY - Green outline, no fill */
     &--secondary {
-      background: linear-gradient(140deg,
-        rgba(200, 185, 157, 0.14) 0%,
-        rgba(200, 185, 157, 0.09) 100%
-      );
-      backdrop-filter: blur(12px) saturate(110%);
-      color: #FDFBF7;
-      border: 1.5px solid rgba(253, 251, 247, 0.22);
+      background: transparent;
+      color: #14532d; // Deep green
+      border: 2px solid #7C9885; // Sage green outline
 
-      box-shadow:
-        inset 0 1px 3px rgba(255, 255, 255, 0.1),
-        0 2px 8px rgba(0, 0, 0, 0.12);
-
-      transition: all 0.3s cubic-bezier(0.23, 1, 0.32, 1);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
 
       &:hover {
-        transform: translateY(-3px);
-
-        // Opacity +10%
-        background: linear-gradient(140deg,
-          rgba(200, 185, 157, 0.24) 0%,  // +10%
-          rgba(200, 185, 157, 0.19) 100% // +10%
-        );
-
-        // Edge glow +10%
-        border-color: rgba(253, 251, 247, 0.32); // +10%
+        transform: translateY(-3px) scale(1.02);
+        background: rgba(124, 152, 133, 0.08); // Very subtle green tint
+        border-color: #14532d; // Darker green on hover
 
         box-shadow:
-          inset 0 1px 4px rgba(255, 255, 255, 0.2),  // +10%
-          0 4px 12px rgba(0, 0, 0, 0.18),
-          0 0 20px rgba(253, 251, 247, 0.1); // Edge glow
+          0 4px 10px rgba(0, 0, 0, 0.12),
+          0 0 0 1px rgba(124, 152, 133, 0.2); // Subtle glow
 
         .cta-arrow {
           transform: translateX(4px);
@@ -292,13 +249,13 @@
       }
 
       &:active {
-        transform: translateY(0);
+        transform: translateY(0) scale(1);
       }
     }
   }
 
   /* =========================================================================
-     RIGHT COLUMN - VIDEO with THIN GLASS PANEL + LINEAR REFLECTIONS
+     RIGHT COLUMN (GREEN SIDE) - VIDEO with subtle gold glint
      ========================================================================= */
   &__video-column {
     position: relative;
@@ -312,66 +269,66 @@
   &__video-card {
     position: relative;
     width: 100%;
-    max-width: 560px;
+    max-width: 540px;
     aspect-ratio: 1;
-    border-radius: 36px;
+    border-radius: 32px;
     overflow: hidden;
     cursor: pointer;
 
-    // THIN GLASS PANEL BACKDROP
+    // Dark green panel (blends with green side)
     background: linear-gradient(
       135deg,
-      rgba(20, 83, 45, 0.5) 0%,     // Semi-transparent green
-      rgba(15, 58, 31, 0.6) 100%
+      #14532d 0%,
+      #0f3a1f 100%
     );
-    backdrop-filter: blur(20px) saturate(130%);
 
-    border: 1px solid rgba(163, 191, 176, 0.2);
+    border: 1px solid rgba(124, 152, 133, 0.3);
 
-    // Glass panel shadows
     box-shadow:
-      inset 0 1px 4px rgba(255, 255, 255, 0.08),
-      0 6px 16px rgba(20, 83, 45, 0.3),
-      0 14px 36px rgba(20, 83, 45, 0.25),
-      0 28px 72px rgba(0, 0, 0, 0.28);
+      inset 0 1px 3px rgba(163, 191, 176, 0.1),
+      0 6px 16px rgba(20, 83, 45, 0.35),
+      0 14px 36px rgba(20, 83, 45, 0.28),
+      0 28px 72px rgba(0, 0, 0, 0.3);
 
     transition: all 0.35s cubic-bezier(0.23, 1, 0.32, 1);
     transform-style: preserve-3d;
     will-change: transform;
 
-    // SUBTLE LINEAR REFLECTIONS on glass surface
+    // SUBTLE GOLD GLINT on left edge (situational reflection from curve highlight)
     &::before {
       content: "";
       position: absolute;
-      top: 0;
+      top: 35%;
       left: 0;
-      right: 0;
-      height: 60%;
-
+      width: 2px;
+      height: 30%;
       background: linear-gradient(
-        160deg,
-        rgba(255, 255, 255, 0.12) 0%,
-        transparent 30%,
-        transparent 70%,
-        rgba(255, 255, 255, 0.06) 100%
+        180deg,
+        transparent 0%,
+        rgba(232, 184, 109, 0.4) 30%,
+        rgba(232, 184, 109, 0.6) 50%,
+        rgba(232, 184, 109, 0.4) 70%,
+        transparent 100%
       );
-
-      pointer-events: none;
       z-index: 1;
-      border-radius: 36px 36px 0 0;
+      filter: blur(1px);
+      opacity: 0.8;
     }
 
-    // 3D items hover: 1-2px lift, shadows deepen
     &:hover {
-      transform: translateY(-2px); // 2px lift
-      border-color: rgba(163, 191, 176, 0.28);
+      transform: translateY(-2px);
+      border-color: rgba(163, 191, 176, 0.4);
 
-      // Shadows deepen slightly
       box-shadow:
-        inset 0 1px 5px rgba(255, 255, 255, 0.1),
-        0 8px 20px rgba(20, 83, 45, 0.35),   // Deeper
-        0 18px 48px rgba(20, 83, 45, 0.3),   // Deeper
-        0 36px 90px rgba(0, 0, 0, 0.34);     // Deeper
+        inset 0 1px 4px rgba(163, 191, 176, 0.12),
+        0 8px 20px rgba(20, 83, 45, 0.4),
+        0 18px 48px rgba(20, 83, 45, 0.32),
+        0 36px 90px rgba(0, 0, 0, 0.35);
+
+      // Glint brightens slightly on hover
+      &::before {
+        opacity: 1;
+      }
     }
   }
 
@@ -383,53 +340,53 @@
     border-radius: inherit;
     position: relative;
     z-index: 2;
-
-    // Preserve video/tilt JS behavior
   }
 }
 
+/* Gold highlight strip element (add to HTML or use pseudo-element alternative) */
+.c-hero-interactive__container::before {
+  content: "";
+  position: absolute;
+  top: 45%;
+  right: 38%;
+  width: 4px;
+  height: 150px;
+  background: linear-gradient(
+    180deg,
+    transparent 0%,
+    rgba(232, 184, 109, 0.6) 30%,
+    rgba(232, 184, 109, 0.8) 50%,
+    rgba(232, 184, 109, 0.6) 70%,
+    transparent 100%
+  );
+  z-index: 1;
+  border-radius: 2px;
+  filter: blur(1px);
+  pointer-events: none;
+}
+
 /* =============================================================================
-   ANIMATIONS - Glass Aurora
+   ANIMATIONS - Editorial (minimal, micro only)
    ============================================================================= */
 
 /* Entrance */
-@keyframes glassFadeUp {
+@keyframes editorialFadeUp {
   to {
     opacity: 1;
     transform: translateY(0);
   }
 }
 
-/* Aurora slow drift - very slow sub-pixel movement */
-@keyframes auroraSlowDrift {
-  0%, 100% {
-    transform: translate(0, 0) scale(1);
-    opacity: 1;
-  }
-  25% {
-    transform: translate(10px, -8px) scale(1.02);
-    opacity: 0.95;
-  }
-  50% {
-    transform: translate(-6px, 12px) scale(0.98);
-    opacity: 0.98;
-  }
-  75% {
-    transform: translate(8px, -10px) scale(1.01);
-    opacity: 0.96;
-  }
-}
-
-/* Phone icon ring */
-@keyframes phoneRingGlass {
+/* Phone icon - gentle ring */
+@keyframes phoneRingEditorial {
   0%, 100% {
     transform: rotate(0deg);
   }
   25% {
-    transform: rotate(-5deg);
+    transform: rotate(-4deg);
   }
   75% {
-    transform: rotate(5deg);
+    transform: rotate(4deg);
   }
 }
 
@@ -439,55 +396,67 @@
 @media (max-width: 1024px) {
   .c-hero-interactive {
     &__container {
-      gap: clamp(36px, 6vw, 64px);
+      grid-template-columns: 1fr 1fr; // Equal on tablet
+      gap: clamp(40px, 6vw, 70px);
     }
 
-    &__content::before {
-      inset: -32px -36px; // Smaller glass capsule
+    &__content {
+      padding-right: 0;
     }
 
     &__video-card {
-      max-width: 480px;
+      max-width: 460px;
     }
 
     &__title {
-      font-size: clamp(2.2rem, 5.5vw, 4rem);
+      font-size: clamp(2.4rem, 6vw, 4.5rem);
+      line-height: 1;
     }
+  }
+
+  // Adjust S-curve for tablet
+  .c-hero-interactive::after {
+    width: 50%;
+  }
+
+  .c-hero-interactive__container::before {
+    right: 45%;
   }
 }
 
 /* =============================================================================
-   RESPONSIVE - MOBILE
+   RESPONSIVE - MOBILE (Full cream background, video on top)
    ============================================================================= */
 @media (max-width: 768px) {
   .c-hero-interactive {
     min-height: auto;
 
+    // Full cream background on mobile (no split)
+    &::before {
+      background: #FDFBF7;
+    }
+
+    // Hide S-curve split on mobile
     &::after {
-      // Simpler aurora on mobile
-      background:
-        radial-gradient(
-          ellipse 600px 550px at 50% 30%,
-          rgba(163, 191, 176, 0.16) 0%,
-          transparent 70%
-        );
+      display: none;
     }
 
     &__container {
       grid-template-columns: 1fr;
       gap: clamp(40px, 8vh, 60px);
       padding: clamp(60px, 10vh, 100px) 20px;
+
+      // Hide gold strip on mobile
+      &::before {
+        display: none;
+      }
     }
 
     &__content {
       text-align: center;
       max-width: 100%;
       order: 2;
-
-      // Remove glass capsule on mobile (too busy)
-      &::before {
-        display: none;
-      }
+      padding-right: 0;
     }
 
     &__title-pre {
@@ -502,14 +471,22 @@
     &__video-card {
       max-width: 400px;
       margin: 0 auto;
+
+      // Adjust for cream background
+      background: linear-gradient(
+        135deg,
+        #14532d 0%,
+        #0f3a1f 100%
+      );
     }
 
     &__title {
-      font-size: clamp(1.95rem, 7.5vw, 2.6rem);
+      font-size: clamp(2rem, 8vw, 2.8rem);
+      line-height: 1;
     }
 
     &__subtitle {
-      font-size: clamp(0.92rem, 4vw, 1.08rem);
+      font-size: clamp(0.95rem, 4vw, 1.1rem);
       margin-left: auto;
       margin-right: auto;
     }
@@ -535,31 +512,17 @@
    ============================================================================= */
 @media (prefers-reduced-motion: reduce) {
   .c-hero-interactive {
-    &::after {
-      animation: none;
-    }
-
     &__title-pre,
     &__title,
     &__subtitle,
     &__ctas {
-      animation: simpleGlassFade 0.4s ease forwards;
+      animation: simpleEditorialFade 0.4s ease forwards;
       opacity: 1;
       transform: none;
     }
-
-    &__cta--primary::before {
-      transition: none;
-    }
-
-    &__video-card {
-      &:hover {
-        transform: none;
-      }
-    }
   }
 
-  @keyframes simpleGlassFade {
+  @keyframes simpleEditorialFade {
     from { opacity: 0; }
     to { opacity: 1; }
   }
