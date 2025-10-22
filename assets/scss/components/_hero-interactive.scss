@@ -1,14 +1,13 @@
 /* =============================================================================
-   HERO - "Hero Monolith" Premium Pet Care
+   HERO - "Diagonal Flow" Premium Pet Care
 
-   Design Concept - Monolith:
-   - Full deep green background (like Apple product launch backdrop)
-   - Large cream "monolith card" in center (strong rectangle, NOT full-screen height)
-   - Video tilted inside monolith
-   - Heading + CTA embedded on left side of card
-   - Thin gold border frame on card edges (luxury art gallery)
-   - Feeling: Apple product launch + luxury art gallery
-   - Why showroom-worthy? Minimal form + single dramatic object = "product presentation"
+   Design Concept - Diagonal Flow:
+   - Full-screen diagonal gradient (top-left cream → bottom-right deep green)
+   - Video positioned along diagonal flow, "clearing path" from top-left to bottom
+   - Heading cuts across diagonal line with very strong typography
+   - CTAs aligned along diagonal flow line
+   - Feeling: Dynamic, powerful brand; premium sport + luxury
+   - Why showroom-worthy? Diagonal splits = always dramatic & modern, yet minimal when clean
    ============================================================================= */
 
 .c-hero-interactive {
@@ -20,120 +19,108 @@
   overflow: hidden;
   isolation: isolate;
 
-  /* FULL DEEP GREEN BACKGROUND - Apple backdrop */
+  /* FULL-SCREEN DIAGONAL GRADIENT - Cream (top-left) → Deep Green (bottom-right) */
   &::before {
     content: "";
     position: absolute;
     inset: 0;
     z-index: 0;
-    background: #14532d; // Deep green-900 everywhere
+    background: linear-gradient(
+      135deg, // Diagonal from top-left to bottom-right
+      #FDFBF7 0%,       // Cream
+      #FDFBF7 35%,      // Hold cream
+      #E8F1E5 50%,      // Soft transition (very pale sage)
+      #14532d 65%,      // Deep green starts
+      #14532d 100%      // Deep green
+    );
   }
 
-  /* CONTAINER - Center the monolith */
+  /* DIAGONAL FLOW LINE - Subtle visual guide */
+  &::after {
+    content: "";
+    position: absolute;
+    top: -10%;
+    left: -10%;
+    width: 140%;
+    height: 2px;
+    background: linear-gradient(
+      90deg,
+      transparent 0%,
+      rgba(232, 184, 109, 0.4) 20%,
+      rgba(232, 184, 109, 0.6) 50%,
+      rgba(232, 184, 109, 0.4) 80%,
+      transparent 100%
+    );
+    transform: rotate(45deg); // Match gradient angle
+    transform-origin: center;
+    z-index: 1;
+    opacity: 0.5;
+  }
+
+  /* CONTAINER - Diagonal layout */
   &__container {
     position: relative;
     z-index: 2;
     width: 100%;
-    max-width: 1500px;
+    max-width: 1600px;
     margin: 0 auto;
-    padding: clamp(80px, 16vh, 180px) clamp(32px, 5vw, 80px);
+    padding: clamp(70px, 14vh, 140px) clamp(32px, 5vw, 80px);
     display: flex;
-    align-items: center;
-    justify-content: center;
+    flex-direction: column;
+    gap: clamp(50px, 7vh, 80px);
+    align-items: flex-start;
   }
 
   /* =========================================================================
-     MONOLITH CARD - Large cream rectangle with gold frame
-     ========================================================================= */
-  &__monolith {
-    position: relative;
-    width: 100%;
-    max-width: 1280px;
-    min-height: 70vh;
-    background: #FDFBF7; // Cream
-    border-radius: 40px;
-    padding: clamp(50px, 6vw, 90px) clamp(40px, 5vw, 80px);
-    display: grid;
-    grid-template-columns: 1fr 1.2fr; // Text left / Video right
-    gap: clamp(50px, 6vw, 90px);
-    align-items: center;
-
-    // Thin gold frame (luxury gallery)
-    border: 2px solid #E8B86D;
-
-    // Subtle glow on gold frame
-    box-shadow:
-      inset 0 0 0 1px rgba(232, 184, 109, 0.3),
-      0 8px 24px rgba(0, 0, 0, 0.15),
-      0 16px 48px rgba(0, 0, 0, 0.12),
-      0 32px 96px rgba(0, 0, 0, 0.18),
-      0 0 40px rgba(232, 184, 109, 0.15); // Gold glow
-
-    transition: all 0.5s cubic-bezier(0.23, 1, 0.32, 1);
-
-    &:hover {
-      box-shadow:
-        inset 0 0 0 1px rgba(232, 184, 109, 0.4),
-        0 10px 28px rgba(0, 0, 0, 0.18),
-        0 20px 56px rgba(0, 0, 0, 0.15),
-        0 40px 110px rgba(0, 0, 0, 0.22),
-        0 0 60px rgba(232, 184, 109, 0.25); // Brighter gold glow on hover
-    }
-
-    // Add subtle gradient overlay for depth
-    &::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      border-radius: inherit;
-      background: radial-gradient(
-        ellipse at 30% 40%,
-        rgba(255, 255, 255, 0.6) 0%,
-        transparent 50%
-      );
-      pointer-events: none;
-      z-index: 0;
-    }
-  }
-
-  /* =========================================================================
-     LEFT COLUMN - TEXT + CTAs (Embedded in card)
+     HEADING - Cuts across diagonal line with strong typography
      ========================================================================= */
   &__content {
     position: relative;
-    z-index: 10;
+    z-index: 15;
+    max-width: 900px;
     text-align: left;
+
+    // Position to cut across diagonal
+    margin-left: clamp(0px, 5vw, 80px);
+    margin-top: clamp(0px, 3vh, 40px);
   }
 
-  /* EYEBROW - Sage green */
+  /* EYEBROW - Small caps on cream area */
   &__title-pre {
     display: block;
-    font-size: clamp(0.7rem, 1.6vw, 0.85rem);
+    font-size: clamp(0.72rem, 1.65vw, 0.88rem);
     font-weight: 600;
-    color: #7C9885; // Sage green
+    color: #7C9885; // Sage green (visible on both sides)
     text-transform: uppercase;
-    letter-spacing: 0.24em;
-    margin-bottom: clamp(12px, 2vh, 18px);
+    letter-spacing: 0.28em;
+    margin-bottom: clamp(16px, 2.5vh, 24px);
     opacity: 0;
-    transform: translateY(16px);
-    animation: monolithFadeUp 0.4s cubic-bezier(0.22, 1, 0.36, 1) forwards 0.15s;
+    transform: translateX(-30px);
+    animation: diagonalSlideIn 0.5s cubic-bezier(0.22, 1, 0.36, 1) forwards 0.1s;
   }
 
-  /* H1 - Dark green with gold "Loved," */
+  /* H1 - VERY STRONG typography cutting diagonal */
   &__title {
     font-family: 'Clash Display', 'Bricolage Grotesque', 'Poppins', sans-serif;
-    font-weight: 800;
-    font-size: clamp(2.6rem, 5.5vw, 5.5rem);
-    line-height: 1.08; // Tight but readable
-    letter-spacing: -0.04em;
-    margin-bottom: clamp(22px, 3.5vh, 32px);
+    font-weight: 900; // Extra bold for strength
+    font-size: clamp(3.2rem, 8vw, 8rem);
+    line-height: 0.95; // Very tight for impact
+    letter-spacing: -0.055em; // Tighter tracking
+    margin-bottom: clamp(28px, 4.5vh, 44px);
     opacity: 0;
-    transform: translateY(22px);
-    animation: monolithFadeUp 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards 0.25s;
-    color: #0D2818; // Dark green on cream
+    transform: translateX(-40px);
+    animation: diagonalSlideIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards 0.2s;
+
+    // Starts on cream, transitions to green
+    color: #0D2818; // Dark green
+
+    // Add dynamic shadow for depth
+    text-shadow:
+      0 2px 8px rgba(0, 0, 0, 0.08),
+      0 4px 16px rgba(0, 0, 0, 0.06);
   }
 
-  /* H1 MAIN - "Loved," gold */
+  /* H1 MAIN - "Loved," gold with strong presence */
   &__title-main {
     display: block;
 
@@ -141,200 +128,210 @@
       background: linear-gradient(
         135deg,
         #E8B86D 0%,
-        #F4D4A0 50%,
-        #E8B86D 100%
+        #F4D4A0 40%,
+        #E8B86D 80%,
+        #D4A560 100%
       );
       -webkit-background-clip: text;
       background-clip: text;
       -webkit-text-fill-color: transparent;
 
-      // Subtle glow matching card frame
-      filter: drop-shadow(0 2px 5px rgba(232, 184, 109, 0.35));
+      // Strong glow for diagonal emphasis
+      filter: drop-shadow(0 3px 6px rgba(232, 184, 109, 0.4))
+              drop-shadow(0 6px 12px rgba(232, 184, 109, 0.2));
     }
   }
 
-  /* PARAGRAPH - Dark green */
+  /* PARAGRAPH - Positioned on diagonal */
   &__subtitle {
-    font-size: clamp(0.98rem, 1.45vw, 1.15rem);
+    font-size: clamp(1.05rem, 1.65vw, 1.3rem);
     font-weight: 400;
-    color: #0f3a1f; // Dark green
-    margin-bottom: clamp(32px, 5vh, 48px);
-    max-width: 52ch;
-    line-height: 1.7;
-    letter-spacing: 0.01em;
+    color: #0f3a1f; // Dark green (readable on both cream & transition area)
+    margin-bottom: clamp(38px, 6vh, 56px);
+    max-width: 58ch;
+    line-height: 1.65;
+    letter-spacing: 0.015em;
     opacity: 0;
-    transform: translateY(20px);
-    animation: monolithFadeUp 0.4s cubic-bezier(0.22, 1, 0.36, 1) forwards 0.4s;
+    transform: translateX(-35px);
+    animation: diagonalSlideIn 0.5s cubic-bezier(0.22, 1, 0.36, 1) forwards 0.35s;
   }
 
   /* =========================================================================
-     CTA BUTTONS
+     CTA BUTTONS - Aligned along diagonal flow line
      ========================================================================= */
   &__ctas {
     display: flex;
-    gap: 14px;
+    gap: 18px;
     flex-wrap: wrap;
     opacity: 0;
-    transform: translateY(18px);
-    animation: monolithFadeUp 0.35s cubic-bezier(0.22, 1, 0.36, 1) forwards 0.55s;
+    transform: translateX(-30px);
+    animation: diagonalSlideIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards 0.5s;
   }
 
   &__cta {
     position: relative;
     display: inline-flex;
     align-items: center;
-    gap: 10px;
-    padding: 17px 38px;
-    font-size: 1.05rem;
+    gap: 11px;
+    padding: 19px 42px;
+    font-size: 1.1rem;
     font-weight: 700;
     border-radius: 50px;
     text-decoration: none;
     cursor: pointer;
-    transition: all 0.32s cubic-bezier(0.23, 1, 0.32, 1);
+    transition: all 0.35s cubic-bezier(0.23, 1, 0.32, 1);
     isolation: isolate;
-    letter-spacing: 0.01em;
+    letter-spacing: 0.012em;
 
     .cta-icon,
     .cta-arrow {
-      width: 20px;
-      height: 20px;
+      width: 22px;
+      height: 22px;
       flex-shrink: 0;
-      transition: transform 0.32s cubic-bezier(0.23, 1, 0.32, 1);
+      transition: transform 0.35s cubic-bezier(0.23, 1, 0.32, 1);
     }
 
-    /* PRIMARY - Gold (matches frame) */
+    /* PRIMARY - Gold with strong presence */
     &--primary {
-      background: linear-gradient(140deg, #E8B86D 0%, #D4A560 100%);
+      background: linear-gradient(135deg, #E8B86D 0%, #D4A560 100%);
       color: #0D2818;
       border: none;
 
       box-shadow:
-        0 4px 14px rgba(0, 0, 0, 0.18),
-        0 6px 28px rgba(232, 184, 109, 0.35);
+        0 5px 16px rgba(0, 0, 0, 0.2),
+        0 8px 32px rgba(232, 184, 109, 0.35);
 
       &:hover {
-        transform: translateY(-4px) scale(1.03);
-        background: linear-gradient(140deg, #F0C78A 0%, #E8B86D 100%);
+        transform: translateY(-5px) translateX(3px) scale(1.04); // Diagonal lift
+        background: linear-gradient(135deg, #F0C78A 0%, #E8B86D 100%);
 
         box-shadow:
-          0 6px 18px rgba(0, 0, 0, 0.24),
-          0 10px 36px rgba(232, 184, 109, 0.42),
-          0 0 24px rgba(232, 184, 109, 0.35); // Gold glow
+          0 7px 20px rgba(0, 0, 0, 0.25),
+          0 12px 40px rgba(232, 184, 109, 0.42),
+          0 0 28px rgba(232, 184, 109, 0.35); // Strong glow
 
         .cta-icon {
-          animation: phoneRingMonolith 0.45s cubic-bezier(0.34, 1.1, 0.64, 1);
+          animation: phoneRingDiagonal 0.45s cubic-bezier(0.34, 1.1, 0.64, 1);
         }
       }
 
       &:active {
-        transform: translateY(-1px) scale(1.01);
+        transform: translateY(-2px) translateX(1px) scale(1.02);
       }
     }
 
-    /* SECONDARY - Dark green outline */
+    /* SECONDARY - Green outline (strong contrast) */
     &--secondary {
       background: transparent;
       color: #14532d;
-      border: 2px solid #7C9885;
+      border: 2.5px solid #7C9885;
 
-      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+      box-shadow: 0 3px 12px rgba(0, 0, 0, 0.12);
 
       &:hover {
-        transform: translateY(-4px) scale(1.03);
-        background: rgba(124, 152, 133, 0.1);
+        transform: translateY(-5px) translateX(3px) scale(1.04); // Diagonal lift
+        background: rgba(124, 152, 133, 0.12);
         border-color: #14532d;
+        border-width: 2.5px;
 
         box-shadow:
-          0 4px 14px rgba(0, 0, 0, 0.15),
-          0 0 0 1px rgba(124, 152, 133, 0.25);
+          0 5px 16px rgba(0, 0, 0, 0.18),
+          0 0 0 2px rgba(124, 152, 133, 0.25);
 
         .cta-arrow {
-          transform: translateX(5px);
+          transform: translateX(6px);
         }
       }
 
       &:active {
-        transform: translateY(-1px) scale(1.01);
+        transform: translateY(-2px) translateX(1px) scale(1.02);
       }
     }
   }
 
   /* =========================================================================
-     RIGHT COLUMN - TILTED VIDEO (Inside monolith)
+     VIDEO - Positioned along diagonal flow, "clearing path"
      ========================================================================= */
   &__video-column {
-    position: relative;
+    position: absolute;
+    top: 15%;
+    right: 8%;
     z-index: 10;
     display: flex;
     align-items: center;
     justify-content: center;
     perspective: 1400px;
+
+    // Rotate to align with diagonal
+    transform: rotate(-3deg);
   }
 
   &__video-card {
     position: relative;
-    width: 100%;
-    max-width: 600px;
+    width: clamp(380px, 38vw, 640px);
     aspect-ratio: 1;
-    border-radius: 32px;
+    border-radius: 36px;
     overflow: hidden;
     cursor: pointer;
 
-    // Subtle dark gradient panel
+    // Gradient matching diagonal flow
     background: linear-gradient(
       135deg,
       #14532d 0%,
       #0f3a1f 100%
     );
 
-    // Tilt effect (3D rotation)
-    transform: rotateY(-4deg) rotateX(2deg);
+    // Strong border
+    border: 2px solid rgba(232, 184, 109, 0.4);
+
+    box-shadow:
+      inset 0 2px 6px rgba(163, 191, 176, 0.1),
+      0 10px 24px rgba(20, 83, 45, 0.4),
+      0 20px 56px rgba(20, 83, 45, 0.35),
+      0 40px 100px rgba(0, 0, 0, 0.3);
+
+    transition: all 0.5s cubic-bezier(0.23, 1, 0.32, 1);
     transform-style: preserve-3d;
     will-change: transform;
 
-    border: 1px solid rgba(124, 152, 133, 0.25);
-
-    box-shadow:
-      inset 0 1px 5px rgba(163, 191, 176, 0.08),
-      0 8px 20px rgba(20, 83, 45, 0.4),
-      0 16px 48px rgba(20, 83, 45, 0.35),
-      0 32px 90px rgba(0, 0, 0, 0.3);
-
-    transition: all 0.45s cubic-bezier(0.23, 1, 0.32, 1);
-
-    // Thin gold accent on top edge (catches light)
+    // Diagonal gold accent line
     &::before {
       content: "";
       position: absolute;
-      top: 0;
-      left: 10%;
-      width: 80%;
-      height: 2px;
+      top: -5%;
+      left: -5%;
+      width: 110%;
+      height: 3px;
       background: linear-gradient(
         90deg,
         transparent 0%,
-        rgba(232, 184, 109, 0.6) 50%,
+        rgba(232, 184, 109, 0.7) 50%,
         transparent 100%
       );
+      transform: rotate(45deg);
       z-index: 1;
       opacity: 0.7;
     }
 
     &:hover {
-      transform: rotateY(-2deg) rotateX(1deg) translateY(-4px);
-      border-color: rgba(163, 191, 176, 0.35);
+      transform: translateY(-6px) translateX(4px); // Diagonal movement
+      border-color: rgba(232, 184, 109, 0.6);
 
       box-shadow:
-        inset 0 1px 6px rgba(163, 191, 176, 0.12),
-        0 10px 24px rgba(20, 83, 45, 0.45),
-        0 20px 60px rgba(20, 83, 45, 0.4),
-        0 40px 110px rgba(0, 0, 0, 0.35);
+        inset 0 2px 8px rgba(163, 191, 176, 0.15),
+        0 12px 28px rgba(20, 83, 45, 0.45),
+        0 24px 68px rgba(20, 83, 45, 0.4),
+        0 48px 120px rgba(0, 0, 0, 0.35);
 
-      // Gold accent brightens on hover
+      // Gold accent brightens
       &::before {
         opacity: 1;
       }
     }
+
+    // Entry animation
+    opacity: 0;
+    animation: diagonalVideoEntry 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards 0.4s;
   }
 
   &__video {
@@ -349,27 +346,39 @@
 }
 
 /* =============================================================================
-   ANIMATIONS - Monolith (Apple-style)
+   ANIMATIONS - Diagonal Flow (Dynamic & Powerful)
    ============================================================================= */
 
-/* Entrance */
-@keyframes monolithFadeUp {
+/* Diagonal slide-in for content */
+@keyframes diagonalSlideIn {
   to {
     opacity: 1;
-    transform: translateY(0);
+    transform: translateX(0);
+  }
+}
+
+/* Video entry along diagonal */
+@keyframes diagonalVideoEntry {
+  0% {
+    opacity: 0;
+    transform: translateX(50px) translateY(-50px) rotate(-3deg);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0) translateY(0) rotate(-3deg);
   }
 }
 
 /* Phone icon ring */
-@keyframes phoneRingMonolith {
+@keyframes phoneRingDiagonal {
   0%, 100% {
     transform: rotate(0deg);
   }
   25% {
-    transform: rotate(-5deg);
+    transform: rotate(-6deg);
   }
   75% {
-    transform: rotate(5deg);
+    transform: rotate(6deg);
   }
 }
 
@@ -378,45 +387,78 @@
    ============================================================================= */
 @media (max-width: 1200px) {
   .c-hero-interactive {
-    &__monolith {
-      grid-template-columns: 1fr 1.1fr;
-      gap: clamp(40px, 5vw, 70px);
-      padding: clamp(45px, 5.5vw, 75px) clamp(35px, 4.5vw, 65px);
-      min-height: 65vh;
+    &__video-column {
+      top: 20%;
+      right: 5%;
     }
 
     &__video-card {
-      max-width: 500px;
+      width: clamp(340px, 36vw, 540px);
     }
 
     &__title {
-      font-size: clamp(2.3rem, 5vw, 4.5rem);
+      font-size: clamp(2.8rem, 7vw, 6.5rem);
+    }
+  }
+}
+
+@media (max-width: 1024px) {
+  .c-hero-interactive {
+    &__video-column {
+      position: relative;
+      top: auto;
+      right: auto;
+      transform: none;
+      margin-left: clamp(0px, 4vw, 60px);
+      margin-top: clamp(30px, 5vh, 50px);
+    }
+
+    &__video-card {
+      width: clamp(320px, 50vw, 480px);
+      transform: rotate(-2deg);
+    }
+
+    &__container {
+      gap: clamp(40px, 6vh, 60px);
     }
   }
 }
 
 /* =============================================================================
-   RESPONSIVE - MOBILE (Stack layout)
+   RESPONSIVE - MOBILE (Stack, simplified diagonal)
    ============================================================================= */
 @media (max-width: 768px) {
   .c-hero-interactive {
     min-height: auto;
 
-    &__container {
-      padding: clamp(60px, 10vh, 100px) 20px;
+    // Simplify gradient on mobile (less dramatic diagonal)
+    &::before {
+      background: linear-gradient(
+        135deg,
+        #FDFBF7 0%,
+        #FDFBF7 40%,
+        #E8F1E5 55%,
+        #14532d 70%,
+        #14532d 100%
+      );
     }
 
-    &__monolith {
-      grid-template-columns: 1fr;
-      gap: clamp(40px, 7vh, 55px);
-      padding: clamp(40px, 6vw, 50px) clamp(30px, 5vw, 40px);
-      min-height: auto;
-      border-radius: 32px;
+    // Hide diagonal line on mobile
+    &::after {
+      display: none;
+    }
+
+    &__container {
+      padding: clamp(60px, 10vh, 100px) 24px;
+      gap: clamp(40px, 7vh, 60px);
+      align-items: center;
     }
 
     &__content {
       text-align: center;
-      order: 2;
+      margin-left: 0;
+      margin-top: 0;
+      max-width: 100%;
     }
 
     &__title-pre {
@@ -425,21 +467,24 @@
     }
 
     &__video-column {
-      order: 1;
+      position: relative;
+      transform: none;
+      margin-left: 0;
+      order: -1; // Video first on mobile
     }
 
     &__video-card {
-      max-width: 420px;
+      max-width: 400px;
       margin: 0 auto;
-      transform: none; // Remove tilt on mobile
+      transform: none; // Remove rotation on mobile
     }
 
     &__title {
-      font-size: clamp(2rem, 8vw, 2.8rem);
+      font-size: clamp(2.2rem, 9vw, 3.2rem);
     }
 
     &__subtitle {
-      font-size: clamp(0.95rem, 4vw, 1.08rem);
+      font-size: clamp(1rem, 4.5vw, 1.15rem);
       margin-left: auto;
       margin-right: auto;
       max-width: 100%;
@@ -449,14 +494,14 @@
       justify-content: center;
       flex-direction: column;
       align-items: stretch;
-      max-width: 340px;
+      max-width: 360px;
       margin: 0 auto;
     }
 
     &__cta {
       width: 100%;
       justify-content: center;
-      padding: 17px 32px;
+      padding: 18px 36px;
     }
   }
 }
@@ -466,21 +511,26 @@
    ============================================================================= */
 @media (prefers-reduced-motion: reduce) {
   .c-hero-interactive {
+    &::after {
+      display: none;
+    }
+
     &__video-card {
-      transform: none; // Remove tilt
+      transform: none;
     }
 
     &__title-pre,
     &__title,
     &__subtitle,
-    &__ctas {
-      animation: simpleMonolithFade 0.4s ease forwards;
+    &__ctas,
+    &__video-card {
+      animation: simpleDiagonalFade 0.4s ease forwards;
       opacity: 1;
       transform: none;
     }
   }
 
-  @keyframes simpleMonolithFade {
+  @keyframes simpleDiagonalFade {
     from { opacity: 0; }
     to { opacity: 1; }
   }
@@ -490,7 +540,6 @@
    PERFORMANCE OPTIMIZATIONS
    ============================================================================= */
 .c-hero-interactive {
-  &__monolith,
   &__video-card,
   &__video {
     transform: translate3d(0, 0, 0);

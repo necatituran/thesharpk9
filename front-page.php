@@ -1,54 +1,49 @@
 <?php get_header(); ?>
 <main class="page page--front">
-    <!-- Interactive Hero Section - Monolith -->
+    <!-- Interactive Hero Section - Diagonal Flow -->
     <section class="c-hero-interactive" id="hero">
         <div class="c-hero-interactive__container">
 
-            <!-- Monolith Card - Large cream rectangle with gold frame -->
-            <div class="c-hero-interactive__monolith">
+            <!-- Text Content - Cuts across diagonal -->
+            <div class="c-hero-interactive__content">
+                <!-- Eyebrow - sage green -->
+                <span class="c-hero-interactive__title-pre">WHERE PETS FEEL</span>
 
-                <!-- Left Column: Text Content (Embedded in card) -->
-                <div class="c-hero-interactive__content">
-                    <!-- Eyebrow - sage green -->
-                    <span class="c-hero-interactive__title-pre">WHERE PETS FEEL</span>
+                <!-- H1 - Very strong typography cutting diagonal -->
+                <h1 class="c-hero-interactive__title">
+                    <span class="c-hero-interactive__title-main">
+                        <span class="gold-word">Loved,</span> Trained & Protected
+                    </span>
+                </h1>
 
-                    <!-- H1 - "Loved," in satin gold, rest in dark green -->
-                    <h1 class="c-hero-interactive__title">
-                        <span class="c-hero-interactive__title-main">
-                            <span class="gold-word">Loved,</span> Trained & Protected
-                        </span>
-                    </h1>
-
-                    <!-- Paragraph - short, 2 lines -->
-                    <p class="c-hero-interactive__subtitle">
-                        Professional training, certified care, and genuine love—delivered by experts who treat your pet like family.
-                    </p>
-                    <div class="c-hero-interactive__ctas">
-                        <a href="tel:2404154103" class="c-hero-interactive__cta c-hero-interactive__cta--primary">
-                            <svg class="cta-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
-                                <path d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                            </svg>
-                            Call (240) 415-4103
-                        </a>
-                        <a href="#contact" class="c-hero-interactive__cta c-hero-interactive__cta--secondary">
-                            Book Free Consultation
-                            <svg class="cta-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor">
-                                <path d="M5 12h14M12 5l7 7-7 7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                            </svg>
-                        </a>
-                    </div>
+                <!-- Paragraph - positioned on diagonal -->
+                <p class="c-hero-interactive__subtitle">
+                    Professional training, certified care, and genuine love—delivered by experts who treat your pet like family.
+                </p>
+                <div class="c-hero-interactive__ctas">
+                    <a href="tel:2404154103" class="c-hero-interactive__cta c-hero-interactive__cta--primary">
+                        <svg class="cta-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                            <path d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                        Call (240) 415-4103
+                    </a>
+                    <a href="#contact" class="c-hero-interactive__cta c-hero-interactive__cta--secondary">
+                        Book Free Consultation
+                        <svg class="cta-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                            <path d="M5 12h14M12 5l7 7-7 7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </a>
                 </div>
+            </div>
 
-                <!-- Right Column: Tilted Video (Inside monolith) -->
-                <div class="c-hero-interactive__video-column">
-                    <div class="c-hero-interactive__video-card" data-tilt>
-                        <video class="c-hero-interactive__video" autoplay loop muted playsinline preload="auto">
-                            <source src="<?php echo get_template_directory_uri(); ?>/assets/hero/dogs/dog.mp4"
-                                type="video/mp4">
-                        </video>
-                    </div>
+            <!-- Video - Positioned along diagonal flow -->
+            <div class="c-hero-interactive__video-column">
+                <div class="c-hero-interactive__video-card" data-tilt>
+                    <video class="c-hero-interactive__video" autoplay loop muted playsinline preload="auto">
+                        <source src="<?php echo get_template_directory_uri(); ?>/assets/hero/dogs/dog.mp4"
+                            type="video/mp4">
+                    </video>
                 </div>
-
             </div>
 
         </div>
