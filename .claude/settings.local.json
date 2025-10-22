@@ -1,7 +1,8 @@
 {
   "permissions": {
     "allow": [
-      "Bash(npm run build:css:*)"
+      "Bash(npm run build:css:*)",
+      "Bash(git tag:*)"
     ],
     "deny": [],
     "ask": []
