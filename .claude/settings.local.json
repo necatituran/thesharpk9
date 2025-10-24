@@ -4,7 +4,10 @@
       "Bash(npm run build:css:*)",
       "Bash(git tag:*)",
       "Bash(git add:*)",
-      "Bash(git commit:*)"
+      "Bash(git commit:*)",
+      "Bash(mkdir:*)",
+      "Bash(git mv:*)",
+      "Bash(rmdir:*)"
     ],
     "deny": [],
     "ask": []
