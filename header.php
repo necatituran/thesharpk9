@@ -102,13 +102,19 @@
                 <nav class="site-nav" aria-label="Primary">
                     <a href="<?php echo esc_url(home_url('/')); ?>"
                         class="site-nav__item <?php echo (is_front_page()) ? 'active' : ''; ?>" <?php echo (is_front_page()) ? 'aria-current="page"' : ''; ?>>Home</a>
-                    <a href="#services" class="site-nav__item">Our Services</a>
-                    <a href="#caretakers" class="site-nav__item">Caretakers</a>
-                    <a href="#trainers" class="site-nav__item">Trainers</a>
-                    <a href="#about" class="site-nav__item">About Us</a>
+                    <a href="<?php echo esc_url(home_url('/our-services')); ?>"
+                        class="site-nav__item <?php echo (is_page('our-services')) ? 'active' : ''; ?>" <?php echo (is_page('our-services')) ? 'aria-current="page"' : ''; ?>>Our Services</a>
+                    <a href="<?php echo esc_url(home_url('/caretakers')); ?>"
+                        class="site-nav__item <?php echo (is_page('caretakers')) ? 'active' : ''; ?>" <?php echo (is_page('caretakers')) ? 'aria-current="page"' : ''; ?>>Caretakers</a>
+                    <a href="<?php echo esc_url(home_url('/trainers')); ?>"
+                        class="site-nav__item <?php echo (is_page('trainers')) ? 'active' : ''; ?>" <?php echo (is_page('trainers')) ? 'aria-current="page"' : ''; ?>>Trainers</a>
+                    <a href="<?php echo esc_url(home_url('/about-us')); ?>"
+                        class="site-nav__item <?php echo (is_page('about-us')) ? 'active' : ''; ?>" <?php echo (is_page('about-us')) ? 'aria-current="page"' : ''; ?>>About Us</a>
+                    <a href="<?php echo esc_url(home_url('/blog')); ?>"
+                        class="site-nav__item site-nav__item--subtle <?php echo (is_page('blog') || is_singular('post')) ? 'active' : ''; ?>" <?php echo (is_page('blog') || is_singular('post')) ? 'aria-current="page"' : ''; ?>>Blog</a>
                 </nav>
                 <div class="site-header__cta">
-                    <a href="tel:2404154103" class="btn btn--gold btn--sm">
+                    <a href="<?php echo esc_url(home_url('/contact')); ?>" class="btn btn--gold btn--sm">
                         <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="margin-right: 6px;">
                             <path d="M20.01 15.38c-1.23 0-2.42-.2-3.53-.56a.977.977 0 00-1.01.24l-1.57 1.97c-2.83-1.35-5.48-3.9-6.89-6.83l1.95-1.66c.27-.28.35-.67.24-1.02-.37-1.11-.56-2.3-.56-3.53 0-.54-.45-.99-.99-.99H4.19C3.65 3 3 3.24 3 3.99 3 13.28 10.73 21 20.01 21c.71 0 .99-.63.99-1.18v-3.45c0-.54-.45-.99-.99-.99z"/>
                         </svg>
@@ -130,10 +136,16 @@
             <nav class="site-nav site-nav--mobile" aria-label="Mobile">
                 <a href="<?php echo esc_url(home_url('/')); ?>"
                     class="site-nav__item <?php echo (is_front_page()) ? 'active' : ''; ?>">Home</a>
-                <a href="#services" class="site-nav__item">Our Services</a>
-                <a href="#caretakers" class="site-nav__item">Caretakers</a>
-                <a href="#trainers" class="site-nav__item">Trainers</a>
-                <a href="#about" class="site-nav__item">About Us</a>
+                <a href="<?php echo esc_url(home_url('/our-services')); ?>"
+                    class="site-nav__item <?php echo (is_page('our-services')) ? 'active' : ''; ?>">Our Services</a>
+                <a href="<?php echo esc_url(home_url('/caretakers')); ?>"
+                    class="site-nav__item <?php echo (is_page('caretakers')) ? 'active' : ''; ?>">Caretakers</a>
+                <a href="<?php echo esc_url(home_url('/trainers')); ?>"
+                    class="site-nav__item <?php echo (is_page('trainers')) ? 'active' : ''; ?>">Trainers</a>
+                <a href="<?php echo esc_url(home_url('/about-us')); ?>"
+                    class="site-nav__item <?php echo (is_page('about-us')) ? 'active' : ''; ?>">About Us</a>
+                <a href="<?php echo esc_url(home_url('/blog')); ?>"
+                    class="site-nav__item <?php echo (is_page('blog') || is_singular('post')) ? 'active' : ''; ?>">Blog</a>
             </nav>
         </div>
     </header>

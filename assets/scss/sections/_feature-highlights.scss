@@ -1,0 +1,968 @@
+// =============================================================================
+// FEATURE HIGHLIGHTS - Ultra-Premium Showroom Experience
+// =============================================================================
+// Design Vision: Lüks vitrin - 3D depth, glassmorphism, dramatic lighting
+// Inspired by: Apple Keynote slides, luxury watch displays, architectural glass
+// =============================================================================
+
+.c-feature-highlights {
+    // =========================================================================
+    // LAYOUT & DRAMATIC BACKGROUND - Cinema-grade atmosphere
+    // =========================================================================
+    position: relative;
+    padding: clamp(6rem, 14vw, 10rem) 0;
+    background:
+        radial-gradient(
+            ellipse 120% 100% at 50% 0%,
+            rgba(124, 152, 133, 0.03) 0%,
+            transparent 50%
+        ),
+        radial-gradient(
+            ellipse 100% 80% at 50% 100%,
+            rgba(228, 168, 83, 0.04) 0%,
+            transparent 50%
+        ),
+        linear-gradient(
+            180deg,
+            #FDFBF7 0%,
+            #F9F6F0 25%,
+            #F5F0E8 50%,
+            #F9F6F0 75%,
+            #FDFBF7 100%
+        );
+    overflow: hidden;
+    isolation: isolate;
+
+    // Ambient light effect - top spotlight
+    &::before {
+        content: '';
+        position: absolute;
+        top: -50%;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 140%;
+        height: 100%;
+        background: radial-gradient(
+            ellipse 60% 40% at 50% 50%,
+            rgba(228, 168, 83, 0.08) 0%,
+            rgba(228, 168, 83, 0.02) 40%,
+            transparent 70%
+        );
+        pointer-events: none;
+        z-index: 0;
+    }
+
+    // Subtle noise texture for premium feel
+    &::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+        opacity: 0.015;
+        mix-blend-mode: overlay;
+        pointer-events: none;
+        z-index: 0;
+    }
+
+    // =========================================================================
+    // FLOATING PARTICLES - Ambient decoration
+    // =========================================================================
+    &__particles {
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        z-index: 0;
+        overflow: hidden;
+
+        .particle {
+            position: absolute;
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: radial-gradient(
+                circle,
+                rgba(228, 168, 83, 0.3) 0%,
+                rgba(228, 168, 83, 0.1) 50%,
+                transparent 100%
+            );
+            box-shadow: 0 0 12px rgba(228, 168, 83, 0.2);
+            opacity: 0;
+
+            &--1 {
+                animation: floatParticle 12s ease-in-out infinite 0s;
+                width: 6px;
+                height: 6px;
+            }
+
+            &--2 {
+                animation: floatParticle 15s ease-in-out infinite 2s;
+                width: 10px;
+                height: 10px;
+            }
+
+            &--3 {
+                animation: floatParticle 18s ease-in-out infinite 4s;
+                width: 7px;
+                height: 7px;
+            }
+
+            &--4 {
+                animation: floatParticle 14s ease-in-out infinite 6s;
+                width: 9px;
+                height: 9px;
+            }
+
+            &--5 {
+                animation: floatParticle 16s ease-in-out infinite 8s;
+                width: 5px;
+                height: 5px;
+            }
+        }
+    }
+
+    // =========================================================================
+    // SECTION HEADER - Dramatic entrance with golden accent
+    // =========================================================================
+    &__header {
+        position: relative;
+        text-align: center;
+        margin-bottom: clamp(4rem, 8vw, 6rem);
+        z-index: 1;
+        animation: fadeInUp 0.8s cubic-bezier(0.22, 0.61, 0.36, 1) 0.2s backwards;
+    }
+
+    &__eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.75rem;
+        font-size: clamp(0.7rem, 1.5vw, 0.85rem);
+        font-weight: 700;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        color: var(--primary);
+        margin-bottom: 1.25rem;
+        position: relative;
+
+        // Golden sparkle accent before text
+        &::before {
+            content: '✦';
+            font-size: 0.75em;
+            color: var(--secondary);
+            animation: sparkle 2s ease-in-out infinite;
+        }
+
+        // Golden sparkle accent after text
+        &::after {
+            content: '✦';
+            font-size: 0.75em;
+            color: var(--secondary);
+            animation: sparkle 2s ease-in-out infinite 1s;
+        }
+    }
+
+    &__title {
+        font-size: clamp(2.25rem, 5.5vw, 4rem);
+        font-weight: 900;
+        line-height: 1.1;
+        color: var(--clay-dark);
+        max-width: 20ch;
+        margin: 0 auto;
+        letter-spacing: -0.03em;
+        background: linear-gradient(
+            135deg,
+            var(--clay-dark) 0%,
+            var(--primary-dark) 50%,
+            var(--clay-dark) 100%
+        );
+        background-clip: text;
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-size: 200% 100%;
+        animation: shimmerText 6s ease-in-out infinite;
+        position: relative;
+
+        // Subtle text shadow for depth
+        filter: drop-shadow(0 2px 8px rgba(124, 152, 133, 0.08));
+    }
+
+    // =========================================================================
+    // GRID - 12 kolon: 3 sütun (masaüstü), 2 sütun (tablet), 1 sütun (mobil)
+    // =========================================================================
+    &__grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
+        gap: clamp(1.5rem, 3vw, 2.5rem);
+        max-width: 1200px;
+        margin: 0 auto;
+
+        @media (min-width: 768px) {
+            grid-template-columns: repeat(2, 1fr);
+        }
+
+        @media (min-width: 1024px) {
+            grid-template-columns: repeat(3, 1fr);
+        }
+    }
+}
+
+// =============================================================================
+// FEATURE CARD - Ultra-Premium Glassmorphic Design
+// =============================================================================
+.c-feature-card {
+    // Kartlar sırayla 3D depth ile belirir
+    opacity: 0;
+    animation: cardSlideIn3D 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+
+    &:nth-child(1) { animation-delay: 0.4s; }
+    &:nth-child(2) { animation-delay: 0.6s; }
+    &:nth-child(3) { animation-delay: 0.8s; }
+    &:nth-child(4) { animation-delay: 1s; }
+
+    // =========================================================================
+    // CARD SURFACE - Enhanced Premium with Gradient Auras
+    // =========================================================================
+    &__surface {
+        position: relative;
+        height: 100%;
+        padding: clamp(2.5rem, 5vw, 3.5rem);
+        border-radius: clamp(1.75rem, 3.5vw, 2.5rem);
+        overflow: visible; // CHANGED: Allow aura glow to extend
+        isolation: isolate;
+
+        // PREMIUM GRADIENT AURA BACKGROUND
+        &::before {
+            content: '';
+            position: absolute;
+            inset: -40px; // Extend beyond card for aura effect
+            border-radius: inherit;
+
+            // Multi-layer gradient aura
+            background:
+                // Gold aura (top-right)
+                radial-gradient(
+                    ellipse 60% 50% at 80% 20%,
+                    rgba(228, 168, 83, 0.12) 0%,
+                    rgba(244, 208, 63, 0.08) 25%,
+                    transparent 50%
+                ),
+                // Green aura (bottom-left)
+                radial-gradient(
+                    ellipse 60% 50% at 20% 80%,
+                    rgba(124, 152, 133, 0.1) 0%,
+                    rgba(163, 191, 176, 0.06) 25%,
+                    transparent 50%
+                ),
+                // Center soft glow
+                radial-gradient(
+                    ellipse 100% 100% at 50% 50%,
+                    rgba(255, 255, 255, 0.4) 0%,
+                    transparent 60%
+                );
+
+            filter: blur(30px);
+            opacity: 0.6;
+            z-index: -2;
+            pointer-events: none;
+            transition: opacity 0.6s ease, filter 0.6s ease;
+        }
+
+        // Glassmorphic base - frosted glass effect
+        background:
+            linear-gradient(
+                135deg,
+                rgba(255, 255, 255, 0.98) 0%,
+                rgba(252, 250, 245, 0.95) 50%,
+                rgba(250, 247, 242, 0.92) 100%
+            );
+
+        // Premium multi-layer borders with subtle gold tint
+        border: 2px solid rgba(255, 255, 255, 0.9);
+        box-shadow:
+            // Inner glow
+            inset 0 2px 4px rgba(255, 255, 255, 1),
+            inset 0 -2px 3px rgba(228, 168, 83, 0.08),
+            // Claymorphism depth shadows
+            0 6px 16px rgba(124, 152, 133, 0.08),
+            0 14px 36px rgba(124, 152, 133, 0.1),
+            0 28px 70px rgba(124, 152, 133, 0.12),
+            // Gold edge highlight
+            0 0 0 1px rgba(228, 168, 83, 0.12),
+            // Subtle outer glow
+            0 0 40px rgba(228, 168, 83, 0.06);
+
+        // Enhanced frosted glass backdrop
+        backdrop-filter: blur(28px) saturate(1.3);
+        -webkit-backdrop-filter: blur(28px) saturate(1.3);
+
+        // Shimmer overlay on card surface
+        &::after {
+            content: '';
+            position: absolute;
+            inset: -100%;
+            background: linear-gradient(
+                115deg,
+                transparent 0%,
+                transparent 40%,
+                rgba(255, 255, 255, 0.4) 45%,
+                rgba(255, 255, 255, 0.6) 50%,
+                rgba(255, 255, 255, 0.4) 55%,
+                transparent 60%,
+                transparent 100%
+            );
+            transform: translateX(-100%) translateY(-100%) rotate(-45deg);
+            pointer-events: none;
+            z-index: 15; // Above content
+            transition: transform 0.9s cubic-bezier(0.22, 0.61, 0.36, 1);
+        }
+
+        // İçerik düzeni
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        gap: clamp(1.5rem, 3vw, 2rem);
+        z-index: 2;
+
+        // Premium smooth transitions
+        transition:
+            transform 0.5s cubic-bezier(0.22, 0.61, 0.36, 1),
+            box-shadow 0.5s cubic-bezier(0.22, 0.61, 0.36, 1),
+            border-color 0.5s ease;
+
+        // PREMIUM HOVER STATE - Impressive Scale + Glow
+        &:hover {
+            transform: translateY(-12px) scale(1.04);
+            border-color: rgba(228, 168, 83, 0.5);
+
+            // STUNNING GLOW EFFECT
+            box-shadow:
+                // Stronger inner glow
+                inset 0 3px 6px rgba(255, 255, 255, 1),
+                inset 0 -3px 4px rgba(228, 168, 83, 0.12),
+                // Deep claymorphism shadows
+                0 10px 28px rgba(124, 152, 133, 0.12),
+                0 24px 56px rgba(124, 152, 133, 0.16),
+                0 40px 100px rgba(124, 152, 133, 0.2),
+                // GOLDEN GLOW - The Magic!
+                0 0 0 2px rgba(228, 168, 83, 0.3),
+                0 0 60px rgba(228, 168, 83, 0.2),
+                0 0 100px rgba(244, 208, 63, 0.15);
+
+            // Intensify gradient aura
+            &::before {
+                opacity: 1;
+                filter: blur(40px);
+                background:
+                    radial-gradient(
+                        ellipse 70% 60% at 80% 20%,
+                        rgba(228, 168, 83, 0.25) 0%,
+                        rgba(244, 208, 63, 0.15) 25%,
+                        transparent 50%
+                    ),
+                    radial-gradient(
+                        ellipse 70% 60% at 20% 80%,
+                        rgba(124, 152, 133, 0.2) 0%,
+                        rgba(163, 191, 176, 0.12) 25%,
+                        transparent 50%
+                    ),
+                    radial-gradient(
+                        ellipse 120% 120% at 50% 50%,
+                        rgba(255, 255, 255, 0.6) 0%,
+                        transparent 60%
+                    );
+            }
+
+            // Trigger shimmer sweep
+            &::after {
+                transform: translateX(100%) translateY(100%) rotate(-45deg);
+            }
+
+            // Icon badge dramatic lift with rotation
+            .c-feature-card__icon-badge {
+                transform: translateY(-8px) scale(1.12) rotate(5deg);
+                filter: drop-shadow(0 12px 24px rgba(228, 168, 83, 0.3));
+            }
+
+            // Icon intense glow
+            .c-feature-card__icon {
+                filter: drop-shadow(0 6px 18px rgba(124, 152, 133, 0.4));
+                transform: scale(1.1);
+            }
+
+            // Badge golden shine
+            .c-feature-card__badge {
+                background: linear-gradient(
+                    135deg,
+                    rgba(228, 168, 83, 0.2) 0%,
+                    rgba(244, 208, 63, 0.15) 100%
+                );
+                border-color: rgba(228, 168, 83, 0.4);
+                transform: translateY(-2px);
+                box-shadow:
+                    inset 0 1px 2px rgba(255, 255, 255, 0.8),
+                    0 4px 12px rgba(228, 168, 83, 0.2);
+            }
+        }
+
+        &:active {
+            transform: translateY(-6px) scale(1.02);
+        }
+    }
+
+    // =========================================================================
+    // ICON BADGE - Enhanced 3D Claymorphic Medallion
+    // =========================================================================
+    &__icon-badge {
+        position: relative;
+        width: clamp(4rem, 8vw, 5.5rem);
+        height: clamp(4rem, 8vw, 5.5rem);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition:
+            transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1),
+            filter 0.6s ease;
+
+        // PREMIUM CLAYMORPHISM SHADOW BEHIND ICON
+        filter: drop-shadow(0 10px 20px rgba(228, 168, 83, 0.2))
+                drop-shadow(0 6px 12px rgba(124, 152, 133, 0.15));
+
+        // Aura glow behind icon
+        &::before {
+            content: '';
+            position: absolute;
+            inset: -20px;
+            border-radius: 50%;
+            background: radial-gradient(
+                circle,
+                rgba(228, 168, 83, 0.15) 0%,
+                rgba(244, 208, 63, 0.1) 30%,
+                transparent 60%
+            );
+            filter: blur(20px);
+            z-index: -1;
+            opacity: 0.7;
+            transition: opacity 0.6s ease, filter 0.6s ease;
+        }
+    }
+
+    &__icon-disc {
+        // 3D coin/medallion with enhanced depth
+        position: absolute;
+        inset: 0;
+        border-radius: 50%;
+
+        // PREMIUM METALLIC GOLD GRADIENT
+        background:
+            // Top highlight for 3D effect
+            radial-gradient(
+                ellipse 90% 70% at 35% 30%,
+                rgba(255, 255, 255, 0.6) 0%,
+                rgba(255, 255, 255, 0.2) 40%,
+                transparent 60%
+            ),
+            // Main gold gradient
+            linear-gradient(
+                135deg,
+                #F8E9D6 0%,
+                #F0D8B8 20%,
+                #E8B86D 40%,
+                #E4A853 60%,
+                #D4985A 80%,
+                #C48A4D 100%
+            );
+
+        // ENHANCED 3D BORDERS & SHADOWS
+        border: 3px solid rgba(255, 255, 255, 0.7);
+        box-shadow:
+            // Strong inner highlights
+            inset 3px 3px 8px rgba(255, 255, 255, 0.9),
+            inset -2px -2px 6px rgba(180, 120, 60, 0.4),
+            // Claymorphism depth shadows
+            0 4px 12px rgba(228, 168, 83, 0.25),
+            0 10px 28px rgba(228, 168, 83, 0.2),
+            0 16px 48px rgba(228, 168, 83, 0.15),
+            // Golden rim glow
+            0 0 0 2px rgba(228, 168, 83, 0.3),
+            // Outer soft glow
+            0 0 40px rgba(244, 208, 63, 0.1);
+
+        // Gentle rotation for premium feel
+        animation: gentleRotate 20s linear infinite;
+
+        // Embossed edge detail
+        &::before {
+            content: '';
+            position: absolute;
+            inset: 6px;
+            border-radius: 50%;
+            background: radial-gradient(
+                circle at 40% 40%,
+                rgba(255, 255, 255, 0.2) 0%,
+                transparent 60%
+            );
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        // Inner ring detail
+        &::after {
+            content: '';
+            position: absolute;
+            inset: 12px;
+            border-radius: 50%;
+            border: 1px dashed rgba(124, 152, 133, 0.15);
+            opacity: 0.5;
+        }
+    }
+
+    &__icon {
+        position: relative;
+        z-index: 2;
+        width: 48%;
+        height: 48%;
+        color: var(--primary-dark);
+        stroke-width: 2.8;
+        transition:
+            filter 0.5s ease,
+            transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+
+        // Enhanced icon shadow for depth
+        filter: drop-shadow(0 3px 6px rgba(58, 53, 46, 0.25))
+                drop-shadow(0 1px 2px rgba(58, 53, 46, 0.15));
+
+        // Subtle icon pulse
+        animation: iconPulse 3s ease-in-out infinite;
+    }
+
+    // =========================================================================
+    // CONTENT - Typography (18-20px title, 16-17px body)
+    // =========================================================================
+    &__content {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        gap: 0.75rem;
+    }
+
+    &__title {
+        font-size: clamp(1.15rem, 2.2vw, 1.35rem);
+        font-weight: 700;
+        line-height: 1.25;
+        color: var(--clay-dark);
+        letter-spacing: -0.01em;
+        margin: 0;
+    }
+
+    &__description {
+        font-size: clamp(0.95rem, 1.8vw, 1.05rem);
+        line-height: 1.55;
+        color: var(--text-secondary);
+        margin: 0;
+    }
+
+    // =========================================================================
+    // META BADGE - Premium Trust Seal
+    // =========================================================================
+    &__meta {
+        margin-top: auto;
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+    }
+
+    &__badge {
+        position: relative;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        font-size: 0.7rem;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--primary-dark);
+        padding: 0.6rem 1.15rem;
+        overflow: hidden;
+
+        // Glass pill background
+        background:
+            linear-gradient(
+                135deg,
+                rgba(124, 152, 133, 0.08) 0%,
+                rgba(124, 152, 133, 0.12) 100%
+            );
+        border: 1px solid rgba(124, 152, 133, 0.2);
+        border-radius: 2rem;
+        backdrop-filter: blur(8px);
+
+        box-shadow:
+            inset 0 1px 1px rgba(255, 255, 255, 0.6),
+            0 2px 8px rgba(124, 152, 133, 0.08),
+            0 0 0 1px rgba(124, 152, 133, 0.05);
+
+        transition: all 0.4s cubic-bezier(0.22, 0.61, 0.36, 1);
+
+        // Checkmark icon before text
+        &::before {
+            content: '✓';
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 1.1em;
+            height: 1.1em;
+            font-size: 0.85em;
+            font-weight: 900;
+            color: var(--secondary);
+            background: rgba(228, 168, 83, 0.15);
+            border-radius: 50%;
+            border: 1px solid rgba(228, 168, 83, 0.25);
+        }
+
+        // Shimmer effect on hover
+        &::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(
+                90deg,
+                transparent 0%,
+                rgba(255, 255, 255, 0.4) 50%,
+                transparent 100%
+            );
+            transform: translateY(-50%) skewX(-20deg);
+            transition: left 0.6s ease;
+        }
+    }
+}
+
+// =============================================================================
+// THEME VARIANTS - Gold Panels vs Deep Green Panels
+// =============================================================================
+
+// THEME A: GOLD PANELS (default - "showroom")
+.c-feature-highlights[data-theme="gold"] {
+    .c-feature-card__surface {
+        // Saten altın yüzey (mat, pastel - parlak değil)
+        background: linear-gradient(
+            135deg,
+            #f9f5ed 0%,
+            #fefcf8 50%,
+            #f7f2e8 100%
+        );
+
+        // İnce cream highlight border
+        border: 1px solid rgba(248, 244, 232, 0.9);
+        box-shadow:
+            0 2px 8px rgba(228, 168, 83, 0.06),
+            0 8px 24px rgba(228, 168, 83, 0.08),
+            0 16px 48px rgba(228, 168, 83, 0.1),
+            inset 0 1px 2px rgba(255, 255, 255, 0.9),
+            inset 0 0 40px rgba(228, 168, 83, 0.03);
+
+        &:hover {
+            background: linear-gradient(
+                135deg,
+                #faf6ee 0%,
+                #fffdfa 50%,
+                #f8f3e9 100%
+            );
+            border-color: rgba(228, 168, 83, 0.4);
+        }
+    }
+
+    .c-feature-card__title,
+    .c-feature-card__description {
+        color: var(--primary-dark);
+    }
+
+    .c-feature-card__icon {
+        color: var(--primary);
+    }
+}
+
+// THEME B: DEEP GREEN PANELS ("corporate lux")
+.c-feature-highlights[data-theme="deep-green"] {
+    background: linear-gradient(
+        to bottom,
+        #f5f8f6 0%,
+        #eef3f0 50%,
+        #f5f8f6 100%
+    );
+
+    .c-feature-card__surface {
+        // Kart yüzeyi: deep green
+        background: linear-gradient(
+            135deg,
+            var(--primary-dark) 0%,
+            #4a6855 100%
+        );
+
+        border: 1px solid rgba(163, 191, 176, 0.2);
+        box-shadow:
+            0 4px 12px rgba(58, 53, 46, 0.12),
+            0 12px 32px rgba(58, 53, 46, 0.16),
+            0 20px 56px rgba(58, 53, 46, 0.2),
+            inset 0 1px 2px rgba(163, 191, 176, 0.15),
+            inset 0 0 60px rgba(0, 0, 0, 0.1);
+
+        &:hover {
+            background: linear-gradient(
+                135deg,
+                #526d5f 0%,
+                #4d7159 100%
+            );
+            box-shadow:
+                0 6px 16px rgba(58, 53, 46, 0.15),
+                0 16px 40px rgba(58, 53, 46, 0.2),
+                0 24px 64px rgba(58, 53, 46, 0.25),
+                inset 0 1px 2px rgba(163, 191, 176, 0.2),
+                inset 0 0 60px rgba(0, 0, 0, 0.08);
+            border-color: rgba(228, 168, 83, 0.3);
+        }
+    }
+
+    .c-feature-card__title {
+        color: var(--clay-cream);
+    }
+
+    .c-feature-card__description {
+        color: rgba(250, 247, 242, 0.85);
+    }
+
+    .c-feature-card__icon-disc {
+        background: linear-gradient(
+            135deg,
+            rgba(228, 168, 83, 0.15) 0%,
+            rgba(228, 168, 83, 0.2) 100%
+        );
+        border-color: rgba(228, 168, 83, 0.3);
+    }
+
+    .c-feature-card__icon {
+        color: var(--secondary);
+    }
+
+    .c-feature-card__badge {
+        background: rgba(228, 168, 83, 0.15);
+        border-color: rgba(228, 168, 83, 0.3);
+        color: var(--secondary-light);
+    }
+}
+
+// =============================================================================
+// ANIMATIONS - Cinema-Grade Micro-Interactions
+// =============================================================================
+
+// Header fade in with elegant rise
+@keyframes fadeInUp {
+    0% {
+        opacity: 0;
+        transform: translateY(40px);
+        filter: blur(4px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+        filter: blur(0);
+    }
+}
+
+// Card 3D entrance with bounce
+@keyframes cardSlideIn3D {
+    0% {
+        opacity: 0;
+        transform: translateY(60px) rotateX(20deg) scale(0.9);
+        filter: blur(8px);
+    }
+    60% {
+        transform: translateY(-8px) rotateX(-3deg) scale(1.02);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0) rotateX(0) scale(1);
+        filter: blur(0);
+    }
+}
+
+// Title shimmer effect
+@keyframes shimmerText {
+    0%, 100% {
+        background-position: 0% 50%;
+    }
+    50% {
+        background-position: 100% 50%;
+    }
+}
+
+// Sparkle twinkle
+@keyframes sparkle {
+    0%, 100% {
+        opacity: 0.4;
+        transform: scale(1) rotate(0deg);
+    }
+    50% {
+        opacity: 1;
+        transform: scale(1.2) rotate(180deg);
+    }
+}
+
+// Gentle medallion rotation
+@keyframes gentleRotate {
+    0% {
+        transform: rotate(0deg);
+    }
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
+// Icon subtle pulse
+@keyframes iconPulse {
+    0%, 100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+    50% {
+        transform: scale(1.05);
+        opacity: 0.95;
+    }
+}
+
+// Floating particles (optional - can be added to section)
+@keyframes floatParticle {
+    0%, 100% {
+        transform: translateY(0) translateX(0) rotate(0deg);
+        opacity: 0.3;
+    }
+    25% {
+        transform: translateY(-20px) translateX(10px) rotate(90deg);
+        opacity: 0.6;
+    }
+    50% {
+        transform: translateY(-30px) translateX(-5px) rotate(180deg);
+        opacity: 0.4;
+    }
+    75% {
+        transform: translateY(-15px) translateX(15px) rotate(270deg);
+        opacity: 0.5;
+    }
+}
+
+// =============================================================================
+// RESPONSIVE BEHAVIOR - Tablet & Mobile
+// =============================================================================
+
+@media (max-width: 1023px) {
+    .c-feature-highlights {
+        padding: clamp(4rem, 10vw, 6rem) 0;
+
+        &__grid {
+            gap: clamp(1.25rem, 2.5vw, 2rem);
+        }
+    }
+
+    .c-feature-card {
+        &__surface {
+            padding: clamp(1.75rem, 3.5vw, 2.25rem);
+        }
+
+        &__icon-badge {
+            width: clamp(3rem, 6vw, 3.75rem);
+            height: clamp(3rem, 6vw, 3.75rem);
+        }
+    }
+}
+
+@media (max-width: 767px) {
+    .c-feature-highlights {
+        padding: clamp(3rem, 8vw, 4.5rem) 0;
+
+        &__header {
+            margin-bottom: clamp(2rem, 5vw, 3rem);
+        }
+
+        &__grid {
+            gap: 1.25rem;
+        }
+    }
+
+    .c-feature-card {
+        &__surface {
+            padding: 1.75rem;
+            border-radius: 1.25rem;
+        }
+
+        &__icon-badge {
+            width: 3.25rem;
+            height: 3.25rem;
+        }
+
+        &__title {
+            font-size: 1.15rem;
+        }
+
+        &__description {
+            font-size: 0.95rem;
+        }
+    }
+}
+
+// =============================================================================
+// ACCESSIBILITY & REDUCED MOTION
+// =============================================================================
+
+@media (prefers-reduced-motion: reduce) {
+    .c-feature-highlights {
+        &::before,
+        &::after {
+            animation: none;
+        }
+    }
+
+    .c-feature-highlights__header,
+    .c-feature-highlights__eyebrow,
+    .c-feature-highlights__title,
+    .c-feature-card {
+        animation: none !important;
+        opacity: 1;
+        transform: none;
+        filter: none;
+    }
+
+    .c-feature-card__surface {
+        transition: opacity 0.2s ease;
+
+        &::after {
+            display: none;
+        }
+
+        &:hover {
+            transform: none;
+        }
+    }
+
+    .c-feature-card__icon-disc,
+    .c-feature-card__icon,
+    .c-feature-card__badge {
+        animation: none;
+        transition: none;
+    }
+}
+
+// =============================================================================
+// PRINT STYLES
+// =============================================================================
+
+@media print {
+    .c-feature-highlights {
+        padding: 2rem 0;
+        background: white;
+    }
+
+    .c-feature-card__surface {
+        box-shadow: none;
+        border: 1px solid #ddd;
+        page-break-inside: avoid;
+    }
+}

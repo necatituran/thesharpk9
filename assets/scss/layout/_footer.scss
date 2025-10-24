@@ -1,88 +1,51 @@
 // =============================================================================
-// LAYOUT / FOOTER - Premium 3D Claymorphism Design
+// FOOTER - Modern Grid Layout with Glassmorphism
 // =============================================================================
 
 .site-footer {
-  isolation: isolate;
-  background: linear-gradient(
-    180deg,
-    #f0f8f4 0%,
-    #e8f5ef 30%,
-    #fef9f0 70%,
-    #fff5e6 100%
-  );
-  color: var(--text-primary);
-  padding: var(--space-20) 0 var(--space-8);
   position: relative;
+  padding: 0;
   overflow: hidden;
-
-  // Animated vibrant gradient background
-  &::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background:
-      radial-gradient(
-        circle at 20% 30%,
-        rgba(124, 152, 133, 0.25) 0%,
-        transparent 60%
-      ),
-      radial-gradient(
-        circle at 80% 70%,
-        rgba(228, 168, 83, 0.25) 0%,
-        transparent 60%
-      ),
-      radial-gradient(
-        circle at 50% 50%,
-        rgba(255, 255, 255, 0.4) 0%,
-        transparent 50%
-      );
-    animation: footerGradientFloat 12s ease-in-out infinite;
-    z-index: 0;
-    pointer-events: none;
-  }
-
-  // Decorative pattern overlay
-  &::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background:
-      repeating-linear-gradient(
-        45deg,
-        transparent,
-        transparent 60px,
-        rgba(124, 152, 133, 0.03) 60px,
-        rgba(124, 152, 133, 0.03) 120px
-      );
-    z-index: 0;
-    pointer-events: none;
-  }
-}
-
-// Container with elevated positioning
-.site-footer .container {
-  position: relative;
-  z-index: 1;
-  padding-top: var(--space-12);
-
-  @media (max-width: 768px) {
-    padding-top: var(--space-8);
-  }
+  background: linear-gradient(
+    135deg,
+    rgba(124, 152, 133, 0.04) 0%,
+    rgba(228, 168, 83, 0.03) 50%,
+    rgba(124, 152, 133, 0.04) 100%
+  );
 }
 
 // =============================================================================
-// DECORATIVE TOP WAVE
+// ANIMATED AURORA BACKGROUND
+// =============================================================================
+
+.footer-aurora {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    45deg,
+    rgba(124, 152, 133, 0.02) 0%,
+    transparent 50%,
+    rgba(228, 168, 83, 0.025) 100%
+  );
+  background-size: 400% 400%;
+  animation: auroraShift 20s ease infinite;
+}
+
+// =============================================================================
+// DECORATIVE WAVE
 // =============================================================================
 
 .footer-wave-top {
-  position: absolute;
-  top: -1px;
-  left: 0;
+  position: relative;
   width: 100%;
-  height: 120px;
+  height: 80px;
+  margin-bottom: -1px;
   z-index: 1;
-  pointer-events: none;
 
   svg {
     width: 100%;
@@ -90,740 +53,761 @@
     display: block;
   }
 
-  @media (max-width: 768px) {
-    height: 80px;
-  }
-}
-
-.footer-wave-path {
-  animation: waveFloat 8s ease-in-out infinite;
-  transform-origin: center;
-}
-
-// =============================================================================
-// PAW PRINT TRAIL (Interactive)
-// =============================================================================
-
-.footer-paw-trail {
-  position: absolute;
-  inset: 0;
-  z-index: 2;
-  pointer-events: none;
-  overflow: hidden;
-}
-
-.paw-print {
-  position: absolute;
-  width: 24px;
-  height: 24px;
-  opacity: 0;
-  animation: pawFade 2s ease-out forwards;
-  pointer-events: none;
-
-  &::before {
-    content: '🐾';
-    font-size: 24px;
-    position: absolute;
-    top: 0;
-    left: 0;
-    filter: drop-shadow(0 2px 4px rgba(124, 152, 133, 0.3));
+  .footer-wave-path {
+    animation: waveFloat 8s ease-in-out infinite;
   }
 }
 
 // =============================================================================
-// CIRCULAR ROTATING TEXT BADGE (Enhanced)
+// FOOTER CONTAINER
 // =============================================================================
 
-.footer-circle-badge {
-  position: absolute;
-  top: -90px;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 180px;
-  height: 180px;
-  z-index: 10;
-  pointer-events: auto;
-
-  @media (max-width: 1024px) {
-    top: -80px;
-    width: 160px;
-    height: 160px;
-  }
-
-  @media (max-width: 768px) {
-    top: -60px;
-    width: 120px;
-    height: 120px;
-  }
-}
-
-.footer-circle-badge__svg {
-  width: 100%;
-  height: 100%;
-  filter: drop-shadow(0 6px 16px rgba(124, 152, 133, 0.25))
-          drop-shadow(0 12px 32px rgba(228, 168, 83, 0.15));
-}
-
-.footer-circle-badge__text {
-  fill: var(--text-primary);
-  font-family: var(--font-display);
-  font-size: 13px;
-  font-weight: var(--font-semibold);
-  letter-spacing: 2px;
-  text-transform: uppercase;
-  animation: rotateBadge 25s linear infinite !important;
-  transform-origin: 100px 100px;
-  transform-box: fill-box;
-
-  @media (max-width: 768px) {
-    font-size: 10px;
-    letter-spacing: 1px;
-  }
-}
-
-.footer-circle-badge__icon {
-  animation: pulseIcon 3s ease-in-out infinite !important;
-  transform-origin: center;
-
-  circle {
-    filter: drop-shadow(0 3px 10px rgba(228, 168, 83, 0.5));
-  }
-
-  text {
-    animation: bounceEmoji 2.5s ease-in-out infinite !important;
-    transform-origin: center;
-  }
+.footer-container {
+  position: relative;
+  z-index: 1;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: clamp(60px, 8vh, 80px) clamp(30px, 5vw, 60px);
 }
 
 // =============================================================================
-// MAIN FOOTER COLUMNS
+// MAIN FOOTER GRID (4 Columns)
 // =============================================================================
 
-.site-footer__cols {
+.footer-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-  gap: var(--space-8);
-  align-items: start;
-  margin-bottom: var(--space-10);
+  grid-template-columns: 2fr 1fr 1fr 1fr;
+  gap: clamp(40px, 6vw, 60px);
+  margin-bottom: clamp(60px, 10vh, 100px);
 
   @media (max-width: 1024px) {
-    gap: var(--space-6);
+    grid-template-columns: repeat(2, 1fr);
   }
 
-  @media (max-width: 768px) {
+  @media (max-width: 640px) {
     grid-template-columns: 1fr;
-    gap: var(--space-5);
+    gap: 40px;
   }
 }
 
 // =============================================================================
-// FOOTER COLUMNS - Premium 3D Claymorphic Cards
+// COLUMN 1: BRAND & TRUST
 // =============================================================================
 
-.footer-col,
-.footer-nav {
-  padding: var(--space-8);
-  background: linear-gradient(
-    135deg,
-    rgba(255, 255, 255, 0.98) 0%,
-    rgba(255, 253, 250, 0.95) 50%,
-    rgba(254, 249, 240, 0.92) 100%
-  );
-  border-radius: var(--radius-2xl);
-  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-  position: relative;
-  border: 2px solid rgba(255, 255, 255, 0.8);
-
-  // Premium 3D clay effect with stronger shadows
-  box-shadow:
-    inset 0 3px 6px rgba(255, 255, 255, 0.9),
-    inset 0 -3px 6px rgba(124, 152, 133, 0.08),
-    0 10px 20px rgba(58, 53, 46, 0.12),
-    0 20px 40px rgba(58, 53, 46, 0.1),
-    0 0 0 1px rgba(124, 152, 133, 0.12);
-
-  // Vibrant gradient border on hover
-  &::before {
-    content: '';
-    position: absolute;
-    inset: -2px;
-    border-radius: var(--radius-2xl);
-    padding: 2px;
-    background: linear-gradient(
-      135deg,
-      rgba(124, 152, 133, 0.4) 0%,
-      rgba(228, 168, 83, 0.4) 50%,
-      rgba(124, 152, 133, 0.4) 100%
-    );
-    -webkit-mask:
-      linear-gradient(#fff 0 0) content-box,
-      linear-gradient(#fff 0 0);
-    -webkit-mask-composite: xor;
-    mask-composite: exclude;
-    opacity: 0;
-    transition: opacity 0.3s ease;
-  }
-
-  // Glow effect overlay
-  &::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    border-radius: var(--radius-2xl);
-    background: radial-gradient(
-      circle at 50% 0%,
-      rgba(228, 168, 83, 0.15) 0%,
-      transparent 70%
-    );
-    opacity: 0;
-    transition: opacity 0.3s ease;
-  }
-
-  &:hover {
-    transform: translateY(-8px) scale(1.02);
-    box-shadow:
-      inset 0 4px 8px rgba(255, 255, 255, 1),
-      inset 0 -3px 6px rgba(124, 152, 133, 0.1),
-      0 16px 32px rgba(124, 152, 133, 0.2),
-      0 32px 64px rgba(58, 53, 46, 0.15),
-      0 0 0 2px rgba(228, 168, 83, 0.3);
-
-    &::before {
-      opacity: 1;
-    }
-
-    &::after {
-      opacity: 1;
-    }
-  }
-
-  @media (max-width: 768px) {
-    padding: var(--space-6);
-  }
-}
-
-// Brand Column
 .footer-col--brand {
-  grid-column: span 1;
-
-  @media (min-width: 1024px) {
-    grid-column: span 2;
-  }
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
 }
 
-// =============================================================================
-// BRAND SECTION
-// =============================================================================
-
-.site-footer__brand-logo {
+.footer-brand__logo {
   display: inline-block;
-  border-radius: var(--radius-lg);
-  overflow: hidden;
-  position: relative;
-  margin-bottom: var(--space-5);
-  transition: transform 0.3s ease;
-
-  &:hover {
-    transform: scale(1.05);
-  }
+  max-width: 180px;
 
   img {
-    display: block;
-    max-width: 200px;
+    width: 100%;
     height: auto;
-    filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.1));
+    display: block;
   }
 }
 
-.site-footer__tagline {
-  margin: var(--space-4) 0;
-  max-width: 380px;
-  color: var(--text-secondary);
-  line-height: var(--leading-relaxed);
-  font-size: var(--text-base);
+.footer-brand__tagline {
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--primary-dark);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin: -12px 0 0;
 }
 
-// =============================================================================
-// TRUST BADGES (New Feature)
-// =============================================================================
+.footer-brand__description {
+  font-size: 0.95rem;
+  line-height: 1.65;
+  color: var(--text-secondary);
+  margin: 0;
+}
 
+// Trust Badges with Glassmorphism
 .footer-trust-badges {
   display: flex;
   flex-direction: column;
-  gap: var(--space-3);
-  margin: var(--space-6) 0;
+  gap: 12px;
+  margin-top: 8px;
 }
 
 .trust-badge {
   display: flex;
   align-items: center;
-  gap: var(--space-3);
-  padding: var(--space-3) var(--space-4);
-  background: linear-gradient(
-    135deg,
-    rgba(124, 152, 133, 0.08) 0%,
-    rgba(124, 152, 133, 0.04) 100%
-  );
-  border-radius: var(--radius-lg);
+  gap: 14px;
+  padding: 14px 18px;
+  background: rgba(255, 255, 255, 0.6);
+  backdrop-filter: blur(12px);
+  border: 1.5px solid rgba(124, 152, 133, 0.2);
+  border-radius: 12px;
   transition: all 0.3s ease;
-
-  // Mini clay effect
   box-shadow:
-    inset 0 1px 2px rgba(255, 255, 255, 0.6),
-    0 2px 4px rgba(58, 53, 46, 0.08);
+    inset 0 1px 2px rgba(255, 255, 255, 0.8),
+    0 2px 8px rgba(58, 53, 46, 0.04);
 
   &:hover {
+    background: rgba(255, 255, 255, 0.8);
+    border-color: var(--primary);
+    box-shadow:
+      inset 0 2px 4px rgba(255, 255, 255, 1),
+      0 4px 16px rgba(124, 152, 133, 0.15);
     transform: translateX(4px);
-    background: linear-gradient(
-      135deg,
-      rgba(124, 152, 133, 0.12) 0%,
-      rgba(124, 152, 133, 0.06) 100%
-    );
   }
 }
 
 .trust-badge__icon {
+  width: 32px;
+  height: 32px;
+  flex-shrink: 0;
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 28px;
-  height: 28px;
   background: linear-gradient(
     135deg,
-    var(--primary-light) 0%,
-    var(--primary) 100%
+    rgba(124, 152, 133, 0.15) 0%,
+    rgba(228, 168, 83, 0.12) 100%
   );
-  color: var(--clay-white);
-  border-radius: var(--radius-full);
-  font-weight: var(--font-bold);
-  font-size: 14px;
-  flex-shrink: 0;
-  box-shadow:
-    inset 0 1px 2px rgba(255, 255, 255, 0.5),
-    0 2px 6px rgba(124, 152, 133, 0.3);
+  border-radius: 8px;
+
+  svg {
+    width: 18px;
+    height: 18px;
+    stroke: var(--primary-dark);
+  }
 }
 
 .trust-badge__text {
-  font-size: var(--text-sm);
-  font-weight: var(--font-medium);
+  font-size: 0.9rem;
+  font-weight: 600;
   color: var(--text-primary);
 }
 
-// =============================================================================
-// SOCIAL MEDIA LINKS (Enhanced)
-// =============================================================================
-
-.site-footer__social {
+// Social Icons - Clay Style
+.footer-social {
   display: flex;
-  gap: var(--space-3);
-  margin-top: var(--space-6);
+  gap: 12px;
+  margin-top: 8px;
 }
 
-.social-link {
+.social-icon {
+  width: 44px;
+  height: 44px;
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 48px;
-  height: 48px;
-  border-radius: var(--radius-xl);
-  background: linear-gradient(
-    135deg,
-    rgba(255, 255, 255, 0.95) 0%,
-    rgba(250, 247, 242, 0.9) 100%
-  );
-  color: var(--text-primary);
-  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-  position: relative;
-  overflow: hidden;
-
-  // 3D clay effect
+  background: rgba(255, 255, 255, 0.8);
+  border-radius: 50%;
+  border: 2px solid rgba(124, 152, 133, 0.2);
+  transition: all 0.3s ease;
   box-shadow:
-    inset 0 2px 4px rgba(255, 255, 255, 0.8),
-    0 4px 8px rgba(58, 53, 46, 0.1),
-    0 8px 16px rgba(58, 53, 46, 0.06);
+    inset 0 1px 2px rgba(255, 255, 255, 1),
+    0 2px 8px rgba(58, 53, 46, 0.06);
 
   svg {
-    position: relative;
-    z-index: 2;
-    transition: transform 0.3s ease;
-  }
-
-  // Hover gradient backgrounds
-  &::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    opacity: 0;
-    transition: opacity 0.3s ease;
-  }
-
-  &--instagram::before {
-    background: linear-gradient(45deg, #f09433 0%,#e6683c 25%,#dc2743 50%,#cc2366 75%,#bc1888 100%);
-  }
-
-  &--facebook::before {
-    background: linear-gradient(135deg, #3b5998 0%, #2d4373 100%);
-  }
-
-  &--tiktok::before {
-    background: linear-gradient(135deg, #00f2ea 0%, #ff0050 100%);
+    width: 20px;
+    height: 20px;
+    fill: var(--text-secondary);
+    transition: all 0.3s ease;
   }
 
   &:hover {
-    transform: translateY(-4px) scale(1.05);
+    transform: translateY(-4px) scale(1.1);
     box-shadow:
-      inset 0 2px 4px rgba(255, 255, 255, 0.5),
-      0 8px 16px rgba(58, 53, 46, 0.2),
-      0 0 24px currentColor;
-
-    &::before {
-      opacity: 1;
-    }
-
-    svg {
-      transform: scale(1.1);
-      filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.2));
-    }
+      inset 0 2px 4px rgba(255, 255, 255, 1),
+      0 6px 20px rgba(58, 53, 46, 0.15);
   }
 
   &--instagram:hover {
-    color: #fff;
+    background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+    border-color: #bc1888;
+
+    svg {
+      fill: white;
+    }
   }
 
   &--facebook:hover {
-    color: #fff;
+    background: #1877f2;
+    border-color: #1877f2;
+
+    svg {
+      fill: white;
+    }
   }
 
   &--tiktok:hover {
-    color: #fff;
+    background: linear-gradient(135deg, #69C9D0 0%, #EE1D52 100%);
+    border-color: #EE1D52;
+
+    svg {
+      fill: white;
+    }
   }
 }
 
 // =============================================================================
-// CONTACT SECTION (Enhanced)
+// COLUMN 2: GET IN TOUCH (GLASS CARD)
 // =============================================================================
 
-.footer-col__title,
-.footer-nav__title {
-  font-family: var(--font-display);
-  font-size: var(--text-xl);
-  font-weight: var(--font-bold);
-  color: var(--text-primary);
-  margin: 0 0 var(--space-6) 0;
-  position: relative;
-  padding-bottom: var(--space-3);
+.footer-card {
+  padding: clamp(24px, 3.5vw, 32px);
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(16px);
+  border: 2px solid rgba(124, 152, 133, 0.2);
+  border-radius: var(--radius-2xl);
+  box-shadow:
+    inset 0 2px 4px rgba(255, 255, 255, 1),
+    0 8px 24px rgba(58, 53, 46, 0.08),
+    0 16px 40px rgba(58, 53, 46, 0.05);
+  transition: all 0.3s ease;
 
-  // Decorative underline with gradient
+  &:hover {
+    border-color: var(--primary);
+    box-shadow:
+      inset 0 2px 4px rgba(255, 255, 255, 1),
+      0 12px 32px rgba(124, 152, 133, 0.15),
+      0 20px 56px rgba(58, 53, 46, 0.08);
+  }
+}
+
+.footer-card__title {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 20px;
+  padding-bottom: 16px;
+  border-bottom: 2px solid rgba(124, 152, 133, 0.15);
+  position: relative;
+
+  &::after {
+    content: '';
+    position: absolute;
+    bottom: -2px;
+    left: 0;
+    width: 40px;
+    height: 2px;
+    background: var(--secondary);
+    border-radius: 2px;
+  }
+}
+
+.footer-contact-link {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 0;
+  text-decoration: none;
+  color: inherit;
+  transition: all 0.3s ease;
+  border-bottom: 1px solid rgba(124, 152, 133, 0.08);
+
+  &:last-of-type {
+    border-bottom: none;
+  }
+
+  &:hover {
+    transform: translateX(4px);
+
+    .footer-contact-link__icon {
+      background: linear-gradient(
+        135deg,
+        rgba(124, 152, 133, 0.2) 0%,
+        rgba(228, 168, 83, 0.15) 100%
+      );
+
+      svg {
+        stroke: var(--primary);
+      }
+    }
+
+    .footer-contact-link__value {
+      color: var(--primary);
+    }
+  }
+
+  &--emergency {
+    .footer-contact-link__icon {
+      background: linear-gradient(
+        135deg,
+        rgba(220, 38, 38, 0.12) 0%,
+        rgba(239, 68, 68, 0.1) 100%
+      );
+
+      svg {
+        stroke: rgb(220, 38, 38);
+      }
+    }
+  }
+}
+
+.footer-contact-link__icon {
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(124, 152, 133, 0.1);
+  border-radius: 10px;
+  transition: all 0.3s ease;
+
+  svg {
+    width: 20px;
+    height: 20px;
+    stroke: var(--text-secondary);
+    transition: stroke 0.3s ease;
+  }
+}
+
+.footer-contact-link__content {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.footer-contact-link__label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--text-muted);
+}
+
+.footer-contact-link__value {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  transition: color 0.3s ease;
+}
+
+.footer-card__cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 24px;
+  margin-top: 16px;
+  background: linear-gradient(
+    135deg,
+    rgba(124, 152, 133, 0.12) 0%,
+    rgba(228, 168, 83, 0.1) 100%
+  );
+  border: 2px solid var(--primary);
+  border-radius: var(--radius-lg);
+  font-weight: 600;
+  color: var(--primary-dark);
+  text-decoration: none;
+  transition: all 0.3s ease;
+  box-shadow:
+    inset 0 1px 2px rgba(255, 255, 255, 0.8),
+    0 2px 8px rgba(124, 152, 133, 0.12);
+
+  svg {
+    width: 18px;
+    height: 18px;
+    stroke: var(--primary-dark);
+    transition: transform 0.3s ease;
+  }
+
+  &:hover {
+    background: var(--primary);
+    color: white;
+    box-shadow:
+      inset 0 2px 4px rgba(255, 255, 255, 0.3),
+      0 4px 16px rgba(124, 152, 133, 0.25);
+
+    svg {
+      stroke: white;
+      transform: translateX(4px);
+    }
+  }
+}
+
+// =============================================================================
+// COLUMNS 3 & 4: SERVICES & RESOURCES
+// =============================================================================
+
+.footer-col__title {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 20px;
+  position: relative;
+  padding-bottom: 12px;
+
   &::after {
     content: '';
     position: absolute;
     bottom: 0;
     left: 0;
-    width: 48px;
-    height: 4px;
-    background: linear-gradient(
-      90deg,
-      var(--primary) 0%,
-      var(--secondary) 100%
-    );
-    border-radius: var(--radius-full);
-    box-shadow: 0 2px 6px rgba(124, 152, 133, 0.3);
+    width: 32px;
+    height: 2px;
+    background: var(--secondary);
+    border-radius: 2px;
   }
 }
 
-.footer-contact-item,
-.footer-hours {
+.footer-nav-link {
   display: flex;
   align-items: center;
-  gap: var(--space-3);
-  margin: var(--space-3) 0;
-  padding: var(--space-2) 0;
-  transition: all 0.3s ease;
-
-  svg {
-    flex-shrink: 0;
-    color: var(--primary);
-    stroke-width: 2;
-  }
-
-  &:hover {
-    transform: translateX(4px);
-  }
-}
-
-.footer-col__link {
-  color: var(--text-primary);
+  gap: 12px;
+  padding: 10px 0;
   text-decoration: none;
-  font-weight: var(--font-medium);
-  font-size: var(--text-base);
-  transition: color 0.3s ease;
-
-  &:hover {
-    color: var(--primary);
-  }
-}
-
-.footer-col__meta {
   color: var(--text-secondary);
-  font-size: var(--text-base);
-}
-
-// =============================================================================
-// NAVIGATION COLUMNS (Enhanced)
-// =============================================================================
-
-.footer-nav {
-  display: flex;
-  flex-direction: column;
-}
-
-.footer-nav__item {
-  display: flex;
-  align-items: center;
-  gap: var(--space-3);
-  margin: var(--space-2) 0;
-  padding: var(--space-2) 0;
-  color: var(--text-primary);
-  text-decoration: none;
-  font-size: var(--text-base);
-  font-weight: var(--font-medium);
+  font-size: 0.95rem;
   transition: all 0.3s ease;
-  position: relative;
-
-  &::before {
-    content: '';
-    position: absolute;
-    left: -8px;
-    width: 3px;
-    height: 0;
-    background: linear-gradient(
-      180deg,
-      var(--primary) 0%,
-      var(--secondary) 100%
-    );
-    border-radius: var(--radius-full);
-    transition: height 0.3s ease;
-  }
 
   &:hover {
     color: var(--primary);
     transform: translateX(6px);
 
-    &::before {
-      height: 100%;
-    }
-
-    .footer-nav__icon {
-      transform: scale(1.2) rotate(10deg);
+    .footer-nav-link__icon {
+      transform: scale(1.15);
     }
   }
 }
 
-.footer-nav__icon {
-  font-size: 18px;
-  transition: transform 0.3s ease;
+.footer-nav-link__icon {
+  font-size: 1.15rem;
   flex-shrink: 0;
+  transition: transform 0.3s ease;
+}
+
+.footer-nav-link__text {
+  font-weight: 500;
+}
+
+// =============================================================================
+// FULL-WIDTH CTA STRIP: JOIN OUR FAMILY
+// =============================================================================
+
+.footer-cta-strip {
+  position: relative;
+  padding: clamp(48px, 8vh, 72px) clamp(40px, 6vw, 60px);
+  margin: 0 calc(-1 * clamp(30px, 5vw, 60px));
+  margin-bottom: clamp(48px, 8vh, 64px);
+  overflow: hidden;
+  background: linear-gradient(
+    135deg,
+    rgba(228, 168, 83, 0.12) 0%,
+    rgba(124, 152, 133, 0.08) 50%,
+    rgba(228, 168, 83, 0.12) 100%
+  );
+  border-radius: var(--radius-2xl);
+  box-shadow:
+    inset 0 2px 4px rgba(255, 255, 255, 0.8),
+    0 8px 32px rgba(58, 53, 46, 0.08);
+
+  @media (max-width: 768px) {
+    margin: 0 -20px;
+    padding: clamp(40px, 6vw, 56px) 24px;
+  }
+}
+
+.footer-cta-strip__content {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 32px;
+  max-width: 1000px;
+  margin: 0 auto;
+
+  @media (max-width: 768px) {
+    flex-direction: column;
+    text-align: center;
+  }
+}
+
+.footer-cta-strip__text {
+  flex: 1;
+}
+
+.footer-cta-strip__title {
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 3.5vw, 2.5rem);
+  font-weight: 800;
+  color: var(--text-primary);
+  margin-bottom: 8px;
+  text-shadow: 0 2px 8px rgba(255, 255, 255, 0.8);
+}
+
+.footer-cta-strip__subtitle {
+  font-size: clamp(1rem, 1.8vw, 1.2rem);
+  color: var(--text-secondary);
+  margin: 0;
+}
+
+.footer-cta-strip__button {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 18px 36px;
+  background: linear-gradient(
+    135deg,
+    #D4AF37 0%,
+    #F4C542 50%,
+    #FFD700 100%
+  );
+  border: none;
+  border-radius: var(--radius-full);
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: rgba(58, 53, 46, 0.9);
+  text-decoration: none;
+  box-shadow:
+    inset 0 2px 8px rgba(255, 255, 255, 0.5),
+    0 6px 20px rgba(228, 168, 83, 0.3),
+    0 12px 40px rgba(228, 168, 83, 0.15);
+  transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+  animation: pulseGlow 2s ease-in-out infinite;
+  will-change: transform;
+  position: relative;
+
+  .btn-icon {
+    width: 22px;
+    height: 22px;
+    stroke: rgba(58, 53, 46, 0.8);
+    transition: all 0.3s ease;
+  }
+
+  &:hover {
+    transform: translateY(-6px);
+    box-shadow:
+      inset 0 2px 8px rgba(255, 255, 255, 0.6),
+      0 8px 28px rgba(228, 168, 83, 0.4),
+      0 16px 56px rgba(228, 168, 83, 0.2);
+    animation: none;
+
+    .btn-icon {
+      fill: rgba(220, 38, 38, 0.8);
+      stroke: rgba(220, 38, 38, 0.8);
+      animation: heartBeat 0.8s ease-in-out infinite;
+    }
+  }
+
+  &:active {
+    transform: translateY(-3px);
+  }
+}
+
+// Decorative Paw Pattern
+.footer-cta-strip__pattern {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0.06;
+
+  .paw {
+    position: absolute;
+    font-size: clamp(40px, 6vw, 60px);
+    animation: floatPaw 15s ease-in-out infinite;
+
+    &:nth-child(1) {
+      top: 20%;
+      left: 10%;
+      animation-delay: 0s;
+    }
+
+    &:nth-child(2) {
+      top: 50%;
+      right: 15%;
+      animation-delay: 5s;
+    }
+
+    &:nth-child(3) {
+      bottom: 20%;
+      left: 20%;
+      animation-delay: 10s;
+    }
+  }
 }
 
 // =============================================================================
 // LEGAL FOOTER
 // =============================================================================
 
-.site-footer__legal {
-  border-top: 2px solid rgba(124, 152, 133, 0.15);
-  margin-top: var(--space-10);
-  padding-top: var(--space-8);
+.footer-legal {
   display: flex;
-  gap: var(--space-6);
-  flex-wrap: wrap;
-  justify-content: space-between;
   align-items: center;
-  font-size: var(--text-sm);
-  color: var(--text-muted);
+  justify-content: space-between;
+  padding-top: clamp(32px, 5vh, 48px);
+  border-top: 2px solid rgba(124, 152, 133, 0.12);
+  gap: 24px;
+  flex-wrap: wrap;
 
-  @media (max-width: 768px) {
+  @media (max-width: 640px) {
     flex-direction: column;
     text-align: center;
-    gap: var(--space-4);
   }
 }
 
 .footer-legal__content {
   display: flex;
   align-items: center;
-  gap: var(--space-3);
+  gap: 12px;
+  font-size: 0.9rem;
+  color: var(--text-muted);
   flex-wrap: wrap;
 
-  @media (max-width: 768px) {
+  @media (max-width: 640px) {
     justify-content: center;
   }
 }
 
 .footer-legal__separator {
-  color: var(--text-muted);
-  opacity: 0.5;
+  color: rgba(124, 152, 133, 0.3);
 }
 
-.site-footer__links {
+.footer-legal__links {
   display: flex;
-  gap: var(--space-6);
+  gap: 20px;
+  flex-wrap: wrap;
 
   a {
+    font-size: 0.9rem;
+    font-weight: 500;
     color: var(--text-secondary);
     text-decoration: none;
-    font-weight: var(--font-medium);
-    transition: all 0.3s ease;
-    position: relative;
-
-    &::after {
-      content: '';
-      position: absolute;
-      bottom: -2px;
-      left: 0;
-      width: 0;
-      height: 2px;
-      background: var(--primary);
-      transition: width 0.3s ease;
-    }
+    transition: color 0.3s ease;
 
     &:hover {
       color: var(--primary);
-      transform: translateY(-2px);
-
-      &::after {
-        width: 100%;
-      }
+      text-decoration: underline;
     }
   }
 }
 
 // =============================================================================
-// LOGO SHINE EFFECT
+// ANIMATIONS
 // =============================================================================
 
-.shine-logo {
-  position: relative;
-  overflow: hidden;
-
-  &::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(
-      120deg,
-      transparent,
-      rgba(255, 255, 255, 0.8),
-      transparent
-    );
-    transform: translateX(-120%);
-    transition: transform 0.8s ease;
-  }
-
-  &:hover::after {
-    animation: logoSweep 0.9s ease;
-  }
-}
-
-// =============================================================================
-// KEYFRAME ANIMATIONS
-// =============================================================================
-
-@keyframes footerGradientFloat {
+@keyframes auroraShift {
   0%, 100% {
-    opacity: 0.3;
-    transform: translate(0, 0) scale(1);
+    background-position: 0% 50%;
   }
-  33% {
-    opacity: 0.5;
-    transform: translate(20px, -20px) scale(1.05);
-  }
-  66% {
-    opacity: 0.4;
-    transform: translate(-20px, 20px) scale(0.95);
+  50% {
+    background-position: 100% 50%;
   }
 }
 
 @keyframes waveFloat {
   0%, 100% {
-    transform: translateY(0) scaleY(1);
+    transform: translateX(0);
   }
   50% {
-    transform: translateY(-8px) scaleY(1.05);
+    transform: translateX(20px);
   }
 }
 
-@keyframes logoSweep {
-  to {
-    transform: translateX(120%);
+@keyframes floatPaw {
+  0%, 100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  25% {
+    transform: translateY(-15px) rotate(5deg);
+  }
+  50% {
+    transform: translateY(-30px) rotate(-5deg);
+  }
+  75% {
+    transform: translateY(-15px) rotate(3deg);
   }
 }
 
-@keyframes rotateBadge {
-  from {
-    transform: rotate(0deg);
+@keyframes pulseGlow {
+  0%, 100% {
+    box-shadow:
+      inset 0 2px 8px rgba(255, 255, 255, 0.5),
+      0 6px 20px rgba(228, 168, 83, 0.3),
+      0 12px 40px rgba(228, 168, 83, 0.15);
   }
-  to {
-    transform: rotate(360deg);
+  50% {
+    box-shadow:
+      inset 0 2px 8px rgba(255, 255, 255, 0.6),
+      0 8px 28px rgba(228, 168, 83, 0.4),
+      0 16px 56px rgba(228, 168, 83, 0.25);
   }
 }
 
-@keyframes pulseIcon {
+@keyframes heartBeat {
   0%, 100% {
     transform: scale(1);
   }
-  50% {
-    transform: scale(1.08);
-  }
-}
-
-@keyframes bounceEmoji {
-  0%, 100% {
-    transform: translateY(0) scale(1);
+  25% {
+    transform: scale(1.15);
   }
   50% {
-    transform: translateY(-4px) scale(1.12);
+    transform: scale(1);
   }
-}
-
-@keyframes pawFade {
-  0% {
-    opacity: 0;
-    transform: scale(0) rotate(0deg);
-  }
-  20% {
-    opacity: 0.6;
-    transform: scale(1.2) rotate(10deg);
-  }
-  100% {
-    opacity: 0;
-    transform: scale(0.8) rotate(-5deg) translateY(20px);
+  75% {
+    transform: scale(1.1);
   }
 }
 
 // =============================================================================
-// REDUCED MOTION
+// RESPONSIVE
 // =============================================================================
 
-@media (prefers-reduced-motion: reduce) {
-  .footer-col,
-  .footer-nav,
-  .site-footer__brand-logo,
-  .social-link,
-  .footer-circle-badge__text,
-  .footer-circle-badge__icon,
-  .footer-wave-path,
-  .paw-print {
-    transition: none !important;
-    animation: none !important;
+@media (max-width: 1024px) {
+  .footer-grid {
+    gap: 40px;
   }
 
-  .footer-col:hover,
-  .footer-nav:hover {
-    transform: none;
+  .footer-col--brand {
+    grid-column: 1 / -1;
+    max-width: 600px;
+  }
+}
+
+@media (max-width: 640px) {
+  .footer-container {
+    padding: clamp(48px, 6vh, 60px) 20px;
   }
 
-  .shine-logo::after,
-  .site-footer::before {
-    animation: none !important;
+  .footer-grid {
+    gap: 32px;
+  }
+
+  .footer-trust-badges {
+    gap: 10px;
+  }
+
+  .trust-badge {
+    padding: 12px 16px;
+  }
+
+  .footer-social {
+    justify-content: flex-start;
+  }
+
+  .social-icon {
+    width: 40px;
+    height: 40px;
+
+    svg {
+      width: 18px;
+      height: 18px;
+    }
+  }
+
+  .footer-card {
+    padding: 20px;
+  }
+
+  .footer-cta-strip {
+    border-radius: 0;
   }
 }

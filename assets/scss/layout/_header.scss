@@ -442,6 +442,30 @@
         border-radius: var(--radius-sm);
     }
 
+    // Subtle Blog Link - Doesn't compete with CTA
+    &--subtle {
+        font-size: var(--text-xs);
+        opacity: 0.7;
+        font-weight: var(--font-medium);
+
+        &:hover {
+            opacity: 1;
+        }
+
+        // Even when active, stay subtle
+        &.active {
+            opacity: 0.85;
+            font-weight: var(--font-semibold);
+            transform: scale(1) !important;
+            background: transparent !important;
+            box-shadow: none !important;
+
+            &::after {
+                display: block !important;
+            }
+        }
+    }
+
     // ACTIVE STATE ONLY - 3D Rounded Pill Button - NO BORDER
     &.current-menu-item,
     &.current_page_item,
@@ -577,7 +601,7 @@
     -webkit-backdrop-filter: var(--clay-blur-heavy);
     display: grid;
     place-items: center;
-    z-index: 9999 !important; // Must be higher than header (1000) to appear on top
+    z-index: 9998; // High z-index for overlay
     opacity: 0;
     visibility: hidden;
     transition: opacity var(--transition-base), visibility var(--transition-base);
@@ -601,7 +625,7 @@
     min-width: 320px;
     max-width: 90vw;
     position: relative;
-    z-index: 1; // Ensure nav items appear below close button
+    z-index: 9999; // Menu content visible
 
     .site-nav__item {
         font-size: var(--text-lg);

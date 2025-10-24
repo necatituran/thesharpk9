@@ -51,26 +51,57 @@
   gap: clamp(32px, 5vw, 60px);
   margin-bottom: clamp(64px, 8vh, 80px);
 
-  // Connecting line between steps
+  // Horizontal dashed connecting line between steps (desktop)
   &::before {
     content: '';
     position: absolute;
     top: 80px;
     left: 20%;
     right: 20%;
-    height: 4px;
-    background: linear-gradient(
+    height: 3px;
+    background-image: linear-gradient(
       90deg,
-      var(--primary) 0%,
+      var(--secondary) 0%,
       var(--secondary) 50%,
-      var(--primary) 100%
+      transparent 50%,
+      transparent 100%
     );
-    border-radius: 2px;
-    opacity: 0.2;
+    background-size: 24px 3px;
+    background-repeat: repeat-x;
+    opacity: 0.5;
     z-index: 0;
+    animation: dashFlow 30s linear infinite;
 
     @media (max-width: 968px) {
       display: none;
+    }
+  }
+
+  // Vertical dashed connecting line (mobile)
+  &::after {
+    content: '';
+    position: absolute;
+    display: none;
+    left: 50%;
+    transform: translateX(-50%);
+    top: 100px;
+    bottom: 100px;
+    width: 3px;
+    background-image: linear-gradient(
+      180deg,
+      var(--secondary) 0%,
+      var(--secondary) 50%,
+      transparent 50%,
+      transparent 100%
+    );
+    background-size: 3px 24px;
+    background-repeat: repeat-y;
+    opacity: 0.5;
+    z-index: 0;
+    animation: dashFlowVertical 20s linear infinite;
+
+    @media (max-width: 968px) {
+      display: block;
     }
   }
 
@@ -193,41 +224,90 @@
     0 8px 32px rgba(var(--color-accent-rgb), 0.3);
 }
 
-// Icon Container
+// Icon Container - ENHANCED with powerful 3D presence
 .process-step__icon-wrapper {
-  width: 80px;
-  height: 80px;
+  width: 100px;
+  height: 100px;
   margin: 0 auto 24px;
   display: flex;
   align-items: center;
   justify-content: center;
   background: linear-gradient(145deg,
-    rgba(var(--color-accent-rgb), 0.15) 0%,
-    rgba(var(--color-accent-rgb), 0.08) 100%
+    rgba(var(--color-accent-rgb), 0.2) 0%,
+    rgba(var(--color-accent-rgb), 0.12) 100%
   );
   border-radius: 50%;
-  border: 2px solid rgba(var(--color-accent-rgb), 0.3);
+  border: 3px solid rgba(var(--color-accent-rgb), 0.4);
   position: relative;
   z-index: 2;
+  transition: all 0.5s cubic-bezier(0.23, 1, 0.32, 1);
 
+  // Multi-layer 3D shadows for depth
   box-shadow:
-    inset 0 2px 8px rgba(255, 255, 255, 0.5),
-    inset 0 -2px 6px rgba(var(--color-accent-rgb), 0.2),
-    0 4px 16px rgba(var(--color-accent-rgb), 0.15);
+    inset 0 4px 12px rgba(255, 255, 255, 0.6),
+    inset 0 -3px 10px rgba(var(--color-accent-rgb), 0.3),
+    0 6px 20px rgba(var(--color-accent-rgb), 0.2),
+    0 12px 40px rgba(var(--color-accent-rgb), 0.15),
+    0 0 0 0 rgba(var(--color-accent-rgb), 0.3);
+
+  // Animated golden aura glow behind icon
+  &::before {
+    content: '';
+    position: absolute;
+    inset: -20px;
+    border-radius: 50%;
+    background: radial-gradient(
+      circle,
+      rgba(var(--color-accent-rgb), 0.15) 0%,
+      transparent 70%
+    );
+    filter: blur(20px);
+    opacity: 0;
+    transition: opacity 0.5s ease;
+    z-index: -1;
+  }
+
+  // Pulse animation ring
+  &::after {
+    content: '';
+    position: absolute;
+    inset: -8px;
+    border-radius: 50%;
+    border: 2px solid rgba(var(--color-accent-rgb), 0.4);
+    opacity: 0;
+    animation: iconPulse 3s ease-in-out infinite;
+  }
 }
 
 .process-step__icon {
-  width: 40px;
-  height: 40px;
-  transition: transform 0.4s cubic-bezier(0.23, 1, 0.32, 1);
-  filter: drop-shadow(0 2px 8px rgba(var(--color-accent-rgb), 0.3));
+  width: 48px;
+  height: 48px;
+  transition: all 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+  filter: drop-shadow(0 3px 12px rgba(var(--color-accent-rgb), 0.4));
 
   path, circle, rect {
     stroke: var(--secondary);
-    stroke-width: 2;
+    stroke-width: 2.5;
     stroke-linecap: round;
     stroke-linejoin: round;
     fill: none;
+  }
+}
+
+// Enhanced hover state for icon
+.process-step:hover .process-step__icon-wrapper {
+  transform: scale(1.1) translateZ(20px);
+  border-color: rgba(var(--color-accent-rgb), 0.7);
+
+  box-shadow:
+    inset 0 5px 16px rgba(255, 255, 255, 0.7),
+    inset 0 -4px 12px rgba(var(--color-accent-rgb), 0.4),
+    0 8px 28px rgba(var(--color-accent-rgb), 0.3),
+    0 16px 56px rgba(var(--color-accent-rgb), 0.25),
+    0 0 80px rgba(var(--color-accent-rgb), 0.3);
+
+  &::before {
+    opacity: 1;
   }
 }
 
@@ -367,6 +447,44 @@
   to {
     opacity: 1;
     transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes dashFlow {
+  from {
+    background-position: 0 0;
+  }
+  to {
+    background-position: 240px 0;
+  }
+}
+
+@keyframes dashFlowVertical {
+  from {
+    background-position: 0 0;
+  }
+  to {
+    background-position: 0 240px;
+  }
+}
+
+@keyframes iconPulse {
+  0%, 100% {
+    opacity: 0;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.6;
+    transform: scale(1.15);
+  }
+}
+
+// Reduced motion support
+@media (prefers-reduced-motion: reduce) {
+  .simple-process__steps::before,
+  .simple-process__steps::after,
+  .process-step__icon-wrapper::after {
+    animation: none;
   }
 }
 

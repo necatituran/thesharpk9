@@ -1,4 +1,602 @@
-// assets/scss/sections/_faq.scss
+// =============================================================================
+// FAQ SECTION - Modern 2-Column Layout with 3D Claymorphism
+// =============================================================================
+// Inspired by healthcare/SaaS FAQs with accordion + illustration
 
-// This file is a placeholder for FAQ section styles.
-// No specific styles were migrated from islands_patch.css for this section.
+.c-faq {
+  position: relative;
+  padding: clamp(80px, 12vh, 140px) 0;
+  background: linear-gradient(
+    to bottom,
+    var(--surface-base) 0%,
+    rgba(var(--color-primary-rgb), 0.02) 50%,
+    var(--surface-base) 100%
+  );
+  overflow: hidden;
+
+  // Animated particle background
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0.4;
+    z-index: 0;
+    background-image:
+      // Paw prints
+      radial-gradient(circle at 15% 20%, rgba(var(--color-accent-rgb), 0.08) 0%, transparent 3%),
+      radial-gradient(circle at 85% 15%, rgba(var(--color-primary-rgb), 0.06) 0%, transparent 4%),
+      radial-gradient(circle at 45% 35%, rgba(var(--color-accent-rgb), 0.07) 0%, transparent 2.5%),
+      radial-gradient(circle at 70% 50%, rgba(var(--color-primary-rgb), 0.05) 0%, transparent 3.5%),
+      radial-gradient(circle at 25% 65%, rgba(var(--color-accent-rgb), 0.06) 0%, transparent 3%),
+      radial-gradient(circle at 90% 75%, rgba(var(--color-primary-rgb), 0.07) 0%, transparent 2.8%),
+      radial-gradient(circle at 55% 85%, rgba(var(--color-accent-rgb), 0.05) 0%, transparent 3.2%),
+      radial-gradient(circle at 10% 80%, rgba(var(--color-primary-rgb), 0.06) 0%, transparent 3%);
+    background-size: 100% 100%;
+    animation: particleFloat 45s ease-in-out infinite;
+    pointer-events: none;
+  }
+
+  // Floating bone shapes
+  &::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0.3;
+    z-index: 0;
+    background-image:
+      radial-gradient(ellipse at 20% 30%, rgba(var(--color-secondary-rgb), 0.04) 0%, transparent 5%),
+      radial-gradient(ellipse at 75% 40%, rgba(var(--color-secondary-rgb), 0.05) 0%, transparent 6%),
+      radial-gradient(ellipse at 40% 70%, rgba(var(--color-secondary-rgb), 0.04) 0%, transparent 5.5%),
+      radial-gradient(ellipse at 88% 85%, rgba(var(--color-secondary-rgb), 0.03) 0%, transparent 4.5%);
+    background-size: 100% 100%;
+    animation: particleFloat 60s ease-in-out infinite reverse;
+    pointer-events: none;
+  }
+
+  .container {
+    position: relative;
+    z-index: 1;
+  }
+}
+
+// Particle float animation
+@keyframes particleFloat {
+  0%, 100% {
+    transform: translateY(0) scale(1);
+    opacity: 0.4;
+  }
+  33% {
+    transform: translateY(-20px) scale(1.05);
+    opacity: 0.5;
+  }
+  66% {
+    transform: translateY(-10px) scale(0.95);
+    opacity: 0.35;
+  }
+}
+
+// =============================================================================
+// HEADER
+// =============================================================================
+
+.c-faq__header {
+  text-align: center;
+  max-width: 700px;
+  margin: 0 auto clamp(64px, 8vh, 96px);
+  opacity: 0;
+  animation: fadeInUp 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards 0.2s;
+}
+
+.c-faq__eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 20px;
+  background: linear-gradient(
+    135deg,
+    rgba(var(--color-accent-rgb), 0.15) 0%,
+    rgba(var(--color-accent-rgb), 0.08) 100%
+  );
+  border: 2px solid rgba(var(--color-accent-rgb), 0.3);
+  border-radius: 50px;
+  font-size: clamp(0.75rem, 1.5vw, 0.85rem);
+  font-weight: 700;
+  color: var(--secondary-dark);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-bottom: 24px;
+
+  box-shadow:
+    inset 0 2px 6px rgba(255, 255, 255, 0.5),
+    0 3px 12px rgba(var(--color-accent-rgb), 0.15);
+}
+
+.c-faq__title {
+  font-family: var(--font-display);
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  font-weight: 900;
+  color: var(--text-primary);
+  margin-bottom: 20px;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+}
+
+.c-faq__subtitle {
+  font-size: clamp(1.05rem, 2vw, 1.25rem);
+  color: var(--text-secondary);
+  font-weight: 500;
+  line-height: 1.6;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+// =============================================================================
+// 2-COLUMN GRID LAYOUT
+// =============================================================================
+
+.c-faq__grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(48px, 6vw, 80px);
+  align-items: start;
+
+  @media (max-width: 968px) {
+    grid-template-columns: 1fr;
+    gap: 64px;
+  }
+}
+
+// =============================================================================
+// LEFT: FAQ ACCORDION
+// =============================================================================
+
+.c-faq__accordion {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.c-faq__item {
+  position: relative;
+  background: var(--surface-raised);
+  border: 2px solid rgba(255, 255, 255, 0.7);
+  border-radius: 24px;
+  isolation: isolate;
+  transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+  opacity: 1; // Changed from 0 - items visible immediately
+
+  // Removed animation delay loop - show items immediately for better UX
+
+  // 3D claymorphism shadows
+  box-shadow:
+    inset 0 3px 12px rgba(255, 255, 255, 0.6),
+    inset 0 -2px 8px rgba(0, 0, 0, 0.08),
+    0 6px 24px rgba(0, 0, 0, 0.1),
+    0 12px 48px rgba(0, 0, 0, 0.08);
+
+  // Glossy top highlight
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 40%;
+    background: linear-gradient(
+      to bottom,
+      rgba(255, 255, 255, 0.3) 0%,
+      transparent 100%
+    );
+    border-radius: 24px 24px 0 0;
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  &:hover {
+    transform: translateY(-4px);
+    border-color: rgba(var(--color-primary-rgb), 0.5);
+
+    box-shadow:
+      inset 0 4px 16px rgba(255, 255, 255, 0.7),
+      inset 0 -3px 10px rgba(0, 0, 0, 0.06),
+      0 10px 32px rgba(0, 0, 0, 0.15),
+      0 18px 64px rgba(0, 0, 0, 0.12);
+  }
+}
+
+// Accordion Trigger Button
+.c-faq__trigger {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: clamp(20px, 3vw, 28px) clamp(24px, 4vw, 32px);
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  text-align: left;
+  transition: all 0.3s ease;
+
+  &:hover {
+    .c-faq__question {
+      color: var(--primary);
+    }
+
+    .c-faq__icon {
+      transform: scale(1.1);
+      background: rgba(var(--color-primary-rgb), 0.15);
+    }
+  }
+
+  &[aria-expanded="true"] {
+    .c-faq__icon {
+      transform: rotate(180deg);
+      background: var(--secondary);
+      border-color: var(--secondary);
+
+      svg {
+        stroke: white;
+      }
+    }
+  }
+}
+
+.c-faq__question {
+  font-family: var(--font-display);
+  font-size: clamp(1.1rem, 2.2vw, 1.4rem);
+  font-weight: 800;
+  color: var(--text-primary);
+  letter-spacing: -0.02em;
+  transition: color 0.3s ease;
+  flex: 1;
+}
+
+.c-faq__icon {
+  width: 48px;
+  height: 48px;
+  min-width: 48px;
+  border-radius: 50%;
+  background: linear-gradient(
+    145deg,
+    rgba(var(--color-primary-rgb), 0.15) 0%,
+    rgba(var(--color-primary-rgb), 0.08) 100%
+  );
+  border: 2px solid rgba(var(--color-primary-rgb), 0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+
+  box-shadow:
+    inset 0 2px 8px rgba(255, 255, 255, 0.5),
+    inset 0 -2px 6px rgba(var(--color-primary-rgb), 0.2),
+    0 4px 16px rgba(0, 0, 0, 0.1);
+
+  svg {
+    width: 24px;
+    height: 24px;
+    stroke: var(--primary-dark);
+    stroke-width: 2.5;
+    transition: stroke 0.3s ease;
+  }
+}
+
+// Accordion Answer Content
+.c-faq__answer {
+  position: relative;
+  z-index: 2;
+  max-height: 0;
+  overflow: hidden;
+  opacity: 0;
+  transition:
+    max-height 0.35s cubic-bezier(0.23, 1, 0.32, 1),
+    opacity 0.25s ease-out;
+}
+
+.c-faq__answer-inner {
+  padding: 0 clamp(24px, 4vw, 32px) clamp(24px, 3vw, 32px);
+
+  p {
+    font-size: clamp(0.95rem, 1.8vw, 1.1rem);
+    line-height: 1.8;
+    color: var(--text-secondary);
+    font-weight: 500;
+    margin: 0;
+  }
+}
+
+// Open state
+.c-faq__trigger[aria-expanded="true"] + .c-faq__answer {
+  opacity: 1;
+}
+
+// =============================================================================
+// RIGHT: DYNAMIC VISUAL AREA
+// =============================================================================
+
+.c-faq__visual {
+  position: relative;
+  min-height: 600px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  @media (max-width: 968px) {
+    min-height: 500px;
+    margin-top: 48px;
+  }
+
+  @media (max-width: 640px) {
+    min-height: 400px;
+  }
+}
+
+.c-faq__visual-container {
+  position: relative;
+  width: 100%;
+  max-width: 600px;
+  height: 600px;
+
+  @media (max-width: 968px) {
+    height: 500px;
+  }
+
+  @media (max-width: 640px) {
+    height: 400px;
+  }
+}
+
+// Individual Visual Items (stacked, only one visible at a time)
+.c-faq__visual-item {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(32px, 4vw, 48px);
+  background: var(--surface-raised);
+  border: 3px solid rgba(255, 255, 255, 0.7);
+  border-radius: 32px;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateX(40px) scale(0.95);
+  transition:
+    opacity 0.5s cubic-bezier(0.23, 1, 0.32, 1),
+    transform 0.5s cubic-bezier(0.23, 1, 0.32, 1),
+    visibility 0s 0.5s;
+
+  // 3D claymorphism styling
+  box-shadow:
+    inset 0 3px 12px rgba(255, 255, 255, 0.6),
+    inset 0 -2px 8px rgba(0, 0, 0, 0.08),
+    0 12px 40px rgba(0, 0, 0, 0.12),
+    0 24px 64px rgba(0, 0, 0, 0.08);
+
+  // Glossy top highlight
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 40%;
+    background: linear-gradient(
+      to bottom,
+      rgba(255, 255, 255, 0.3) 0%,
+      transparent 100%
+    );
+    border-radius: 32px 32px 0 0;
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  // Active state (visible)
+  &.active {
+    opacity: 1;
+    visibility: visible;
+    transform: translateX(0) scale(1);
+    transition:
+      opacity 0.5s cubic-bezier(0.23, 1, 0.32, 1),
+      transform 0.5s cubic-bezier(0.23, 1, 0.32, 1),
+      visibility 0s 0s;
+  }
+
+  img {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    height: auto;
+    max-height: 70%;
+    object-fit: contain;
+    border-radius: 16px;
+    filter: drop-shadow(0 8px 24px rgba(0, 0, 0, 0.15));
+  }
+
+  // Default image styling
+  &--default {
+    background: linear-gradient(
+      135deg,
+      rgba(var(--color-primary-rgb), 0.08) 0%,
+      rgba(var(--color-accent-rgb), 0.05) 100%
+    );
+
+    img {
+      width: 100%;
+      height: 100%;
+      max-height: none;
+      object-fit: cover;
+      border-radius: 32px; // Match card border-radius
+      filter: none; // Remove drop shadow for default image
+    }
+  }
+}
+
+// Visual Caption (for default & cost images)
+.c-faq__visual-caption {
+  position: relative;
+  z-index: 3;
+  margin-top: clamp(20px, 3vw, 32px);
+  text-align: center;
+
+  h3 {
+    font-family: var(--font-display);
+    font-size: clamp(1.5rem, 3vw, 2.2rem);
+    font-weight: 800;
+    color: var(--text-primary);
+    margin-bottom: 8px;
+    letter-spacing: -0.02em;
+  }
+
+  p {
+    font-size: clamp(1rem, 1.8vw, 1.2rem);
+    color: var(--text-secondary);
+    font-weight: 500;
+    line-height: 1.5;
+  }
+}
+
+// Visual Badge (for ADA, specialized care)
+.c-faq__visual-badge {
+  position: absolute;
+  top: clamp(24px, 4vw, 40px);
+  right: clamp(24px, 4vw, 40px);
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 20px;
+  background: linear-gradient(
+    135deg,
+    rgba(var(--color-primary-rgb), 0.95) 0%,
+    rgba(var(--color-primary-rgb), 0.85) 100%
+  );
+  border: 2px solid rgba(255, 255, 255, 0.8);
+  border-radius: 50px;
+  box-shadow:
+    inset 0 2px 8px rgba(255, 255, 255, 0.4),
+    inset 0 -1px 4px rgba(0, 0, 0, 0.1),
+    0 4px 16px rgba(0, 0, 0, 0.15);
+
+  svg {
+    width: 20px;
+    height: 20px;
+    stroke: white;
+    stroke-width: 2.5;
+    fill: none;
+  }
+
+  span {
+    font-family: var(--font-display);
+    font-size: clamp(0.8rem, 1.4vw, 0.95rem);
+    font-weight: 700;
+    color: white;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+    letter-spacing: 0.02em;
+  }
+
+  // Heart variant (special needs)
+  &--heart {
+    background: linear-gradient(
+      135deg,
+      rgba(244, 67, 54, 0.95) 0%,
+      rgba(211, 47, 47, 0.85) 100%
+    );
+
+    svg {
+      fill: white;
+      stroke: none;
+    }
+  }
+}
+
+// =============================================================================
+// ANIMATIONS
+// =============================================================================
+
+@keyframes fadeInUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes dashFlow {
+  from {
+    stroke-dashoffset: 0;
+  }
+  to {
+    stroke-dashoffset: 100;
+  }
+}
+
+// Visual slide transition
+@keyframes visualSlideIn {
+  from {
+    opacity: 0;
+    transform: translateX(40px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+}
+
+// =============================================================================
+// RESPONSIVE
+// =============================================================================
+
+@media (max-width: 768px) {
+  .c-faq__trigger {
+    padding: 18px 20px;
+  }
+
+  .c-faq__icon {
+    width: 42px;
+    height: 42px;
+    min-width: 42px;
+
+    svg {
+      width: 20px;
+      height: 20px;
+    }
+  }
+
+  .c-faq__question {
+    font-size: 1.05rem;
+  }
+
+  .c-faq__answer-inner {
+    padding: 0 20px 24px;
+
+    p {
+      font-size: 0.95rem;
+    }
+  }
+}
+
+// =============================================================================
+// REDUCED MOTION
+// =============================================================================
+
+@media (prefers-reduced-motion: reduce) {
+  .c-faq__item,
+  .c-faq__visual-item {
+    animation: none !important;
+    transition-duration: 0.01s !important;
+  }
+
+  .c-faq__visual-item.active {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+}

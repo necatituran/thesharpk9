@@ -27,6 +27,7 @@
 @use 'components/forms' as *;
 @use 'components/utilities' as *;
 @use 'components/sticky-contact' as *;
+@use 'components/go-to-top' as *;
 
 /* page building blocks (BEM components) */
 @use 'components/hero' as *;
@@ -60,6 +61,7 @@
 @use 'components/bento-grid' as *;
 @use 'components/eyebrow-badge' as *;
 @use 'components/bg-paws' as *;
+@use 'components/service-icon-strip' as *;
 // @use 'components/why-it-works' as *; // REMOVED - unused
 
 // @use 'components/stepper-h' as *; // legacy horizontal stepper (superseded)
@@ -68,6 +70,7 @@
 @use 'components/legacy-aliases' as *;
 
 /* sections (dedicated page sections) */
+@use 'sections/feature-highlights' as *;
 @use 'sections/premium-value' as *;
 @use 'sections/masonry-gallery' as *;
 @use 'sections/process' as *;
@@ -80,6 +83,14 @@
 @use 'sections/why-choose-us' as *;
 @use 'sections/simple-process' as *;
 @use 'sections/why-care-works' as *;
+@use 'sections/faq' as *;
+@use 'sections/blog-preview' as *;
 
 /* pages (sayfa-özel ufak ayarlar) */
 @use 'pages/caretakers-page' as *;
+@use 'pages/our-services' as *;
+@use 'pages/trainers-page' as *;
+@use 'pages/about-us-page' as *;
+@use 'pages/blog-archive' as *;
+@use 'pages/blog-post' as *;
+@use 'pages/contact-page' as *;

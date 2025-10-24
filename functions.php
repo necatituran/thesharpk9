@@ -189,6 +189,19 @@ if (!function_exists('petcare_enqueue_assets')) {
             );
         }
 
+        // Enqueue FAQ accordion functionality
+        $faq_js_rel = '/assets/js/faq-accordion.js';
+        $faq_js_path = get_template_directory() . $faq_js_rel;
+        if (file_exists($faq_js_path)) {
+            wp_enqueue_script(
+                'petcare-faq-accordion',
+                get_template_directory_uri() . $faq_js_rel,
+                ['gsap'],
+                filemtime($faq_js_path),
+                true
+            );
+        }
+
         // Enqueue footer interactive JS
         $footer_js_rel = '/assets/js/footer-interactive.js';
         $footer_js_path = get_template_directory() . $footer_js_rel;
@@ -198,6 +211,67 @@ if (!function_exists('petcare_enqueue_assets')) {
                 get_template_directory_uri() . $footer_js_rel,
                 [],
                 filemtime($footer_js_path),
+                true
+            );
+        }
+
+        // Enqueue go-to-top button functionality
+        $go_to_top_js_rel = '/assets/js/go-to-top.js';
+        $go_to_top_js_path = get_template_directory() . $go_to_top_js_rel;
+        if (file_exists($go_to_top_js_path)) {
+            wp_enqueue_script(
+                'petcare-go-to-top',
+                get_template_directory_uri() . $go_to_top_js_rel,
+                [],
+                filemtime($go_to_top_js_path),
+                true
+            );
+        }
+
+        // Enqueue contact page FAQ accordion
+        $contact_faq_js_rel = '/assets/js/contact-faq.js';
+        $contact_faq_js_path = get_template_directory() . $contact_faq_js_rel;
+        if (file_exists($contact_faq_js_path)) {
+            wp_enqueue_script(
+                'petcare-contact-faq',
+                get_template_directory_uri() . $contact_faq_js_rel,
+                [],
+                filemtime($contact_faq_js_path),
+                true
+            );
+        }
+
+        // Enqueue Our Services page interactive features
+        $services_page_js_rel = '/assets/js/services-page.js';
+        $services_page_js_path = get_template_directory() . $services_page_js_rel;
+        if (file_exists($services_page_js_path)) {
+            wp_enqueue_script(
+                'petcare-services-page',
+                get_template_directory_uri() . $services_page_js_rel,
+                [],
+                filemtime($services_page_js_path),
+                true
+            );
+        }
+
+        // Enqueue GSAP library from CDN
+        wp_enqueue_script(
+            'gsap',
+            'https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js',
+            [],
+            '3.12.5',
+            true
+        );
+
+        // Enqueue CTA animations (depends on GSAP)
+        $cta_anim_js_rel = '/assets/js/cta-animations.js';
+        $cta_anim_js_path = get_template_directory() . $cta_anim_js_rel;
+        if (file_exists($cta_anim_js_path)) {
+            wp_enqueue_script(
+                'petcare-cta-animations',
+                get_template_directory_uri() . $cta_anim_js_rel,
+                ['gsap'],
+                filemtime($cta_anim_js_path),
                 true
             );
         }
