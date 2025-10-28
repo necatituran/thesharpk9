@@ -86,6 +86,14 @@
 @use 'sections/faq' as *;
 @use 'sections/blog-preview' as *;
 
+/* blog-specific components */
+@use 'components/reading-progress' as *;
+@use 'components/social-rail' as *;
+@use 'components/toc' as *;
+@use 'components/blog-cta-modal' as *;
+@use 'components/related-rail' as *;
+@use 'components/blog-mobile-dock' as *;
+
 /* pages (sayfa-özel ufak ayarlar) */
 @use 'pages/caretakers-page' as *;
 @use 'pages/our-services' as *;
@@ -94,3 +102,6 @@
 @use 'pages/blog-archive' as *;
 @use 'pages/blog-post' as *;
 @use 'pages/contact-page' as *;
+@use 'pages/service-areas-page' as *;
+@use 'pages/careers-page' as *;
+@use 'pages/privacy-page' as *;

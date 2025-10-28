@@ -1,6 +1,9 @@
 <?php
 // functions.php
 
+// Include blog helper functions
+require_once get_template_directory() . '/inc/blog-helpers.php';
+
 function petcare_get_latest_islands_bundle()
 {
     static $cached = null;
@@ -312,6 +315,88 @@ if (!function_exists('petcare_enqueue_assets')) {
                 array('petcare-main'), // ensure it loads after main.css
                 filemtime($patch_path)
             );
+        }
+
+        // Enqueue blog post scripts (only on single post pages)
+        // TEMPORARILY DISABLED FOR TESTING FLICKERING
+        if (false && is_singular('post')) {
+            // Seeded metrics (must load first)
+            $seeded_metrics_js_rel = '/assets/js/blog/seeded-metrics.js';
+            $seeded_metrics_js_path = get_template_directory() . $seeded_metrics_js_rel;
+            if (file_exists($seeded_metrics_js_path)) {
+                wp_enqueue_script(
+                    'petcare-seeded-metrics',
+                    get_template_directory_uri() . $seeded_metrics_js_rel,
+                    [],
+                    filemtime($seeded_metrics_js_path),
+                    true
+                );
+            }
+
+            // Sticky rails
+            $sticky_rails_js_rel = '/assets/js/blog/sticky-rails.js';
+            $sticky_rails_js_path = get_template_directory() . $sticky_rails_js_rel;
+            if (file_exists($sticky_rails_js_path)) {
+                wp_enqueue_script(
+                    'petcare-sticky-rails',
+                    get_template_directory_uri() . $sticky_rails_js_rel,
+                    [],
+                    filemtime($sticky_rails_js_path),
+                    true
+                );
+            }
+
+            // Share rail (depends on seeded-metrics)
+            $share_rail_js_rel = '/assets/js/blog/share-rail.js';
+            $share_rail_js_path = get_template_directory() . $share_rail_js_rel;
+            if (file_exists($share_rail_js_path)) {
+                wp_enqueue_script(
+                    'petcare-share-rail',
+                    get_template_directory_uri() . $share_rail_js_rel,
+                    ['petcare-seeded-metrics'],
+                    filemtime($share_rail_js_path),
+                    true
+                );
+            }
+
+            // Table of contents
+            $toc_js_rel = '/assets/js/blog/toc.js';
+            $toc_js_path = get_template_directory() . $toc_js_rel;
+            if (file_exists($toc_js_path)) {
+                wp_enqueue_script(
+                    'petcare-toc',
+                    get_template_directory_uri() . $toc_js_rel,
+                    [],
+                    filemtime($toc_js_path),
+                    true
+                );
+            }
+
+            // Reading progress
+            $reading_progress_js_rel = '/assets/js/blog/reading-progress.js';
+            $reading_progress_js_path = get_template_directory() . $reading_progress_js_rel;
+            if (file_exists($reading_progress_js_path)) {
+                wp_enqueue_script(
+                    'petcare-reading-progress',
+                    get_template_directory_uri() . $reading_progress_js_rel,
+                    [],
+                    filemtime($reading_progress_js_path),
+                    true
+                );
+            }
+
+            // Inline CTA modal
+            $inline_cta_js_rel = '/assets/js/blog/inline-cta.js';
+            $inline_cta_js_path = get_template_directory() . $inline_cta_js_rel;
+            if (file_exists($inline_cta_js_path)) {
+                wp_enqueue_script(
+                    'petcare-inline-cta',
+                    get_template_directory_uri() . $inline_cta_js_rel,
+                    [],
+                    filemtime($inline_cta_js_path),
+                    true
+                );
+            }
         }
     }
     add_action('wp_enqueue_scripts', 'petcare_enqueue_assets');

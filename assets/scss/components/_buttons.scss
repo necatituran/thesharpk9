@@ -30,6 +30,18 @@
     min-height: 44px; // WCAG touch target
     user-select: none;
 
+    // Mobile responsive
+    @media (max-width: 768px) {
+        font-size: 0.875rem;
+        padding: 0.625rem 1.25rem;
+        gap: 0.375rem;
+
+        svg {
+            width: 18px;
+            height: 18px;
+        }
+    }
+
     // Focus State
     &:focus-visible {
         outline: 3px solid var(--primary-light);
@@ -80,12 +92,10 @@
     box-shadow: var(--elevation-medium);
 
     &:hover:not(:disabled) {
-        transform: translateY(-2px);
         box-shadow: var(--elevation-high);
     }
 
     &:active:not(:disabled) {
-        transform: translateY(1px);
         box-shadow: var(--elevation-low);
     }
 }
@@ -99,12 +109,10 @@
     box-shadow: var(--elevation-medium);
 
     &:hover:not(:disabled) {
-        transform: translateY(-2px);
         box-shadow: var(--elevation-high);
     }
 
     &:active:not(:disabled) {
-        transform: translateY(1px);
         box-shadow: var(--elevation-low);
     }
 }
@@ -119,11 +127,6 @@
 
     &:hover:not(:disabled) {
         background: var(--primary-50);
-        transform: translateY(-2px);
-    }
-
-    &:active:not(:disabled) {
-        transform: translateY(0);
     }
 }
 
@@ -139,12 +142,7 @@
 
     &:hover:not(:disabled) {
         background: var(--primary-50);
-        transform: translateY(-2px);
         box-shadow: var(--elevation-medium);
-    }
-
-    &:active:not(:disabled) {
-        transform: translateY(0);
     }
 }
 
@@ -193,7 +191,6 @@
     box-shadow: var(--elevation-medium);
 
     &:hover:not(:disabled) {
-        transform: translateY(-2px);
         box-shadow: var(--elevation-high);
     }
 }
@@ -207,7 +204,6 @@
     box-shadow: var(--elevation-medium);
 
     &:hover:not(:disabled) {
-        transform: translateY(-2px);
         box-shadow: var(--elevation-high);
     }
 }
@@ -222,7 +218,6 @@
     box-shadow: var(--elevation-medium);
 
     &:hover:not(:disabled) {
-        transform: translateY(-2px);
         box-shadow: var(--elevation-high);
     }
 }
@@ -367,61 +362,23 @@
     justify-content: center;
     border: none;
     cursor: pointer;
-    transition: all var(--transition-base);
+    transition: box-shadow var(--transition-base);
 
     &:hover:not(:disabled) {
-        transform: translateY(-4px) scale(1.05);
         box-shadow: var(--elevation-modal);
-    }
-
-    &:active:not(:disabled) {
-        transform: translateY(-2px) scale(1);
     }
 }
 
 // =============================================================================
-// CTA BUTTON WITH ANIMATION
+// CTA BUTTON - Simplified without animations to prevent flickering
 // =============================================================================
 .btn--cta {
     background: var(--clay-gradient-primary);
     color: var(--text-inverse);
     box-shadow: var(--elevation-medium);
-    position: relative;
-    overflow: hidden;
 
-    &::before {
-        content: '';
-        position: absolute;
-        top: 50%;
-        left: 50%;
-        width: 0;
-        height: 0;
-        border-radius: 50%;
-        background: rgba(255, 255, 255, 0.3);
-        transform: translate(-50%, -50%);
-        transition: width 0.6s, height 0.6s;
-    }
-
-    &:hover::before {
-        width: 300px;
-        height: 300px;
-    }
-
-    // Pulse animation
-    &.btn--pulse {
-        animation: pulse-ring 2s ease-out infinite;
-    }
-}
-
-@keyframes pulse-ring {
-    0% {
-        box-shadow: 0 0 0 0 var(--primary-light);
-    }
-    70% {
-        box-shadow: 0 0 0 10px rgba(124, 152, 133, 0);
-    }
-    100% {
-        box-shadow: 0 0 0 0 rgba(124, 152, 133, 0);
+    &:hover:not(:disabled) {
+        box-shadow: var(--elevation-high);
     }
 }
 

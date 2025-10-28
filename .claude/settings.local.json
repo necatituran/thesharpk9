@@ -7,7 +7,18 @@
       "Bash(git commit:*)",
       "Bash(mkdir:*)",
       "Bash(git mv:*)",
-      "Bash(rmdir:*)"
+      "Bash(rmdir:*)",
+      "Bash(tree:*)",
+      "Bash(sass:*)",
+      "Bash(curl:*)",
+      "Read(//c/Users/nhtur/Local Sites/petcare/app/public/wp-content/**)",
+      "Bash(python -m json.tool:*)",
+      "Bash(npm run build:all:*)",
+      "Bash(wget:*)",
+      "Bash(node crawl-site.js:*)",
+      "Bash(if exist dist rmdir /s /q dist)",
+      "Bash(npx:*)",
+      "Read(//c/Users/nhtur/Downloads/FastWixNJS/fastwix-next/**)"
     ],
     "deny": [],
     "ask": []

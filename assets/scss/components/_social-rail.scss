@@ -1,0 +1,137 @@
+// =============================================================================
+// SOCIAL RAIL - Minimal left sidebar buttons (like CTA style)
+// =============================================================================
+
+.social-rail {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 0;
+  background: transparent;
+}
+
+// Stats Section - Simple and minimal
+.social-rail__stats {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.social-rail__stat {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 4px;
+  padding: 8px;
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  text-align: center;
+
+  .social-rail__icon {
+    width: 18px;
+    height: 18px;
+    opacity: 0.5;
+  }
+
+  .social-rail__count {
+    font-weight: 600;
+    font-size: 0.75rem;
+    color: var(--text-secondary);
+    line-height: 1;
+  }
+}
+
+// Actions Section
+.social-rail__actions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+// Minimal button style (like CTAs)
+.social-rail__btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  background: var(--surface-raised);
+  border: 1px solid rgba(124, 152, 133, 0.15);
+  border-radius: 50%;
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  position: relative;
+
+  &:hover {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: #fff;
+    box-shadow: 0 2px 8px rgba(124, 152, 133, 0.2);
+  }
+
+  .social-rail__icon {
+    width: 20px;
+    height: 20px;
+  }
+
+  .social-rail__count {
+    position: absolute;
+    top: -4px;
+    right: -4px;
+    min-width: 18px;
+    height: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 5px;
+    background: var(--secondary);
+    color: #fff;
+    font-size: 0.65rem;
+    font-weight: 700;
+    border-radius: 10px;
+    line-height: 1;
+  }
+
+  // Active states
+  &.is-active {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: #fff;
+
+    .social-rail__icon {
+      fill: currentColor;
+    }
+  }
+}
+
+// Tooltip for copy action
+.social-rail__tooltip {
+  position: fixed;
+  left: 80px;
+  padding: 6px 12px;
+  background: var(--text-primary);
+  color: #fff;
+  font-size: 0.7rem;
+  font-weight: 500;
+  border-radius: var(--radius-md);
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+  z-index: 100;
+
+  &.is-visible {
+    opacity: 1;
+  }
+}
+
+// Mobile: hide on small screens (shown in dock instead)
+@media (max-width: 1023px) {
+  .social-rail {
+    display: none;
+  }
+}

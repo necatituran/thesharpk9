@@ -1,0 +1,36 @@
+// =============================================================================
+// READING PROGRESS BAR
+// =============================================================================
+// Sticky progress bar at top of viewport showing article read progress
+
+.blog-post__progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: rgba(124, 152, 133, 0.1);
+  z-index: 9999;
+  pointer-events: none;
+
+  @media (prefers-reduced-motion: reduce) {
+    display: none;
+  }
+}
+
+.blog-post__progress-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(
+    90deg,
+    var(--primary) 0%,
+    var(--secondary) 50%,
+    var(--primary) 100%
+  );
+  transition: width 0.1s linear;
+  box-shadow: 0 0 8px rgba(124, 152, 133, 0.4);
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
+}

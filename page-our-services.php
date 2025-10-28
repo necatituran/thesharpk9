@@ -65,7 +65,7 @@ get_header(); ?>
                     PREMIUM PET CARE SERVICES
                 </span>
                 <h1 class="services-hero__title">
-                    Expert Care for <span class="gold-word">Every Pet,</span> Every Need
+                    <span class="green-word">Expert Care</span> for <span class="gold-word">Every Pet,</span> <span class="green-word">Every Need</span>
                 </h1>
                 <p class="services-hero__subtitle">
                     From service dog training to exotic pet care, we provide professional, science-based services

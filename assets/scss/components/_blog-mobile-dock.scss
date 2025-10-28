@@ -1,0 +1,196 @@
+// =============================================================================
+// MOBILE DOCK BAR - Bottom action bar for mobile devices
+// =============================================================================
+
+.blog-post__mobile-dock {
+  display: none;
+
+  @media (max-width: 1023px) {
+    display: flex;
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: var(--surface-base);
+    border-top: 1.5px solid rgba(124, 152, 133, 0.15);
+    padding: 12px 16px;
+    gap: 12px;
+    z-index: 1000;
+    box-shadow: 0 -4px 20px rgba(58, 53, 46, 0.08);
+    backdrop-filter: blur(12px);
+    background: rgba(255, 255, 255, 0.95);
+
+    @supports (padding-bottom: env(safe-area-inset-bottom)) {
+      padding-bottom: max(12px, env(safe-area-inset-bottom));
+    }
+  }
+}
+
+.mobile-dock__btn {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 10px 8px;
+  background: var(--surface-raised);
+  border: 1.5px solid rgba(124, 152, 133, 0.15);
+  border-radius: var(--radius-lg);
+  color: var(--text-secondary);
+  font-size: 0.75rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+
+  svg {
+    width: 24px;
+    height: 24px;
+    flex-shrink: 0;
+  }
+
+  span {
+    line-height: 1;
+  }
+
+  &:active {
+    transform: scale(0.95);
+    background: rgba(124, 152, 133, 0.08);
+  }
+
+  &.is-active {
+    background: linear-gradient(
+      135deg,
+      rgba(124, 152, 133, 0.12) 0%,
+      rgba(228, 168, 83, 0.08) 100%
+    );
+    border-color: var(--primary);
+    color: var(--primary);
+
+    svg {
+      fill: currentColor;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+
+    &:active {
+      transform: none;
+    }
+  }
+}
+
+// Share button (FAB style - larger)
+.mobile-dock__btn--share {
+  flex: 1.5;
+  background: linear-gradient(
+    135deg,
+    var(--primary) 0%,
+    var(--secondary) 100%
+  );
+  border: none;
+  color: #fff;
+  font-weight: 700;
+  box-shadow: 0 4px 12px rgba(124, 152, 133, 0.25);
+
+  svg {
+    width: 28px;
+    height: 28px;
+  }
+
+  &:active {
+    transform: scale(0.95);
+    box-shadow: 0 2px 8px rgba(124, 152, 133, 0.2);
+  }
+}
+
+// Like button counter
+.mobile-dock__count {
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+// Mobile related articles (accordion style)
+@media (max-width: 1023px) {
+  .blog-post__related-mobile {
+    margin: clamp(48px, 8vh, 64px) 0;
+    padding: 0 20px;
+  }
+
+  .related-rail-accordion {
+    border: 1.5px solid rgba(124, 152, 133, 0.15);
+    border-radius: var(--radius-xl);
+    overflow: hidden;
+    background: var(--surface-raised);
+  }
+
+  .related-rail-accordion__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px;
+    background: var(--surface-raised);
+    border: none;
+    width: 100%;
+    cursor: pointer;
+    user-select: none;
+
+    h3 {
+      font-family: var(--font-display);
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin: 0;
+    }
+
+    &::after {
+      content: '';
+      width: 12px;
+      height: 12px;
+      border-right: 2px solid var(--primary);
+      border-bottom: 2px solid var(--primary);
+      transform: rotate(45deg);
+      transition: transform 0.3s ease;
+      flex-shrink: 0;
+    }
+
+    &.is-open::after {
+      transform: rotate(-135deg);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      &::after {
+        transition: none;
+      }
+    }
+  }
+
+  .related-rail-accordion__content {
+    max-height: 0;
+    overflow: hidden;
+    opacity: 0;
+    transition:
+      max-height 0.4s ease,
+      opacity 0.3s ease,
+      padding 0.3s ease;
+    padding: 0 20px;
+    background: var(--surface-base);
+
+    @media (prefers-reduced-motion: reduce) {
+      transition: none;
+    }
+  }
+
+  .related-rail-accordion.is-open .related-rail-accordion__content {
+    max-height: 2000px;
+    opacity: 1;
+    padding: 20px;
+  }
+
+  .related-rail-accordion__list {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+}

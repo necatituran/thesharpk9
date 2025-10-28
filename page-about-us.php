@@ -393,13 +393,13 @@ get_header(); ?>
       <div class="team__grid">
         <article class="founder-card">
           <div class="founder-card__image">
-            <img src="<?php echo get_template_directory_uri(); ?>/assets/images/dog_training_3.jpg" alt="Sarah Johnson - Co-Founder">
+            <img src="<?php echo get_template_directory_uri(); ?>/assets/images/dog_training_3.jpg" alt="Rachael Martin - Co-Founder">
             <div class="founder-card__overlay">
               <p class="founder-card__quote">"Every pet deserves to feel loved and safe. That's our promise."</p>
             </div>
           </div>
           <div class="founder-card__info">
-            <h3 class="founder-card__name">Sarah Johnson</h3>
+            <h3 class="founder-card__name">Rachael Martin</h3>
             <span class="founder-card__role">Co-Founder & CEO</span>
             <p class="founder-card__bio">15+ years in animal care, certified trainer, and lifelong animal advocate.</p>
           </div>
@@ -407,13 +407,13 @@ get_header(); ?>
 
         <article class="founder-card">
           <div class="founder-card__image">
-            <img src="<?php echo get_template_directory_uri(); ?>/assets/images/dog_training_4.jpg" alt="Michael Chen - Co-Founder">
+            <img src="<?php echo get_template_directory_uri(); ?>/assets/images/dog_training_4.jpg" alt="Taylor Hendershot - Co-Founder">
             <div class="founder-card__overlay">
               <p class="founder-card__quote">"Building trust through transparency and excellence."</p>
             </div>
           </div>
           <div class="founder-card__info">
-            <h3 class="founder-card__name">Michael Chen</h3>
+            <h3 class="founder-card__name">Taylor Hendershot</h3>
             <span class="founder-card__role">Co-Founder & COO</span>
             <p class="founder-card__bio">Veterinary technician background, operations expert, and dog dad of 3.</p>
           </div>

@@ -61,7 +61,7 @@ get_header(); ?>
             </svg>
           </div>
           <h3 class="philosophy-card__title">Positive Reinforcement</h3>
-          <p class="philosophy-card__text">We reward good behavior to encourage repetition, creating happy, confident dogs who love to learn.</p>
+          <p class="philosophy-card__text">We <strong>reward good behavior</strong> to encourage repetition, creating <strong>happy, confident dogs</strong> who love to learn.</p>
         </div>
 
         <div class="philosophy-card" data-tilt>
@@ -71,7 +71,7 @@ get_header(); ?>
             </svg>
           </div>
           <h3 class="philosophy-card__title">Science-Backed Methods</h3>
-          <p class="philosophy-card__text">Our techniques are based on modern behavioral science and veterinary-approved training protocols.</p>
+          <p class="philosophy-card__text">Our techniques are based on <strong>modern behavioral science</strong> and <strong>veterinary-approved</strong> training protocols.</p>
         </div>
 
         <div class="philosophy-card" data-tilt>
@@ -81,7 +81,7 @@ get_header(); ?>
             </svg>
           </div>
           <h3 class="philosophy-card__title">Relationship-Focused</h3>
-          <p class="philosophy-card__text">We strengthen the bond between you and your dog, building trust and communication that lasts.</p>
+          <p class="philosophy-card__text">We strengthen the <strong>bond between you and your dog</strong>, building <strong>trust and communication</strong> that lasts.</p>
         </div>
 
         <div class="philosophy-card" data-tilt>
@@ -91,7 +91,7 @@ get_header(); ?>
             </svg>
           </div>
           <h3 class="philosophy-card__title">Customized Approach</h3>
-          <p class="philosophy-card__text">Every dog is unique. We tailor our training to your dog's personality, breed, and specific needs.</p>
+          <p class="philosophy-card__text"><strong>Every dog is unique.</strong> We tailor our training to your dog's <strong>personality, breed, and specific needs</strong>.</p>
         </div>
       </div>
     </div>
@@ -111,7 +111,7 @@ get_header(); ?>
         <article class="trainer-card">
           <div class="trainer-card__head">
             <div class="trainer-card__avatar">
-              <img src="<?php echo get_template_directory_uri(); ?>/assets/images/dog_training_3.jpg" alt="Rachael">
+              <img src="<?php echo get_template_directory_uri(); ?>/assets/images/rachael.jpg" alt="Rachael Lauren">
               <div class="trainer-card__avatar-badge">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
                   <path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z" stroke-width="2"/>
@@ -119,7 +119,7 @@ get_header(); ?>
               </div>
             </div>
             <div class="trainer-card__id">
-              <h3 class="trainer-card__name">Rachael</h3>
+              <h3 class="trainer-card__name">Rachael Lauren</h3>
               <span class="trainer-card__role">Lead Trainer</span>
             </div>
           </div>
@@ -137,7 +137,7 @@ get_header(); ?>
                 <span class="stars">★★★★★</span>
                 <span class="score">4.9</span>
               </div>
-              <div class="trainer-card__experience">10+ years • CPDT-KA</div>
+              <div class="trainer-card__experience">8+ years • CPDT-KA</div>
             </div>
             <a href="#contact" class="trainer-card__cta">Book with Rachael</a>
           </div>
@@ -147,7 +147,7 @@ get_header(); ?>
         <article class="trainer-card">
           <div class="trainer-card__head">
             <div class="trainer-card__avatar">
-              <img src="<?php echo get_template_directory_uri(); ?>/assets/images/dog_training_4.jpg" alt="Marcus">
+              <img src="<?php echo get_template_directory_uri(); ?>/assets/images/taylor.png" alt="Taylor Hendershot">
               <div class="trainer-card__avatar-badge">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
                   <path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z" stroke-width="2"/>
@@ -155,7 +155,7 @@ get_header(); ?>
               </div>
             </div>
             <div class="trainer-card__id">
-              <h3 class="trainer-card__name">Marcus</h3>
+              <h3 class="trainer-card__name">Taylor Hendershot</h3>
               <span class="trainer-card__role">Puppy Specialist</span>
             </div>
           </div>
@@ -173,9 +173,9 @@ get_header(); ?>
                 <span class="stars">★★★★★</span>
                 <span class="score">5.0</span>
               </div>
-              <div class="trainer-card__experience">8+ years • KPA-CTP</div>
+              <div class="trainer-card__experience">6 years • KPA-CTP</div>
             </div>
-            <a href="#contact" class="trainer-card__cta">Book with Marcus</a>
+            <a href="#contact" class="trainer-card__cta">Book with Taylor</a>
           </div>
         </article>
 
@@ -183,7 +183,7 @@ get_header(); ?>
         <article class="trainer-card">
           <div class="trainer-card__head">
             <div class="trainer-card__avatar">
-              <img src="<?php echo get_template_directory_uri(); ?>/assets/images/dog_training_1.jpg" alt="Jennifer">
+              <img src="<?php echo get_template_directory_uri(); ?>/assets/images/nara.jpg" alt="Nara Nemo">
               <div class="trainer-card__avatar-badge">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
                   <path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z" stroke-width="2"/>
@@ -191,7 +191,7 @@ get_header(); ?>
               </div>
             </div>
             <div class="trainer-card__id">
-              <h3 class="trainer-card__name">Jennifer</h3>
+              <h3 class="trainer-card__name">Nara Nemo</h3>
               <span class="trainer-card__role">Advanced Trainer</span>
             </div>
           </div>
@@ -209,9 +209,9 @@ get_header(); ?>
                 <span class="stars">★★★★★</span>
                 <span class="score">4.8</span>
               </div>
-              <div class="trainer-card__experience">12+ years • AKC CGC</div>
+              <div class="trainer-card__experience">10 years • AKC CGC</div>
             </div>
-            <a href="#contact" class="trainer-card__cta">Book with Jennifer</a>
+            <a href="#contact" class="trainer-card__cta">Book with Nara</a>
           </div>
         </article>
       </div>
@@ -303,107 +303,242 @@ get_header(); ?>
       <div class="success-stories__grid">
         <!-- Story 1 -->
         <article class="success-card">
-          <div class="success-card__badge">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
-              <path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z" stroke-width="2"/>
-            </svg>
-          </div>
-          <div class="success-card__dog-header">
-            <h3 class="success-card__dog-name">Luna</h3>
-            <span class="success-card__breed">German Shepherd</span>
-          </div>
-          <div class="success-card__problem-tag">Leash Reactivity</div>
-          <div class="success-card__journey">
-            <div class="journey-item journey-item--before">
-              <span class="journey-label">Before</span>
-              <p>Lunging at dogs, walks were stressful, avoiding parks entirely</p>
+          <!-- Before/After Photo Section -->
+          <div class="success-card__photos">
+            <div class="success-card__photo-side success-card__photo-side--before">
+              <img src="<?php echo get_template_directory_uri(); ?>/assets/images/dog_training_1.jpg" alt="Luna before training">
             </div>
-            <div class="journey-arrow">→</div>
-            <div class="journey-item journey-item--after">
-              <span class="journey-label">After</span>
-              <p>Calm walks, confident in busy areas, off-leash ready</p>
+            <div class="success-card__photo-side success-card__photo-side--after">
+              <img src="<?php echo get_template_directory_uri(); ?>/assets/images/dog_training_2.jpg" alt="Luna after training">
             </div>
           </div>
-          <blockquote class="success-card__quote">
-            "Sarah worked miracles. We went from dreading walks to enjoying them every single day!"
-          </blockquote>
-          <footer class="success-card__footer">
-            <div class="success-card__author">
-              <span class="author-name">Jennifer K.</span>
-              <span class="author-location">Denver, CO</span>
+
+          <div class="success-card__content">
+            <div class="success-card__badge">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                <path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z" stroke-width="2"/>
+              </svg>
             </div>
-            <div class="success-card__rating">★★★★★</div>
-          </footer>
+
+            <div class="success-card__dog-header">
+              <h3 class="success-card__dog-name">Luna</h3>
+              <span class="success-card__breed">German Shepherd</span>
+            </div>
+
+            <!-- Transformation Section -->
+            <div class="success-card__transformation">
+              <div class="transformation-box transformation-box--before">
+                <div class="transformation-label">
+                  <span class="transformation-icon">😟</span> Before
+                </div>
+                <p class="transformation-text">Lunging at dogs, walks were stressful, avoiding parks entirely</p>
+              </div>
+
+              <div class="transformation-arrow">→</div>
+
+              <div class="transformation-box transformation-box--after">
+                <div class="transformation-label">
+                  <span class="transformation-icon">😊</span> After
+                </div>
+                <p class="transformation-text">Calm walks, confident in busy areas, off-leash ready</p>
+              </div>
+            </div>
+
+            <!-- Testimonial -->
+            <div class="success-card__quote-box">
+              <p class="success-card__quote">
+                Rachael <strong>worked miracles</strong>. We went from <strong>dreading walks</strong> to enjoying them every single day!
+              </p>
+            </div>
+
+            <footer class="success-card__footer">
+              <div class="success-card__author">
+                <span class="author-name">Jennifer K.</span>
+                <span class="author-location">Denver, CO</span>
+              </div>
+              <div class="success-card__rating">★★★★★</div>
+            </footer>
+          </div>
         </article>
 
         <!-- Story 2 -->
         <article class="success-card">
-          <div class="success-card__badge">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
-              <path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z" stroke-width="2"/>
-            </svg>
-          </div>
-          <div class="success-card__dog-header">
-            <h3 class="success-card__dog-name">Max</h3>
-            <span class="success-card__breed">Rescue Mix</span>
-          </div>
-          <div class="success-card__problem-tag">Fear Aggression</div>
-          <div class="success-card__journey">
-            <div class="journey-item journey-item--before">
-              <span class="journey-label">Before</span>
-              <p>Fear-based aggression, separation anxiety, house soiling</p>
+          <!-- Before/After Photo Section -->
+          <div class="success-card__photos">
+            <div class="success-card__photo-side success-card__photo-side--before">
+              <img src="<?php echo get_template_directory_uri(); ?>/assets/images/dog_training_3.jpg" alt="Max before training">
             </div>
-            <div class="journey-arrow">→</div>
-            <div class="journey-item journey-item--after">
-              <span class="journey-label">After</span>
-              <p>Confident, friendly, stays home alone 6+ hours happily</p>
+            <div class="success-card__photo-side success-card__photo-side--after">
+              <img src="<?php echo get_template_directory_uri(); ?>/assets/images/dog_training_4.jpg" alt="Max after training">
             </div>
           </div>
-          <blockquote class="success-card__quote">
-            "Marcus gave us hope when we were ready to give up. Max is the dog we always knew he could be."
-          </blockquote>
-          <footer class="success-card__footer">
-            <div class="success-card__author">
-              <span class="author-name">Robert & Lisa M.</span>
-              <span class="author-location">Aurora, CO</span>
+
+          <div class="success-card__content">
+            <div class="success-card__badge">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                <path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z" stroke-width="2"/>
+              </svg>
             </div>
-            <div class="success-card__rating">★★★★★</div>
-          </footer>
+
+            <div class="success-card__dog-header">
+              <h3 class="success-card__dog-name">Max</h3>
+              <span class="success-card__breed">Rescue Mix</span>
+            </div>
+
+            <!-- Transformation Section -->
+            <div class="success-card__transformation">
+              <div class="transformation-box transformation-box--before">
+                <div class="transformation-label">
+                  <span class="transformation-icon">😟</span> Before
+                </div>
+                <p class="transformation-text">Fear-based aggression, separation anxiety, house soiling</p>
+              </div>
+
+              <div class="transformation-arrow">→</div>
+
+              <div class="transformation-box transformation-box--after">
+                <div class="transformation-label">
+                  <span class="transformation-icon">😊</span> After
+                </div>
+                <p class="transformation-text">Confident, friendly, stays home alone 6+ hours happily</p>
+              </div>
+            </div>
+
+            <!-- Testimonial -->
+            <div class="success-card__quote-box">
+              <p class="success-card__quote">
+                Taylor gave us <strong>hope</strong> when we were ready to give up. Max is the dog we <strong>always knew he could be</strong>.
+              </p>
+            </div>
+
+            <footer class="success-card__footer">
+              <div class="success-card__author">
+                <span class="author-name">Robert & Lisa M.</span>
+                <span class="author-location">Aurora, CO</span>
+              </div>
+              <div class="success-card__rating">★★★★★</div>
+            </footer>
+          </div>
         </article>
 
         <!-- Story 3 -->
         <article class="success-card">
-          <div class="success-card__badge">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
-              <path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z" stroke-width="2"/>
-            </svg>
-          </div>
-          <div class="success-card__dog-header">
-            <h3 class="success-card__dog-name">Bella</h3>
-            <span class="success-card__breed">Labrador Puppy</span>
-          </div>
-          <div class="success-card__problem-tag">Puppy Chaos</div>
-          <div class="success-card__journey">
-            <div class="journey-item journey-item--before">
-              <span class="journey-label">Before</span>
-              <p>Jumping, mouthing, ignoring commands, house accidents</p>
+          <!-- Before/After Photo Section -->
+          <div class="success-card__photos">
+            <div class="success-card__photo-side success-card__photo-side--before">
+              <img src="<?php echo get_template_directory_uri(); ?>/assets/images/dog_training_2.jpg" alt="Bella before training">
             </div>
-            <div class="journey-arrow">→</div>
-            <div class="journey-item journey-item--after">
-              <span class="journey-label">After</span>
-              <p>Perfect manners, polite greetings, fully house trained</p>
+            <div class="success-card__photo-side success-card__photo-side--after">
+              <img src="<?php echo get_template_directory_uri(); ?>/assets/images/dog_training_1.jpg" alt="Bella after training">
             </div>
           </div>
-          <blockquote class="success-card__quote">
-            "The puppy program was life-changing. Bella learned fast and we learned how to guide her. Best decision!"
-          </blockquote>
-          <footer class="success-card__footer">
-            <div class="success-card__author">
-              <span class="author-name">David S.</span>
-              <span class="author-location">Lakewood, CO</span>
+
+          <div class="success-card__content">
+            <div class="success-card__badge">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                <path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z" stroke-width="2"/>
+              </svg>
             </div>
-            <div class="success-card__rating">★★★★★</div>
-          </footer>
+
+            <div class="success-card__dog-header">
+              <h3 class="success-card__dog-name">Bella</h3>
+              <span class="success-card__breed">Labrador Puppy</span>
+            </div>
+
+            <!-- Transformation Section -->
+            <div class="success-card__transformation">
+              <div class="transformation-box transformation-box--before">
+                <div class="transformation-label">
+                  <span class="transformation-icon">😟</span> Before
+                </div>
+                <p class="transformation-text">Jumping, mouthing, ignoring commands, house accidents</p>
+              </div>
+
+              <div class="transformation-arrow">→</div>
+
+              <div class="transformation-box transformation-box--after">
+                <div class="transformation-label">
+                  <span class="transformation-icon">😊</span> After
+                </div>
+                <p class="transformation-text">Perfect manners, polite greetings, fully house trained</p>
+              </div>
+            </div>
+
+            <!-- Testimonial -->
+            <div class="success-card__quote-box">
+              <p class="success-card__quote">
+                The <strong>puppy program</strong> was life-changing. Bella learned fast and we learned how to <strong>guide her</strong>. Best decision!
+              </p>
+            </div>
+
+            <footer class="success-card__footer">
+              <div class="success-card__author">
+                <span class="author-name">David S.</span>
+                <span class="author-location">Lakewood, CO</span>
+              </div>
+              <div class="success-card__rating">★★★★★</div>
+            </footer>
+          </div>
+        </article>
+
+        <!-- Story 4 -->
+        <article class="success-card">
+          <!-- Before/After Photo Section -->
+          <div class="success-card__photos">
+            <div class="success-card__photo-side success-card__photo-side--before">
+              <img src="<?php echo get_template_directory_uri(); ?>/assets/images/dog_training_3.jpg" alt="Rocky before training">
+            </div>
+            <div class="success-card__photo-side success-card__photo-side--after">
+              <img src="<?php echo get_template_directory_uri(); ?>/assets/images/dog_training_4.jpg" alt="Rocky after training">
+            </div>
+          </div>
+
+          <div class="success-card__content">
+            <div class="success-card__badge">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                <path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z" stroke-width="2"/>
+              </svg>
+            </div>
+
+            <div class="success-card__dog-header">
+              <h3 class="success-card__dog-name">Rocky</h3>
+              <span class="success-card__breed">Pit Bull Mix</span>
+            </div>
+
+            <!-- Transformation Section -->
+            <div class="success-card__transformation">
+              <div class="transformation-box transformation-box--before">
+                <div class="transformation-label">
+                  <span class="transformation-icon">😟</span> Before
+                </div>
+                <p class="transformation-text">Dog reactivity, leash pulling, fearful of strangers</p>
+              </div>
+
+              <div class="transformation-arrow">→</div>
+
+              <div class="transformation-box transformation-box--after">
+                <div class="transformation-label">
+                  <span class="transformation-icon">😊</span> After
+                </div>
+                <p class="transformation-text">Walks calmly past dogs, loose leash, welcomes visitors</p>
+              </div>
+            </div>
+
+            <!-- Testimonial -->
+            <div class="success-card__quote-box">
+              <p class="success-card__quote">
+                Nara's <strong>patience and expertise</strong> transformed Rocky. He went from scary to <strong>therapy dog certified</strong>!
+              </p>
+            </div>
+
+            <footer class="success-card__footer">
+              <div class="success-card__author">
+                <span class="author-name">Michael P.</span>
+                <span class="author-location">Denver, CO</span>
+              </div>
+              <div class="success-card__rating">★★★★★</div>
+            </footer>
+          </div>
         </article>
       </div>
     </div>

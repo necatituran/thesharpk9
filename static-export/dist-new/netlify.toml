@@ -1,0 +1,27 @@
+# Netlify Configuration
+[build]
+  publish = "."
+
+# Redirect rules
+[[redirects]]
+  from = "/homepage"
+  to = "/"
+  status = 200
+
+[[redirects]]
+  from = "/homepage/"
+  to = "/"
+  status = 200
+
+# Handle trailing slashes
+[[redirects]]
+  from = "/*"
+  to = "/:splat/index.html"
+  status = 200
+  conditions = {path = ["**/*.html", "**/*.css", "**/*.js", "**/*.jpg", "**/*.png", "**/*.svg", "**/*.gif", "**/*.ico", "**/*.mp4", "**/*.webm"]}
+
+# 404 page - redirect to home if page not found
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 404

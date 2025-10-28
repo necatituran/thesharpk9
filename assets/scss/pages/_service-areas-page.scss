@@ -1,0 +1,443 @@
+// =============================================================================
+// SERVICE AREAS PAGE - Enhanced with Animations and Glassmorphism
+// =============================================================================
+
+.service-areas-page {
+  position: relative;
+  padding: clamp(80px, 12vh, 100px) 0 clamp(100px, 14vh, 140px);
+  overflow: hidden;
+}
+
+// =============================================================================
+// ANIMATED BACKGROUND ELEMENTS
+// =============================================================================
+
+.service-areas-bg-elements {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.service-areas-bg-gradient {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    135deg,
+    rgba(124, 152, 133, 0.03) 0%,
+    rgba(228, 168, 83, 0.04) 25%,
+    rgba(124, 152, 133, 0.02) 50%,
+    rgba(228, 168, 83, 0.03) 75%,
+    rgba(124, 152, 133, 0.03) 100%
+  );
+  background-size: 400% 400%;
+  animation: gradientShift 15s ease infinite;
+}
+
+.service-areas-bg-paws {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+
+  .paw-icon {
+    position: absolute;
+    font-size: clamp(60px, 8vw, 100px);
+    opacity: 0.03;
+    animation: floatPaw 20s ease-in-out infinite;
+
+    &:nth-child(1) {
+      top: 10%;
+      left: 5%;
+      animation-delay: 0s;
+    }
+
+    &:nth-child(2) {
+      top: 25%;
+      right: 10%;
+      animation-delay: 5s;
+    }
+
+    &:nth-child(3) {
+      bottom: 25%;
+      left: 10%;
+      animation-delay: 10s;
+    }
+
+    &:nth-child(4) {
+      bottom: 15%;
+      right: 15%;
+      animation-delay: 15s;
+    }
+  }
+}
+
+@keyframes gradientShift {
+  0%,
+  100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+@keyframes floatPaw {
+  0%,
+  100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  25% {
+    transform: translateY(-20px) rotate(5deg);
+  }
+  50% {
+    transform: translateY(-10px) rotate(-5deg);
+  }
+  75% {
+    transform: translateY(-15px) rotate(3deg);
+  }
+}
+
+// =============================================================================
+// HERO SECTION
+// =============================================================================
+
+.service-areas-page__hero {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  max-width: 800px;
+  margin: 0 auto clamp(60px, 10vh, 80px);
+  padding: 0 20px;
+}
+
+.service-areas-page__eyebrow {
+  display: inline-block;
+  font-size: clamp(13px, 1.5vw, 15px);
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--primary-green);
+  margin-bottom: clamp(16px, 2.5vh, 20px);
+  position: relative;
+  padding: 0 20px;
+
+  &::before,
+  &::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    width: 12px;
+    height: 2px;
+    background: var(--accent-gold);
+  }
+
+  &::before {
+    left: 0;
+  }
+
+  &::after {
+    right: 0;
+  }
+}
+
+.service-areas-page__title {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(8px, 1.5vh, 12px);
+  margin-bottom: clamp(20px, 3vh, 28px);
+}
+
+.service-areas-page__title-main {
+  font-size: clamp(42px, 7vw, 68px);
+  font-weight: 800;
+  line-height: 1.1;
+  color: var(--text-dark);
+  letter-spacing: -0.02em;
+}
+
+.service-areas-page__title-sub {
+  font-size: clamp(20px, 3vw, 28px);
+  font-weight: 400;
+  color: var(--primary-green);
+  line-height: 1.3;
+}
+
+.service-areas-page__subtitle {
+  font-size: clamp(16px, 2vw, 18px);
+  line-height: 1.7;
+  color: var(--text-muted);
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+// =============================================================================
+// SERVICE AREAS GRID
+// =============================================================================
+
+.service-areas-grid {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: clamp(24px, 3vw, 32px);
+  margin-bottom: clamp(60px, 10vh, 80px);
+
+  @media (min-width: 768px) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  @media (min-width: 1024px) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+// =============================================================================
+// SERVICE AREA CARD
+// =============================================================================
+
+.service-area-card {
+  background: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(124, 152, 133, 0.1);
+  border-radius: 16px;
+  padding: clamp(28px, 4vw, 36px);
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+
+  &::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(
+      90deg,
+      var(--primary-green) 0%,
+      var(--accent-gold) 100%
+    );
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.4s ease;
+  }
+
+  &:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.08);
+    border-color: rgba(124, 152, 133, 0.2);
+
+    &::before {
+      transform: scaleX(1);
+    }
+
+    .service-area-card__icon {
+      background: linear-gradient(
+        135deg,
+        var(--primary-green) 0%,
+        var(--accent-gold) 100%
+      );
+      transform: rotate(5deg) scale(1.05);
+
+      svg {
+        color: white;
+      }
+    }
+  }
+}
+
+.service-area-card__header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: clamp(20px, 3vh, 28px);
+  padding-bottom: clamp(16px, 2.5vh, 20px);
+  border-bottom: 1px solid rgba(124, 152, 133, 0.1);
+}
+
+.service-area-card__icon {
+  width: 56px;
+  height: 56px;
+  border-radius: 12px;
+  background: rgba(124, 152, 133, 0.1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: all 0.3s ease;
+
+  svg {
+    width: 28px;
+    height: 28px;
+    color: var(--primary-green);
+    transition: color 0.3s ease;
+  }
+}
+
+.service-area-card__state {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.service-area-card__title {
+  font-size: clamp(22px, 2.5vw, 26px);
+  font-weight: 700;
+  color: var(--text-dark);
+  line-height: 1.2;
+  margin: 0;
+}
+
+.service-area-card__abbr {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--accent-gold);
+  background: rgba(228, 168, 83, 0.1);
+  padding: 4px 12px;
+  border-radius: 6px;
+  letter-spacing: 0.05em;
+}
+
+.service-area-card__cities {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: clamp(10px, 1.5vw, 14px);
+
+  li {
+    font-size: clamp(14px, 1.6vw, 16px);
+    color: var(--text-body);
+    padding: 8px 12px;
+    background: rgba(124, 152, 133, 0.04);
+    border-radius: 8px;
+    transition: all 0.2s ease;
+    position: relative;
+    padding-left: 28px;
+
+    &::before {
+      content: "📍";
+      position: absolute;
+      left: 8px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 12px;
+      opacity: 0.5;
+    }
+
+    &:hover {
+      background: rgba(124, 152, 133, 0.1);
+      transform: translateX(2px);
+      color: var(--primary-green);
+
+      &::before {
+        opacity: 1;
+      }
+    }
+  }
+}
+
+// =============================================================================
+// CTA SECTION
+// =============================================================================
+
+.service-areas-cta {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  background: linear-gradient(
+    135deg,
+    rgba(124, 152, 133, 0.08) 0%,
+    rgba(228, 168, 83, 0.08) 100%
+  );
+  border-radius: 20px;
+  padding: clamp(40px, 6vh, 60px) clamp(24px, 4vw, 40px);
+  border: 1px solid rgba(124, 152, 133, 0.15);
+  backdrop-filter: blur(10px);
+}
+
+.service-areas-cta__content {
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.service-areas-cta__title {
+  font-size: clamp(26px, 3.5vw, 34px);
+  font-weight: 700;
+  color: var(--text-dark);
+  margin-bottom: clamp(14px, 2vh, 18px);
+  line-height: 1.3;
+}
+
+.service-areas-cta__text {
+  font-size: clamp(16px, 1.8vw, 18px);
+  line-height: 1.7;
+  color: var(--text-muted);
+  margin-bottom: clamp(24px, 3.5vh, 32px);
+}
+
+// =============================================================================
+// RESPONSIVE ADJUSTMENTS
+// =============================================================================
+
+@media (max-width: 768px) {
+  .service-areas-page {
+    padding: 60px 0 80px;
+  }
+
+  .service-areas-page__hero {
+    margin-bottom: 50px;
+  }
+
+  .service-areas-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+    margin-bottom: 50px;
+  }
+
+  .service-area-card__cities {
+    grid-template-columns: 1fr;
+  }
+
+  .service-areas-cta {
+    padding: 32px 20px;
+  }
+}
+
+@media (max-width: 480px) {
+  .service-area-card {
+    padding: 24px;
+  }
+
+  .service-area-card__header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .service-area-card__state {
+    width: 100%;
+  }
+
+  .service-area-card__icon {
+    width: 48px;
+    height: 48px;
+
+    svg {
+      width: 24px;
+      height: 24px;
+    }
+  }
+}
