@@ -295,22 +295,18 @@ get_header(); ?>
   <section class="success-stories">
     <div class="container">
       <div class="section-header section-header--center">
-        <span class="section-eyebrow">Real Results</span>
-        <h2 class="section-title">Transformation Stories</h2>
-        <p class="section-subtitle">Real dogs, real progress, real impact</p>
+        <span class="section-eyebrow">Client Success Stories</span>
+        <h2 class="section-title">Happy Clients & Their Pets</h2>
+        <p class="section-subtitle">Real families, real testimonials, real impact</p>
       </div>
 
       <div class="success-stories__grid">
         <!-- Story 1 -->
         <article class="success-card">
-          <!-- Before/After Photo Section -->
-          <div class="success-card__photos">
-            <div class="success-card__photo-side success-card__photo-side--before">
-              <img src="<?php echo get_template_directory_uri(); ?>/assets/images/dog_training_1.jpg" alt="Luna before training">
-            </div>
-            <div class="success-card__photo-side success-card__photo-side--after">
-              <img src="<?php echo get_template_directory_uri(); ?>/assets/images/dog_training_2.jpg" alt="Luna after training">
-            </div>
+          <!-- Single Photo -->
+          <div class="success-card__photo">
+            <!-- TODO: Replace with client/service photo -->
+            <img src="<?php echo get_template_directory_uri(); ?>/assets/images/dog_training_2.jpg" alt="Luna and family">
           </div>
 
           <div class="success-card__content">
@@ -325,29 +321,10 @@ get_header(); ?>
               <span class="success-card__breed">German Shepherd</span>
             </div>
 
-            <!-- Transformation Section -->
-            <div class="success-card__transformation">
-              <div class="transformation-box transformation-box--before">
-                <div class="transformation-label">
-                  <span class="transformation-icon">😟</span> Before
-                </div>
-                <p class="transformation-text">Lunging at dogs, walks were stressful, avoiding parks entirely</p>
-              </div>
-
-              <div class="transformation-arrow">→</div>
-
-              <div class="transformation-box transformation-box--after">
-                <div class="transformation-label">
-                  <span class="transformation-icon">😊</span> After
-                </div>
-                <p class="transformation-text">Calm walks, confident in busy areas, off-leash ready</p>
-              </div>
-            </div>
-
             <!-- Testimonial -->
             <div class="success-card__quote-box">
               <p class="success-card__quote">
-                Rachael <strong>worked miracles</strong>. We went from <strong>dreading walks</strong> to enjoying them every single day!
+                Rachael's training program helped Luna and our family enjoy <strong>stress-free walks</strong> every single day. We're so grateful for the professional guidance and support!
               </p>
             </div>
 
@@ -363,14 +340,10 @@ get_header(); ?>
 
         <!-- Story 2 -->
         <article class="success-card">
-          <!-- Before/After Photo Section -->
-          <div class="success-card__photos">
-            <div class="success-card__photo-side success-card__photo-side--before">
-              <img src="<?php echo get_template_directory_uri(); ?>/assets/images/dog_training_3.jpg" alt="Max before training">
-            </div>
-            <div class="success-card__photo-side success-card__photo-side--after">
-              <img src="<?php echo get_template_directory_uri(); ?>/assets/images/dog_training_4.jpg" alt="Max after training">
-            </div>
+          <!-- Single Photo -->
+          <div class="success-card__photo">
+            <!-- TODO: Replace with client/service photo -->
+            <img src="<?php echo get_template_directory_uri(); ?>/assets/images/dog_training_4.jpg" alt="Max and family">
           </div>
 
           <div class="success-card__content">
@@ -385,29 +358,10 @@ get_header(); ?>
               <span class="success-card__breed">Rescue Mix</span>
             </div>
 
-            <!-- Transformation Section -->
-            <div class="success-card__transformation">
-              <div class="transformation-box transformation-box--before">
-                <div class="transformation-label">
-                  <span class="transformation-icon">😟</span> Before
-                </div>
-                <p class="transformation-text">Fear-based aggression, separation anxiety, house soiling</p>
-              </div>
-
-              <div class="transformation-arrow">→</div>
-
-              <div class="transformation-box transformation-box--after">
-                <div class="transformation-label">
-                  <span class="transformation-icon">😊</span> After
-                </div>
-                <p class="transformation-text">Confident, friendly, stays home alone 6+ hours happily</p>
-              </div>
-            </div>
-
             <!-- Testimonial -->
             <div class="success-card__quote-box">
               <p class="success-card__quote">
-                Taylor gave us <strong>hope</strong> when we were ready to give up. Max is the dog we <strong>always knew he could be</strong>.
+                Taylor gave us <strong>hope</strong> and the tools we needed to help Max thrive. We're so grateful for the compassionate, professional training that made such a difference for our family.
               </p>
             </div>
 
@@ -423,14 +377,10 @@ get_header(); ?>
 
         <!-- Story 3 -->
         <article class="success-card">
-          <!-- Before/After Photo Section -->
-          <div class="success-card__photos">
-            <div class="success-card__photo-side success-card__photo-side--before">
-              <img src="<?php echo get_template_directory_uri(); ?>/assets/images/dog_training_2.jpg" alt="Bella before training">
-            </div>
-            <div class="success-card__photo-side success-card__photo-side--after">
-              <img src="<?php echo get_template_directory_uri(); ?>/assets/images/dog_training_1.jpg" alt="Bella after training">
-            </div>
+          <!-- Single Photo -->
+          <div class="success-card__photo">
+            <!-- TODO: Replace with client/service photo -->
+            <img src="<?php echo get_template_directory_uri(); ?>/assets/images/dog_training_1.jpg" alt="Bella and family">
           </div>
 
           <div class="success-card__content">
@@ -445,29 +395,10 @@ get_header(); ?>
               <span class="success-card__breed">Labrador Puppy</span>
             </div>
 
-            <!-- Transformation Section -->
-            <div class="success-card__transformation">
-              <div class="transformation-box transformation-box--before">
-                <div class="transformation-label">
-                  <span class="transformation-icon">😟</span> Before
-                </div>
-                <p class="transformation-text">Jumping, mouthing, ignoring commands, house accidents</p>
-              </div>
-
-              <div class="transformation-arrow">→</div>
-
-              <div class="transformation-box transformation-box--after">
-                <div class="transformation-label">
-                  <span class="transformation-icon">😊</span> After
-                </div>
-                <p class="transformation-text">Perfect manners, polite greetings, fully house trained</p>
-              </div>
-            </div>
-
             <!-- Testimonial -->
             <div class="success-card__quote-box">
               <p class="success-card__quote">
-                The <strong>puppy program</strong> was life-changing. Bella learned fast and we learned how to <strong>guide her</strong>. Best decision!
+                The <strong>puppy program</strong> was life-changing for our family. We learned how to <strong>guide Bella</strong> with positive, effective techniques. Best decision we made!
               </p>
             </div>
 
@@ -483,14 +414,10 @@ get_header(); ?>
 
         <!-- Story 4 -->
         <article class="success-card">
-          <!-- Before/After Photo Section -->
-          <div class="success-card__photos">
-            <div class="success-card__photo-side success-card__photo-side--before">
-              <img src="<?php echo get_template_directory_uri(); ?>/assets/images/dog_training_3.jpg" alt="Rocky before training">
-            </div>
-            <div class="success-card__photo-side success-card__photo-side--after">
-              <img src="<?php echo get_template_directory_uri(); ?>/assets/images/dog_training_4.jpg" alt="Rocky after training">
-            </div>
+          <!-- Single Photo -->
+          <div class="success-card__photo">
+            <!-- TODO: Replace with client/service photo -->
+            <img src="<?php echo get_template_directory_uri(); ?>/assets/images/dog_training_4.jpg" alt="Rocky and family">
           </div>
 
           <div class="success-card__content">
@@ -505,29 +432,10 @@ get_header(); ?>
               <span class="success-card__breed">Pit Bull Mix</span>
             </div>
 
-            <!-- Transformation Section -->
-            <div class="success-card__transformation">
-              <div class="transformation-box transformation-box--before">
-                <div class="transformation-label">
-                  <span class="transformation-icon">😟</span> Before
-                </div>
-                <p class="transformation-text">Dog reactivity, leash pulling, fearful of strangers</p>
-              </div>
-
-              <div class="transformation-arrow">→</div>
-
-              <div class="transformation-box transformation-box--after">
-                <div class="transformation-label">
-                  <span class="transformation-icon">😊</span> After
-                </div>
-                <p class="transformation-text">Walks calmly past dogs, loose leash, welcomes visitors</p>
-              </div>
-            </div>
-
             <!-- Testimonial -->
             <div class="success-card__quote-box">
               <p class="success-card__quote">
-                Nara's <strong>patience and expertise</strong> transformed Rocky. He went from scary to <strong>therapy dog certified</strong>!
+                Nara's <strong>patience and expertise</strong> helped Rocky achieve his <strong>therapy dog certification</strong>. We're so proud of how far he's come with professional training!
               </p>
             </div>
 

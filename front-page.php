@@ -225,7 +225,7 @@
         </div>
     </section>
 
-    <!-- MASONRY GALLERY - Emotional Impact, Real Results -->
+    <!-- MASONRY GALLERY - Services in Action -->
     <section class="masonry-gallery section" id="results-gallery" aria-label="Happy Pets Gallery">
         <!-- Top Wavy Divider -->
         <div class="masonry-gallery__wave masonry-gallery__wave--top" aria-hidden="true">
@@ -244,9 +244,9 @@
 
             <!-- Header -->
             <div class="masonry-gallery__header">
-                <h2 class="masonry-gallery__title">Real Results. Happy Pets.</h2>
+                <h2 class="masonry-gallery__title">Our Services in Action</h2>
                 <p class="masonry-gallery__subtitle">
-                    See the transformations our care delivers.
+                    Professional pet care services across Northern MD, Central MD, and the DMV
                 </p>
             </div>
 
@@ -274,7 +274,7 @@
                 </article>
 
                 <!-- Training/Care Session - Tall with better positioning -->
-                <article class="gallery-item gallery-item--tall gallery-item--before-after">
+                <article class="gallery-item gallery-item--tall">
                     <div class="gallery-item__image-wrapper">
                         <img src="<?php echo get_template_directory_uri(); ?>/assets/images/gallery/03.jpg"
                             alt="farm animals" class="gallery-item__image" loading="lazy">
@@ -314,7 +314,7 @@
                 </article>
 
                 <!-- Training/Grooming - Square for better fit -->
-                <article class="gallery-item gallery-item--square gallery-item--before-after">
+                <article class="gallery-item gallery-item--square">
                     <div class="gallery-item__image-wrapper">
                         <img src="<?php echo get_template_directory_uri(); ?>/assets/images/gallery/07.jpg"
                             alt="Professional grooming and training" class="gallery-item__image" loading="lazy">
@@ -364,7 +364,7 @@
                 </article>
 
                 <!-- Training/Professional -->
-                <article class="gallery-item gallery-item--before-after">
+                <article class="gallery-item">
                     <div class="gallery-item__image-wrapper">
                         <img src="<?php echo get_template_directory_uri(); ?>/assets/images/gallery/12.jpg"
                             alt="Professional pet training" class="gallery-item__image" loading="lazy">
@@ -378,7 +378,7 @@
             <!-- CTA Button -->
             <div class="masonry-gallery__cta">
                 <a href="<?php echo esc_url(home_url('/gallery')); ?>" class="masonry-gallery__cta-btn">
-                    See More Success Stories
+                    See More Happy Pets
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
                         <path d="M5 12h14M12 5l7 7-7 7" stroke-width="2" stroke-linecap="round"
                             stroke-linejoin="round" />
@@ -410,15 +410,10 @@
 
                 <!-- Service 1: Pet Care -->
                 <article class="service-card">
-                    <div class="service-card__images">
-                        <div class="service-card__image-wrapper" data-label="Before">
-                            <img src="<?php echo get_template_directory_uri(); ?>/assets/services/service-sitting-before.png"
-                                alt="Before pet care">
-                        </div>
-                        <div class="service-card__image-wrapper" data-label="After">
-                            <img src="<?php echo get_template_directory_uri(); ?>/assets/services/service-sitting-after.png"
-                                alt="After pet care">
-                        </div>
+                    <div class="service-card__image">
+                        <!-- TODO: Replace with service showcase image - pet during exercise/enrichment -->
+                        <img src="<?php echo get_template_directory_uri(); ?>/assets/services/service-sitting-after.png"
+                            alt="Professional pet care service">
                     </div>
 
                     <div class="service-card__content">
@@ -443,15 +438,10 @@
 
                 <!-- Service 2: Exotic Animal Care -->
                 <article class="service-card">
-                    <div class="service-card__images">
-                        <div class="service-card__image-wrapper" data-label="Before">
-                            <img src="<?php echo get_template_directory_uri(); ?>/assets/services/service-exotic-before.jpg"
-                                alt="Before exotic animal care">
-                        </div>
-                        <div class="service-card__image-wrapper" data-label="After">
-                            <img src="<?php echo get_template_directory_uri(); ?>/assets/services/service-exotic-after.jpg"
-                                alt="After exotic animal care">
-                        </div>
+                    <div class="service-card__image">
+                        <!-- TODO: Replace with service showcase image - exotic pet in habitat or during feeding -->
+                        <img src="<?php echo get_template_directory_uri(); ?>/assets/services/service-exotic-after.jpg"
+                            alt="Exotic animal care service">
                     </div>
 
                     <div class="service-card__content">
@@ -475,15 +465,10 @@
 
                 <!-- Service 3: Private Dog Training -->
                 <article class="service-card">
-                    <div class="service-card__images">
-                        <div class="service-card__image-wrapper" data-label="Before">
-                            <img src="<?php echo get_template_directory_uri(); ?>/assets/services/service-training-before.png"
-                                alt="Before dog training">
-                        </div>
-                        <div class="service-card__image-wrapper" data-label="After">
-                            <img src="<?php echo get_template_directory_uri(); ?>/assets/services/service-training-after.png"
-                                alt="After dog training">
-                        </div>
+                    <div class="service-card__image">
+                        <!-- TODO: Replace with service showcase image - training session with handler -->
+                        <img src="<?php echo get_template_directory_uri(); ?>/assets/services/service-training-after.png"
+                            alt="Private dog training service">
                     </div>
 
                     <div class="service-card__content">
@@ -508,15 +493,10 @@
 
                 <!-- Service 4: OTSD Support -->
                 <article class="service-card">
-                    <div class="service-card__images">
-                        <div class="service-card__image-wrapper" data-label="Before">
-                            <img src="<?php echo get_template_directory_uri(); ?>/assets/services/service-otsd-before.jpg"
-                                alt="Before OTSD support">
-                        </div>
-                        <div class="service-card__image-wrapper" data-label="After">
-                            <img src="<?php echo get_template_directory_uri(); ?>/assets/services/service-otsd-after.jpg"
-                                alt="After OTSD support">
-                        </div>
+                    <div class="service-card__image">
+                        <!-- TODO: Replace with service showcase image - service dog working -->
+                        <img src="<?php echo get_template_directory_uri(); ?>/assets/services/service-otsd-after.jpg"
+                            alt="Owner-trained service dog support">
                     </div>
 
                     <div class="service-card__content">
@@ -540,15 +520,10 @@
 
                 <!-- Service 5: Livestock Care -->
                 <article class="service-card">
-                    <div class="service-card__images">
-                        <div class="service-card__image-wrapper" data-label="Before">
-                            <img src="<?php echo get_template_directory_uri(); ?>/assets/services/service-exotic-before.jpg"
-                                alt="Before livestock care">
-                        </div>
-                        <div class="service-card__image-wrapper" data-label="After">
-                            <img src="<?php echo get_template_directory_uri(); ?>/assets/services/service-exotic-after.jpg"
-                                alt="After livestock care">
-                        </div>
+                    <div class="service-card__image">
+                        <!-- TODO: Replace with service showcase image - farm animal care -->
+                        <img src="<?php echo get_template_directory_uri(); ?>/assets/services/service-exotic-after.jpg"
+                            alt="Livestock and farm animal care">
                     </div>
 
                     <div class="service-card__content">
@@ -572,15 +547,10 @@
 
                 <!-- Service 6: Aquarium Cleaning -->
                 <article class="service-card">
-                    <div class="service-card__images">
-                        <div class="service-card__image-wrapper" data-label="Before">
-                            <img src="<?php echo get_template_directory_uri(); ?>/assets/services/service-exotic-before.jpg"
-                                alt="Before aquarium cleaning">
-                        </div>
-                        <div class="service-card__image-wrapper" data-label="After">
-                            <img src="<?php echo get_template_directory_uri(); ?>/assets/services/service-exotic-after.jpg"
-                                alt="After aquarium cleaning">
-                        </div>
+                    <div class="service-card__image">
+                        <!-- TODO: Replace with service showcase image - aquarium maintenance -->
+                        <img src="<?php echo get_template_directory_uri(); ?>/assets/services/service-exotic-after.jpg"
+                            alt="Professional aquarium cleaning service">
                     </div>
 
                     <div class="service-card__content">

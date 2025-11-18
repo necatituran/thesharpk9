@@ -596,15 +596,17 @@
 .site-header__mobile {
     position: fixed;
     inset: 0;
-    background: var(--surface-overlay);
-    backdrop-filter: var(--clay-blur-heavy);
-    -webkit-backdrop-filter: var(--clay-blur-heavy);
-    display: grid;
-    place-items: center;
+    background: rgba(18, 73, 48, 0.95); // Dark green overlay with high opacity
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
     z-index: 9998; // High z-index for overlay
     opacity: 0;
     visibility: hidden;
-    transition: opacity var(--transition-base), visibility var(--transition-base);
+    transition: opacity 0.3s ease, visibility 0.3s ease;
     pointer-events: none; // Don't block clicks when hidden
 
     &.is-active {
@@ -615,22 +617,28 @@
 }
 
 .site-nav--mobile {
-    display: grid;
-    gap: var(--space-4);
+    display: flex;
+    flex-direction: column;
+    gap: clamp(16px, 4vw, 24px);
     text-align: center;
-    padding: var(--space-8);
-    background: var(--surface-raised);
-    border-radius: var(--radius-2xl);
-    box-shadow: var(--elevation-modal);
-    min-width: 320px;
-    max-width: 90vw;
+    padding: clamp(24px, 6vw, 48px);
+    background: rgba(253, 251, 247, 0.98); // Cream background with high opacity
+    border-radius: 24px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+    min-width: 280px;
+    max-width: min(90vw, 400px);
+    width: 100%;
     position: relative;
     z-index: 9999; // Menu content visible
 
     .site-nav__item {
-        font-size: var(--text-lg);
-        font-weight: var(--font-semibold);
-        padding: var(--space-4) var(--space-6);
+        display: block;
+        font-size: clamp(16px, 4vw, 18px);
+        font-weight: 600;
+        padding: 14px 24px;
+        color: #3A352E; // Dark clay color for text
+        text-decoration: none;
+        transition: all 0.3s ease;
 
         // Default - flat, no background
         border-radius: 0;
@@ -638,17 +646,18 @@
         box-shadow: none;
 
         &:hover {
-            color: var(--primary);
-            background: var(--primary-50);
-            border-radius: var(--radius-md);
+            color: #124930;
+            background: rgba(124, 152, 133, 0.15);
+            border-radius: 12px;
         }
 
         // Active state in mobile - 3D pill only
         &.current-menu-item,
         &.current_page_item,
         &.active {
-            border-radius: var(--radius-full) !important;
-            font-weight: var(--font-bold);
+            border-radius: 50px !important;
+            font-weight: 700;
+            color: #3A352E !important;
 
             background: linear-gradient(135deg,
                 rgba(255, 255, 255, 0.95) 0%,

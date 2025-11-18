@@ -505,53 +505,39 @@ get_header(); ?>
         </div>
     </section>
 
-    <!-- 4. BEFORE/AFTER GALLERY -->
-    <section class="before-after-gallery section" id="before-after">
+    <!-- 4. SERVICE SHOWCASE GALLERY -->
+    <section class="service-showcase section" id="service-showcase">
         <div class="container">
-            <div class="before-after-gallery__header">
-                <h2 class="before-after-gallery__title">See the Difference Our Training Makes</h2>
-                <p class="before-after-gallery__subtitle">Real transformations, real results</p>
+            <div class="service-showcase__header">
+                <h2 class="service-showcase__title">Our Services in Action</h2>
+                <p class="service-showcase__subtitle">Professional pet care moments</p>
             </div>
 
-            <div class="before-after-gallery__grid">
+            <div class="service-showcase__grid">
 
-                <!-- Before/After Item 1 -->
-                <article class="before-after-item" data-tilt>
-                    <div class="before-after-item__images">
-                        <div class="before-after-item__image before-after-item__image--before">
-                            <img src="<?php echo get_template_directory_uri(); ?>/assets/services/service-training-before.png"
-                                alt="Before training" loading="lazy">
-                            <span class="before-after-item__label before-after-item__label--before">Before</span>
-                        </div>
-                        <div class="before-after-item__image before-after-item__image--after">
-                            <img src="<?php echo get_template_directory_uri(); ?>/assets/services/service-training-after.png"
-                                alt="After training" loading="lazy">
-                            <span class="before-after-item__label before-after-item__label--after">After</span>
-                        </div>
+                <!-- Showcase Item 1 -->
+                <article class="service-showcase-item" data-tilt>
+                    <div class="service-showcase-item__image">
+                        <!-- TODO: Replace with service showcase image - dog training session -->
+                        <img src="<?php echo get_template_directory_uri(); ?>/assets/services/service-training-after.png"
+                            alt="Professional dog training service" loading="lazy">
                     </div>
-                    <div class="before-after-item__content">
-                        <h3 class="before-after-item__title">Reactivity to Calm Focus</h3>
-                        <p class="before-after-item__duration">8 weeks</p>
+                    <div class="service-showcase-item__content">
+                        <h3 class="service-showcase-item__title">Private Dog Training</h3>
+                        <p class="service-showcase-item__description">Personalized training sessions tailored to your dog's needs</p>
                     </div>
                 </article>
 
-                <!-- Before/After Item 2 -->
-                <article class="before-after-item" data-tilt>
-                    <div class="before-after-item__images">
-                        <div class="before-after-item__image before-after-item__image--before">
-                            <img src="<?php echo get_template_directory_uri(); ?>/assets/services/service-sitting-before.png"
-                                alt="Before care" loading="lazy">
-                            <span class="before-after-item__label before-after-item__label--before">Before</span>
-                        </div>
-                        <div class="before-after-item__image before-after-item__image--after">
-                            <img src="<?php echo get_template_directory_uri(); ?>/assets/services/service-sitting-after.png"
-                                alt="After care" loading="lazy">
-                            <span class="before-after-item__label before-after-item__label--after">After</span>
-                        </div>
+                <!-- Showcase Item 2 -->
+                <article class="service-showcase-item" data-tilt>
+                    <div class="service-showcase-item__image">
+                        <!-- TODO: Replace with service showcase image - pet care/sitting -->
+                        <img src="<?php echo get_template_directory_uri(); ?>/assets/services/service-sitting-after.png"
+                            alt="Professional pet sitting service" loading="lazy">
                     </div>
-                    <div class="before-after-item__content">
-                        <h3 class="before-after-item__title">Anxious to Confident</h3>
-                        <p class="before-after-item__duration">4 weeks</p>
+                    <div class="service-showcase-item__content">
+                        <h3 class="service-showcase-item__title">Luxury Pet Sitting</h3>
+                        <p class="service-showcase-item__description">Trusted in-home care with enrichment and updates</p>
                     </div>
                 </article>
 
